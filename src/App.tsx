@@ -333,23 +333,19 @@ export default function App() {
     setTrophyJump(null);
   }, []);
 
-  const captureScheduleReturnOrigin = useCallback(
-    (explicitBlockId?: string) => {
-      const focusedBlockId =
-        explicitBlockId ||
-        (document.activeElement instanceof HTMLElement
-          ? document.activeElement.closest<HTMLElement>('li[id^="day"]')?.id
-          : undefined) ||
-        DAY_META.find((d) => d.day === activeDay)?.blockIds[0] ||
-        '';
-      setReturnOrigin({
-        day: activeDay,
-        blockId: focusedBlockId,
-        label: `Day ${activeDay} Schedule`,
-      });
-    },
-    [activeDay],
-  );
+  const captureScheduleReturnOrigin = useCallback(() => {
+    const focusedBlockId =
+      (document.activeElement instanceof HTMLElement
+        ? document.activeElement.closest<HTMLElement>('li[id^="day"]')?.id
+        : undefined) ||
+      DAY_META.find((d) => d.day === activeDay)?.blockIds[0] ||
+      '';
+    setReturnOrigin({
+      day: activeDay,
+      blockId: focusedBlockId,
+      label: `Day ${activeDay} Schedule`,
+    });
+  }, [activeDay]);
 
   const handleNavigateView = useCallback(
     (view: ActiveView) => {
@@ -407,46 +403,6 @@ export default function App() {
     setActiveView('trophies');
     setTrophyJump({ anchorId, nonce: nextNonce() });
   }, []);
-
-  const handleJumpToSideQuestFromSchedule = useCallback(
-    (anchorId: string, fromBlockId?: string) => {
-      captureScheduleReturnOrigin(fromBlockId);
-      handleJumpToSideQuest(anchorId);
-    },
-    [captureScheduleReturnOrigin, handleJumpToSideQuest],
-  );
-
-  const handleJumpToCanvasFromSchedule = useCallback(
-    (anchorId: string, fromBlockId?: string) => {
-      captureScheduleReturnOrigin(fromBlockId);
-      handleJumpToCanvas(anchorId);
-    },
-    [captureScheduleReturnOrigin, handleJumpToCanvas],
-  );
-
-  const handleJumpToBestiaryFromSchedule = useCallback(
-    (anchorId: string, fromBlockId?: string) => {
-      captureScheduleReturnOrigin(fromBlockId);
-      handleJumpToBestiary(anchorId);
-    },
-    [captureScheduleReturnOrigin, handleJumpToBestiary],
-  );
-
-  const handleJumpToLastOneFromSchedule = useCallback(
-    (anchorId: string, fromBlockId?: string) => {
-      captureScheduleReturnOrigin(fromBlockId);
-      handleJumpToLastOne(anchorId);
-    },
-    [captureScheduleReturnOrigin, handleJumpToLastOne],
-  );
-
-  const handleJumpToTrophyFromSchedule = useCallback(
-    (anchorId: string, fromBlockId?: string) => {
-      captureScheduleReturnOrigin(fromBlockId);
-      handleJumpToTrophy(anchorId);
-    },
-    [captureScheduleReturnOrigin, handleJumpToTrophy],
-  );
 
   const handleSearchSelect = useCallback(
     (item: SearchResultItem) => {
@@ -699,14 +655,7 @@ export default function App() {
               ) : (
                 <Suspense fallback={<ViewLoadingFallback label={VIEW_LABELS[activeView]} />}>
                   {activeView === 'schedule' && (
-                    <ScheduleWalkthroughView
-                      jumpRequest={scheduleJump}
-                      onJumpToSideQuest={handleJumpToSideQuestFromSchedule}
-                      onJumpToCanvas={handleJumpToCanvasFromSchedule}
-                      onJumpToBestiary={handleJumpToBestiaryFromSchedule}
-                      onJumpToLastOne={handleJumpToLastOneFromSchedule}
-                      onJumpToTrophy={handleJumpToTrophyFromSchedule}
-                    />
+                    <ScheduleWalkthroughView jumpRequest={scheduleJump} />
                   )}
                   {activeView === 'sidequests' && <SideQuestsView jumpRequest={sqJump} />}
                   {activeView === 'canvas' && <CanvasView jumpRequest={canvasJump} />}
