@@ -1,0 +1,77 @@
+rules_version = '2';
+
+// STANDALONE RULES FOR FFXIII-LR-Guide (slug: ff13-lr) ONLY.
+// WARNING: NEVER deploy or paste this standalone file over a shared Firebase project's live rules!
+// Shared Firebase projects (such as `ff-guides`) host multiple guide apps with distinct schemas.
+// If integrating validFf13LrDoc() into shared live rules, back up existing rules first and remember
+// overlapping Firestore match blocks are OR-combined: guard wildcard rules with
+// `(guideSlug != 'ff13-lr' || validFf13LrDoc())` so other guides and collections stay untouched.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validPreferences(p) {
+      return p is map
+        && p.size() <= 8
+        && p.keys().hasOnly([
+          'spoilerSafe',
+          'theme',
+          'platform',
+          'reviewedCutoffs',
+          'activeDay',
+          'routeBookmark',
+          'hideCompleted',
+          'activeScopes'
+        ])
+        && (!('spoilerSafe' in p) || p.spoilerSafe is bool)
+        && (!('hideCompleted' in p) || p.hideCompleted is bool)
+        && (!('theme' in p) || p.theme in ['dark', 'light'])
+        && (!('platform' in p) || p.platform in ['steam', 'win-store', 'ps3', 'xbox'])
+        && (!('activeDay' in p) || (p.activeDay is int && p.activeDay >= 0 && p.activeDay <= 14))
+        && (!('routeBookmark' in p) || (p.routeBookmark is string && p.routeBookmark.size() <= 87 && p.routeBookmark.matches('^day-(0|[1-9]|1[0-4]):[a-z0-9-]{1,80}$')))
+        && (!('reviewedCutoffs' in p) || (p.reviewedCutoffs is list && p.reviewedCutoffs.size() <= 6 && p.reviewedCutoffs.hasOnly([
+          'cutoff-day1-whither-faith',
+          'cutoff-day1-holmes',
+          'cutoff-avid-reader-sinless',
+          'cutoff-day4-fireworks',
+          'cutoff-day6-boss-tier',
+          'cutoff-day12-extra-day'
+        ])))
+        && (!('activeScopes' in p) || (p.activeScopes is list && p.activeScopes.size() >= 1 && p.activeScopes.size() <= 6 && p.activeScopes.hasOnly([
+          'base',
+          'missable',
+          'postgame',
+          'dlc',
+          'ng-plus',
+          'platform-specific'
+        ])));
+    }
+
+    function validFf13LrDoc() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['checked', 'guideSlug', 'schemaVersion', 'updatedAt'])
+        && data.keys().hasOnly(['checked', 'notes', 'preferences', 'guideSlug', 'schemaVersion', 'updatedAt'])
+        && data.guideSlug == 'ff13-lr'
+        && data.schemaVersion is int
+        && data.schemaVersion == 2
+        && data.checked is map
+        && data.checked.size() <= 500
+        && (data.checked.size() == 0 || data.checked.values().hasOnly([true]))
+        && data.updatedAt == request.time
+        && (!('notes' in data) || (data.notes is map && data.notes.size() <= 50))
+        && (!('preferences' in data) || validPreferences(data.preferences));
+    }
+
+    match /users/{userId}/guides/ff13-lr {
+      allow get, delete: if owns(userId);
+      allow create, update: if owns(userId) && validFf13LrDoc();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
