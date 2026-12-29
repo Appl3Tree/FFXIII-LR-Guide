@@ -13,8 +13,20 @@ import {
 } from '../data/gearAndShops';
 import { LAST_ONES, ULTIMATE_LAIR_FLOORS } from '../data/lastOnesAndLair';
 import { SIDE_QUESTS } from '../data/sideQuests';
-import type { SearchResultItem } from '../types/guide';
+import type { SearchResultItem, WalkthroughRouteGuide } from '../types/guide';
 import { cleanSpoilerText } from './spoiler';
+
+function flattenRouteGuides(guides?: WalkthroughRouteGuide[]): string {
+  if (!guides || guides.length === 0) return '';
+  return guides
+    .map((g) => {
+      const secText = g.sections
+        .map((s) => `${s.heading ?? ''} ${s.steps.join(' ')}`)
+        .join(' ');
+      return `${g.title} ${g.badge ?? ''} ${g.summary ?? ''} ${secText}`;
+    })
+    .join(' ');
+}
 
 function foldSearch(value: string): string {
   return value
@@ -64,6 +76,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       const blockTitle = spoilerSafe ? block.safeTitle ?? block.title : block.title;
       const { details } = block;
       const tactics = block.tactics?.join(' ') ?? '';
+      const guideText = flattenRouteGuides(block.routeGuides);
 
       items.push(
         makeItem({
@@ -77,7 +90,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
           targetView: 'schedule',
           targetDay: day.day,
           targetAnchorId: block.id,
-          keywords: `schedule ${day.dayCode} ${block.timeWindow} ${block.region} ${block.kind} ${blockTitle} ${details} ${tactics}`,
+          keywords: `schedule ${day.dayCode} ${block.timeWindow} ${block.region} ${block.kind} ${blockTitle} ${details} ${tactics} ${guideText}`,
         }),
       );
     }
@@ -86,6 +99,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
   // 2. All 66 Side Quests
   for (const sq of SIDE_QUESTS) {
     const { name, giver, summary, missableNote, mutuallyExclusiveWith } = sq;
+    const guideText = flattenRouteGuides(sq.routeGuides);
 
     items.push(
       makeItem({
@@ -98,7 +112,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         isNgPlus: sq.ngPlusOnly || sq.tags.includes('ng-plus'),
         targetView: 'sidequests',
         targetAnchorId: sq.id,
-        keywords: `side quest sidequest ${sq.number} ${name} ${sq.region} ${giver} ${sq.timeWindow} ${sq.availableDays} ${sq.eradiaReward} ${sq.statReward} ${sq.gilReward} ${summary} ${missableNote ?? ''} ${mutuallyExclusiveWith ?? ''}`,
+        keywords: `side quest sidequest ${sq.number} ${name} ${sq.region} ${giver} ${sq.timeWindow} ${sq.availableDays} ${sq.eradiaReward} ${sq.statReward} ${sq.gilReward} ${summary} ${missableNote ?? ''} ${mutuallyExclusiveWith ?? ''} ${guideText}`,
       }),
     );
   }

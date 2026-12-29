@@ -98,7 +98,7 @@ export const LR_ACHIEVEMENTS: LrAchievementEntry[] = [
     conditionSafe: 'Complete the Dead Dunes Main Questline (MQ 4-5).',
     conditionReal: 'Complete Dead Dunes Main Quest 4-5 by defeating Grendel (or Parandus).',
     isMissable: true,
-    guideTip: 'Clear by Day 6 to face Grendel (380,000 HP) before Day 7/8 scaling replaces it with Parandus (480,000 HP).',
+    guideTip: 'Clear by Day 6 to face Grendel (380,000 HP) before Day 7 scaling replaces it with Parandus (480,000 HP on Days 7–9; 600,000 HP on Days 10–12).',
     tags: ['base', 'missable'],
   },
   {

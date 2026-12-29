@@ -254,14 +254,33 @@ export const SIDE_QUESTS: SideQuestEntry[] = [
     name: 'The Girl Who Cried Wolf',
     region: 'Luxerion',
     giver: 'Louise (Ringing Phone Booth, SE North Station Plaza)',
-    timeWindow: 'Anytime (final Warren booth 00:00–06:00)',
-    availableDays: 'Day after completing MQ 1-5',
+    timeWindow: 'Anytime (final Warren stop 00:00–06:00)',
+    availableDays: 'Entire day immediately after completing MQ 1-5 (06:00–06:00)',
     eradiaReward: '★ (Low Eradia)',
     statReward: 'HP +40, STR +2, MAG +4',
     gilReward: '500 Gil',
     summary:
-      'Answer the ringing phone booth in North Station Plaza and trace Louise’s calls across Luxerion’s booths, concluding inside the Warren after midnight (00:00–06:00). Rewards Leather Rucksack.',
-    missableNote: 'Hard fail if you exceed 24 in-game hours from answering the first call; start in the morning so you reach the Warren at 00:00.',
+      'Answer Louise’s ringing phone booth in North Station Plaza and follow all 5 exact stops across Luxerion (including speaking to the man beside the Old Theater booth!), concluding at The Warren’s Wall of Wealth (00:00–06:00). Rewards Leather Rucksack.',
+    missableNote:
+      'Must be started on the day immediately following MQ 1-5 (06:00–06:00) or it permanently fails. Once started, you must answer each subsequent call within 24 in-game hours of the PREVIOUS call.',
+    routeGuides: [
+      {
+        title: 'Exact 5-Stop Ringing Phone Booth Order',
+        badge: '24h / Step',
+        sections: [
+          {
+            ordered: true,
+            steps: [
+              'North Station Plaza phone booth (SE side) — initial call from Louise.',
+              'Forsaken Graveyard Gate phone booth.',
+              '1st Ave phone booth (NW of South Station Plaza).',
+              'Old Theater phone booth (near South Station) — IMMEDIATELY talk to the man standing beside the booth afterward (he claims it is a prank; required to trigger Stop #5).',
+              'The Warren — Wall of Wealth (00:00–06:00): Catch up with Louise at the same wall as the 4th cipher digit to finish.',
+            ],
+          },
+        ],
+      },
+    ],
     tags: ['base', 'missable'],
   },
   {
@@ -340,8 +359,9 @@ export const SIDE_QUESTS: SideQuestEntry[] = [
     statReward: 'HP +40, STR +2, MAG +4',
     gilReward: '300 Gil',
     summary:
-      'Buy Bacchus’s Brew (1,000 Gil) at the Salon in the Glutton’s Quarter and deliver it to the Drunk Pyrotechnician before midnight. Rewards 4× Fireworks (toward MQ 2-2) and Ceremonial Headdress.',
-    missableNote: 'Hard fail at 00:00 on the same night or as soon as MQ 2-2 advances past the fireworks objective.',
+      'Buy Bacchus’s Brew (1,000 Gil) from a waiter / Maître d’ at Banquet of the Lord (east of Glutton’s Quarter) and return it to the Drunk Pyrotechnician on Central Avenue before 23:00. Rewards 4× Fireworks (toward MQ 2-2) and Ceremonial Headdress.',
+    missableNote:
+      'Hard fail if not completed before 23:00 on the same night (quest log warns by midnight, but the technician vanishes at 23:00!) or as soon as MQ 2-2 advances past the fireworks objective.',
     tags: ['base', 'missable'],
   },
   {
@@ -356,7 +376,7 @@ export const SIDE_QUESTS: SideQuestEntry[] = [
     statReward: 'HP +80, STR +6, MAG +6',
     gilReward: '1,500 Gil',
     summary:
-      'Win the special arena bout at the Slaughterhouse to earn the Midnight Mauve garb needed to perform in the Song of the Savior show, plus Crown of Splendor and arena Medals.',
+      'Win 3 sequential Slaughterhouse arena bouts (5× Gremlin → 1× Anubys → 1× Zaltys Brimstone; Ice attacks excel across all 3) to earn Midnight Mauve, Crown of Splendor, and Medals. Equip Midnight Mauve as your default Schema and report to Director Sarzhak during the 02:45–03:00 cue window (or accept his 19:00–02:45 time-skip prompt) for Femme Fatale.',
     tags: ['base'],
   },
   {
@@ -394,15 +414,16 @@ export const SIDE_QUESTS: SideQuestEntry[] = [
     number: 25,
     name: 'Fireworks for a Steal',
     region: 'Yusnaan',
-    giver: 'Funicula (SW Glutton’s Quarter, off Hawker’s Row)',
+    giver: 'Funicula (West Glutton’s Quarter, near Road to War)',
     timeWindow: '19:00–03:00',
     availableDays: 'During MQ 2-2 only',
     eradiaReward: '★★ (Medium Eradia)',
     statReward: 'HP +80, STR +8, MAG +4',
     gilReward: '1,300 Gil',
     summary:
-      'Defeat the nearby Skata’ne pack to recover Funicula’s 5 stolen Fireworks and return them before turning in the MQ 2-2 fireworks step. Rewards 7× Fireworks and Vanguard Headdress.',
-    missableNote: 'Only available during the fireworks step of MQ 2-2 — permanently lost once the show begins.',
+      'Defeat the Skata’ne on the Road of War to recover 5× stolen Fireworks, return them to Funicula (keeping them FAILS the quest!), then follow him to his shop in Hawker’s Row and talk again for 7× Fireworks and Vanguard Headdress.',
+    missableNote:
+      'Can only be started during the fireworks step of MQ 2-2 — permanently lost once the show begins, and fails immediately if you choose to keep the 5 stolen Fireworks.',
     tags: ['base', 'missable'],
   },
   {
@@ -663,7 +684,24 @@ export const SIDE_QUESTS: SideQuestEntry[] = [
     statReward: 'HP +80, MAG +6',
     gilReward: '300 Gil',
     summary:
-      'Speak to Nadia while mounted on the Angel of Valhalla, then ride out to the blooming medicinal flower near the City of Ruins so the chocobo can eat it fresh. Rewards Golden Flower and Chocobo Chick.',
+      'Speak to Nadia while mounted on the Angel of Valhalla, then ride out to a wild Yeul’s Flower so the chocobo can eat it fresh. Unlocks all 4 Yeul’s Flower spawns (+50 pts each, 24h respawn; 8 flowers = full 400 pts) and rewards Golden Flower and Chocobo Chick.',
+    routeGuides: [
+      {
+        title: 'All 4 Yeul’s Flower Spawn Locations (+50 pts, Respawn Every 24h)',
+        badge: '4 Spawns',
+        sections: [
+          {
+            ordered: true,
+            steps: [
+              'City of Ruins — northeast corner.',
+              'Aryas Village — small ravine west of the village.',
+              'Jagd Woods — fifth forest clearing (north section).',
+              'Eremite Plains — in the hills (requires Lv. 2 Chocobo Glide at 250 pts).',
+            ],
+          },
+        ],
+      },
+    ],
     tags: ['base'],
   },
   {
@@ -693,7 +731,38 @@ export const SIDE_QUESTS: SideQuestEntry[] = [
     statReward: 'HP +80, STR +8, MAG +8',
     gilReward: '1,200 Gil',
     summary:
-      'Feed the injured white chocobo Gysahl Greens and Wildlands specialty foods until he recovers enough strength to carry Lightning (Tier 1 Riding). Rewards White Chocobo Chick.',
+      'Feed the injured white chocobo to 120 healing points to unlock Lv. 1 Riding (Canopus Farms gives free Gysahl Greens +25, Fuzzy Sheep Milk +30, and Chocobull +40; pair with Mystical Meal +40 from sq-50 for 135 pts!). Continuing to 250 pts unlocks Lv. 2 Glide and 400 pts unlocks Lv. 3 Max. Rewards White Chocobo Chick.',
+    routeGuides: [
+      {
+        title: 'Chocobo Healing Thresholds & All 8 Foods (+ Yeul’s Flower)',
+        badge: '120 / 250 / 400',
+        sections: [
+          {
+            heading: 'Thresholds',
+            ordered: true,
+            steps: [
+              'Lv. 1 (120 pts): Riding + Wildlands battle ally (clears this quest).',
+              'Lv. 2 (250 pts): Chocobo Glide.',
+              'Lv. 3 (400 pts): Extended Glide + Max battle strength (The Chocobo’s Savior).',
+            ],
+          },
+          {
+            heading: 'All 8 Healing Foods & Sources',
+            steps: [
+              'Gysahl Greens (+25): 1 from Sarala (Canopus Farms); grow after sq-37 (6h).',
+              'Fuzzy Sheep Milk (+30): 1 from Canopus Innkeeper; sq-40 reward.',
+              'Tantal Greens (+40): Grow at Research Camp after sq-46.',
+              'Sylkis Greens (+40): Grow in Moogle Village after sq-43.',
+              'Creamy Sheep Milk (+40): sq-41 reward.',
+              'Mystical Meal (+40): 2 from sq-50 & sq-48; craft at Chef Aryas (3× Vibrant Ooze, 6× Moonsoul Bloom).',
+              'Chocobull (+40): 1 from Canopus Hunter Chief; craft at Cardesia in Jagd (8× Chocoborel [06:00–18:00], 6× Slug Sweet).',
+              'Animal Potion (+50): sq-49 reward; craft at Tilda in Research Camp (4× Dayring Blossom, 2× Moonsoul Bloom, 5× Goopy Goo).',
+              'Yeul’s Flower (+50): 4 wild spawns after starting sq-42 (respawn every 24h; 8 flowers = 400 pts).',
+            ],
+          },
+        ],
+      },
+    ],
     tags: ['base'],
   },
   {
@@ -1023,16 +1092,16 @@ export const SIDE_QUESTS: SideQuestEntry[] = [
     number: 66,
     name: 'Skeletons in the Closet',
     region: 'Dead Dunes',
-    giver: 'Jamus (Ruffian)',
+    giver: 'Jamus (South bar, Ruffian main building)',
     timeWindow: 'Anytime',
-    availableDays: 'After MQ 4-3 / 4-4',
+    availableDays: 'After MQ 4-3 and activating at least 1 Temple Ruins mural (Crux Body)',
     eradiaReward: '★★★ (High Eradia)',
     statReward: 'HP +140, STR +14, MAG +12',
     gilReward: '4,500 Gil',
     summary:
-      'Wipe out the Skeleton species (60 kills in the Temple Ruins/Shrines to spawn Skeleton Ω, or defeat Skeleton Ω on Ultimate Lair Floor 20) — ideally while Fang is still in your party before opening the Sacred Gate in MQ 4-5! Also collect Dead Man’s Teeth for Canvas quests first. Rewards Pioneer’s Eyepatch (plus Bonecracker weapon from Skeleton Ω).',
+      'Wipe out the Skeleton species (60 kills across Temple Ruins hallways/doorway Skeleton statues and the Grave of the Colossi Shrine ambush to spawn Skeleton Ω, OR skip field farming and defeat Skeleton Ω on Ultimate Lair Floor 20 on Day 13) — if field-farming, do it while Fang is still in your party before opening the Sacred Gate in MQ 4-5! Rewards Pioneer’s Eyepatch (plus Bonecracker weapon from Skeleton Ω).',
     missableNote:
-      'Collect 25× Dead Man’s Teeth for Climbing the Ranks I & II before killing Skeleton Ω, or those Canvas quests lock until NG+.',
+      'Collect 25× Dead Man’s Teeth (Climbing the Ranks I & II) and 28× Yellowed Skulls (Pride and Greed I–III) BEFORE killing Skeleton Ω, or those Canvas quests lock until NG+.',
     tags: ['base'],
   },
 ];

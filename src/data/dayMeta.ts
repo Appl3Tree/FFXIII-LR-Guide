@@ -249,7 +249,7 @@ export const DAY_META: DayMetaEntry[] = [
     realTitle: 'Wildlands Quests & MQ 1-5: Noel Kreiss Boss Clear',
     regions: 'The Ark → Wildlands (Day/Evening) → Luxerion (Midnight)',
     summary:
-      'Claim Arise in the Ark, knock out Wildlands village quests and Moogle Village (for +1 Recovery Item Slot and Moogle Fragment), then defeat the Luxerion main boss after midnight well before Day 7/8 scaling.',
+      'Claim Arise in the Ark, knock out Wildlands village quests and Moogle Village (for +1 Recovery Item Slot and Moogle Fragment), then defeat the Luxerion main boss after midnight well before Day 7 scaling.',
     cutoffWarning:
       'Clear MQ 1-5 before Day 7 (when the boss upgrades from 320,000 HP to 860,000 HP).',
     blockCount: 3,
@@ -291,9 +291,9 @@ export const DAY_META: DayMetaEntry[] = [
     realTitle: 'Dead Dunes MQ 4-4/4-5 (Grendel) & Wildlands MQ 5-1/5-2/5-4',
     regions: 'The Ark → Dead Dunes (Day) → Wildlands (Evening/Night)',
     summary:
-      'Beat the Dead Dunes Temple Ruins boss today before Day 7/8 scaling turns it into Parandus (480,000 HP) and before Fang departs. Then return to the Wildlands to unlock Chocobo Glide and start Main Quest 5.',
+      'Beat the Dead Dunes Temple Ruins boss today before Day 7 scaling turns it into Parandus (480,000 HP on Days 7–9; 600,000 HP on Days 10–12) and before Fang departs. Then return to the Wildlands to unlock Chocobo Glide and start Main Quest 5.',
     cutoffWarning:
-      'BOSS SCALING & PARTY CUTOFF: Clear MQ 4-5 by Day 6 (before Parandus replaces Grendel on Day 7/8). Fang leaves permanently once you finish 4-5 — decide now whether to hunt Skeleton Ω with her help!',
+      'BOSS SCALING & PARTY CUTOFF: Clear MQ 4-5 by Day 6 (before Parandus replaces Grendel strictly on Day 7). Fang leaves permanently once you finish 4-5 — decide now whether to hunt Skeleton Ω with her help!',
     blockCount: 3,
     blockIds: ['day06-01', 'day06-02', 'day06-03'],
     hasCutoff: true,

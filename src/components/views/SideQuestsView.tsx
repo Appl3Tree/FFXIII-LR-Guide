@@ -4,6 +4,7 @@ import { SIDE_QUESTS } from '../../data/sideQuests';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollElementIntoView } from '../../lib/spoiler';
 import type { LrRegion } from '../../types/guide';
+import { InlineRouteGuides } from '../ui/InlineRouteGuides';
 import { LrCheckbox } from '../ui/LrCheckbox';
 
 export interface SimpleJumpRequest {
@@ -32,7 +33,13 @@ const REGION_COUNTS: Record<string, number> = (() => {
 })();
 
 const SIDE_QUESTS_INDEXED = SIDE_QUESTS.map((sq) => {
-  const raw = `${sq.number} ${sq.name} ${sq.region} ${sq.giver} ${sq.timeWindow} ${sq.availableDays} ${sq.summary} ${sq.missableNote ?? ''}`;
+  const guideText = (sq.routeGuides ?? [])
+    .map(
+      (g) =>
+        `${g.title} ${g.badge ?? ''} ${g.summary ?? ''} ${g.sections.map((s) => `${s.heading ?? ''} ${s.steps.join(' ')}`).join(' ')}`,
+    )
+    .join(' ');
+  const raw = `${sq.number} ${sq.name} ${sq.region} ${sq.giver} ${sq.timeWindow} ${sq.availableDays} ${sq.summary} ${sq.missableNote ?? ''} ${guideText}`;
   return {
     entry: sq,
     rawHaystack: raw.toLowerCase(),
@@ -290,6 +297,12 @@ export function SideQuestsView({ jumpRequest }: SideQuestsViewProps) {
                 <p className="text-sm text-[var(--text-secondary)] leading-relaxed pl-7">
                   {cleanSpoilerText(sq.summary, spoilerSafe)}
                 </p>
+
+                <InlineRouteGuides
+                  guides={sq.routeGuides}
+                  spoilerSafe={spoilerSafe}
+                  indentClass="pl-7"
+                />
 
                 <dl className="pl-7 grid sm:grid-cols-3 gap-2 text-xs">
                   <div className="lr-plate-inset px-2.5 py-1.5">

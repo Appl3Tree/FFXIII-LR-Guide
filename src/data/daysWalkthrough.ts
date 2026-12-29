@@ -168,10 +168,53 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'MQ 3-1 & 3-2: Rescue the White Chocobo & Daytime Wildlands Quests',
         kind: 'main',
         details:
-          'Visit Canopus Farms, defeat the weakened Chocobo Eater in the City of Ruins (MQ 3-1), and feed the Angel of Valhalla to unlock Riding (Saving an Angel, sq-44). Immediately start A Father’s Request (sq-37) and plant Gysahl Greens (6h grow time), clear The Right Stuff (sq-50), Fuzzy Search (sq-40, 06:00–18:00), Chocobo Cheer (sq-42), and Round ’Em Up (sq-41, 3h after Fuzzy Search).',
+          'Visit Canopus Farms, defeat the weakened Chocobo Eater in the City of Ruins (MQ 3-1), and feed the Angel of Valhalla to 120 points to unlock Lv. 1 Riding (Saving an Angel, sq-44; free starter feeds in Canopus Farms + Mystical Meal from sq-50 clear it fast). Immediately start A Father’s Request (sq-37) and plant Gysahl Greens (6h grow time), clear The Right Stuff (sq-50), Fuzzy Search (sq-40, 06:00–18:00), Chocobo Cheer (sq-42 — unlocks wild Yeul’s Flowers), and Round ’Em Up (sq-41, 3h after Fuzzy Search).',
         tactics: [
           'Harvest Dayring Blossoms and Chocoborels while running daytime errands for Wildlands Canvas quests.',
           'Use Chronostasis when chasing sheep or running between Canopus, Jagd, and Aryas to keep plenty of daylight.',
+        ],
+        routeGuides: [
+          {
+            title: 'Angel of Valhalla Healing Thresholds, All 8 Foods & 4 Yeul’s Flower Spawns',
+            badge: 'MQ 3-2',
+            summary:
+              'Feed the white chocobo in Canopus Farms to raise its level; once Chocobo Cheer (sq-42) starts, 4 wild Yeul’s Flowers (+50 pts each, 24h respawn) let you reach max strength effortlessly (8 flowers = full 400 pts).',
+            sections: [
+              {
+                heading: 'Healing Stage Thresholds',
+                ordered: true,
+                steps: [
+                  'Lv. 1 — 120 pts: Unlocks Chocobo Riding + guest ally in Wildlands battles (completes Saving an Angel, sq-44).',
+                  'Lv. 2 — 250 pts: Unlocks Chocobo Glide (required for Eremite Plains / MQ 5-1, Rocky Crag / Poltae / MQ 3-3, and Eremite hills flower).',
+                  'Lv. 3 — 400 pts: Unlocks Extended Glide + maximum battle strength (awards The Chocobo’s Savior and unlocks To Live in Chaos, sq-55).',
+                ],
+              },
+              {
+                heading: 'All 8 Healing Foods & Sources (plus Yeul’s Flower)',
+                steps: [
+                  'Gysahl Greens (+25 pts): 1 free from Sarala (Canopus Farms); grow more after A Father’s Request (sq-37, 6h grow time).',
+                  'Fuzzy Sheep Milk (+30 pts): 1 free from Canopus Farms Innkeeper; reward for Fuzzy Search (sq-40, Aryas Village 06:00–18:00).',
+                  'Tantal Greens (+40 pts): Grow at Research Camp after The Old Man and the Field (sq-46, 12h grow time).',
+                  'Sylkis Greens (+40 pts): Grow in Moogle Village after Peace and Quiet, Kupo (sq-43, 19:00–07:00).',
+                  'Creamy Sheep Milk (+40 pts): Reward for Round ’Em Up (sq-41, Aryas Village 06:00–18:00).',
+                  'Mystical Meal (+40 pts): 2 total from The Right Stuff (sq-50) & A Taste of the Past (sq-48); craft more at Chef Aryas (3× Vibrant Ooze, 6× Moonsoul Bloom).',
+                  'Chocobull (+40 pts): 1 free from Canopus Farms Hunter Chief; craft more at Cardesia in Jagd Village (8× Chocoborel [06:00–18:00], 6× Slug Sweet).',
+                  'Animal Potion (+50 pts): Reward for Dog, Doctor, and Assistant (sq-49); craft more at Tilda in Research Camp (4× Dayring Blossom, 2× Moonsoul Bloom, 5× Goopy Goo).',
+                  'Yeul’s Flower (+50 pts): Unlocked after starting Chocobo Cheer (sq-42, Jagd Village); 4 wild spawns respawn every 24h.',
+                ],
+              },
+              {
+                heading: 'All 4 Yeul’s Flower Spawn Locations (Respawn Every 24h)',
+                ordered: true,
+                steps: [
+                  'City of Ruins — northeast corner.',
+                  'Aryas Village — small ravine west of the village.',
+                  'Jagd Woods — fifth forest clearing (north section).',
+                  'Eremite Plains — up in the hills (requires Lv. 2 Chocobo Glide).',
+                ],
+              },
+            ],
+          },
         ],
         checkIds: ['sq-44', 'sq-37', 'sq-50', 'sq-40', 'sq-42', 'sq-41'],
         linkedQuestId: 'sq-44',
@@ -185,7 +228,28 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: "The Angel's Tears (Visit 1/4) & Daytime Code Clues",
         kind: 'side',
         details:
-          'Return to Luxerion between 16:00 and 21:00 to buy Luka’s first bottle (10 Gil) for The Angel’s Tears (sq-11 — Visit 1 of 4). Read the 3 daytime wall cipher numbers for MQ 1-3 (North Station, Commercial District, South Station) and grab Talbot’s rooftop ball for Treasured Ball (sq-10, 10:00–20:00) once MQ 1-4 opens.',
+          'Return to Luxerion between 16:00 and 21:00 to buy Luka’s first bottle (10 Gil) for The Angel’s Tears (sq-11 — Visit 1 of 4). Read all 3 daytime wall cipher numbers for MQ 1-3 (Commercial District reversed-L dead end, Back Alleys / The Centrum stairs — NOT North Station! — and South Station west wall beside the Canvas board/phone booth), then grab Talbot’s rooftop ball for Treasured Ball (sq-10, 10:00–20:00) once MQ 1-4 opens.',
+        routeGuides: [
+          {
+            title: 'MQ 1-3: Find the Code — Exact 4-Digit Wall Cipher Locations',
+            badge: '4 Walls',
+            summary:
+              'Digits are randomized every playthrough and auto-record in your log once inspected after 06:00 on Day 2 (there is NO digit at North Station).',
+            sections: [
+              {
+                heading: '3 Daytime Walls + Midnight 4th Wall & Turn-In',
+                ordered: true,
+                steps: [
+                  'Commercial District (Wharf of the Faithful / Warehouse District entry): Walk under the lower green gate marker into a dead end shaped like a reversed "L" and inspect the glowing digit on the wall.',
+                  'Back Alleys (The Centrum): Go southwest from #1 into the Avenue, turn left through the arcade pass to the Back Alleys, climb the stairs, turn right between the houses, and inspect the glowing digit on the stairs at the end of the passage.',
+                  'South Station: Inspect the west wall right beside the Canvas of Prayers notice board and public phone booth.',
+                  'The Warren — Wall of Wealth (00:00–06:00): Enter behind the Rusted Gate northwest of Old Town after midnight and inspect the wall near Lumina and the Oracle Drive.',
+                  'Turn-In (00:00–06:00): Answer the phone booth at the Forsaken Graveyard gate and speak the 4-digit code to enter Sinner’s Corner (MQ 1-4). (Refusing or failing triggers a cultist fight to bypass collecting digits.)',
+                ],
+              },
+            ],
+          },
+        ],
         checkIds: ['sq-10'],
         missable: true,
         linkedQuestId: 'sq-11',
@@ -198,7 +262,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'MQ 1-3 Find the Code & MQ 1-4 Midnight Graveyard Rites',
         kind: 'main',
         details:
-          'Enter The Warren at 00:00 to read the 4th cipher digit, input the full 4-digit code at the Forsaken Graveyard phone box, and push through the Graveyard to the northwest ritual site to complete MQ 1-4 and obtain the Crest of Etro.',
+          'Enter The Warren through the Rusted Gate NW of Old Town at 00:00 to inspect the 4th cipher digit on the Wall of Wealth near Lumina and the Oracle Drive, answer the Forsaken Graveyard gate phone booth (00:00–06:00) to enter Sinner’s Corner, and push through the Graveyard to the northwest ritual site to complete MQ 1-4 and obtain the Crest of Etro.',
         tactics: [
           'Pick up the Graveyard treasure spheres while avoiding or staggering Dreadnoughts with Ice spells.',
         ],
@@ -216,7 +280,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
     realTitle: 'Wildlands Quests & MQ 1-5: Noel Kreiss Boss Clear',
     regions: 'The Ark → Wildlands (Day/Evening) → Luxerion (Midnight)',
     summary:
-      'Claim Arise in the Ark, knock out Wildlands village quests and Moogle Village (for +1 Recovery Item Slot and Moogle Fragment), then defeat the Luxerion main boss after midnight well before Day 7/8 scaling.',
+      'Claim Arise in the Ark, knock out Wildlands village quests and Moogle Village (for +1 Recovery Item Slot and Moogle Fragment), then defeat the Luxerion main boss after midnight well before Day 7 scaling.',
     cutoffWarning: 'Clear MQ 1-5 before Day 7 (when the boss upgrades from 320,000 HP to 860,000 HP).',
     blocks: [
       {
@@ -288,7 +352,28 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'Daytime Luxerion Sweep, 24h Phone Chase & Multi-Day Visits',
         kind: 'side',
         details:
-          'Grab White Mage & Black Mage in the Ark. Answer the SE North Station ringing phone to start The Girl Who Cried Wolf (sq-16; 24h fail timer!). Clear Suspicious Spheres (sq-06, 08:00–17:00), Like Clockwork (sq-04, 08:00–18:00), Faster Than Lightning (sq-09, 10:00–15:00 — save before racing!), Buried Passion Visit 1/3 (sq-15, 10:00–19:00), and Dying Wish (sq-05, Emporium 11:00–17:00). Start The Avid Reader (sq-13 — talk to Ranulph, then Mitka in the Commercial District 05:00–01:00) & Voices from the Grave (sq-20), and complete The Angel’s Tears Visit 2/4 (sq-11, 16:00–21:00, 50 Gil).',
+          'Grab White Mage & Black Mage in the Ark. Answer the ringing North Station Plaza phone booth to start The Girl Who Cried Wolf (sq-16; available all day immediately after MQ 1-5 — you must answer each subsequent call within 24 in-game hours of the previous call) and complete Stops 1–4 before leaving for Yusnaan! Clear Suspicious Spheres (sq-06, 08:00–17:00), Like Clockwork (sq-04, 08:00–18:00), Faster Than Lightning (sq-09, 10:00–15:00 — save before racing!), Buried Passion Visit 1/3 (sq-15, 10:00–19:00), and Dying Wish (sq-05, Emporium 11:00–17:00). Start The Avid Reader (sq-13 — talk to Ranulph, then Mitka in the Commercial District 05:00–01:00) & Voices from the Grave (sq-20), and complete The Angel’s Tears Visit 2/4 (sq-11, 16:00–21:00, 50 Gil).',
+        routeGuides: [
+          {
+            title: 'The Girl Who Cried Wolf (sq-16) — Exact 5-Stop Phone Booth Order',
+            badge: '24h / Step',
+            summary:
+              'Opens for the entire day (06:00–06:00) immediately after clearing MQ 1-5. Failing to start today permanently fails the quest; once started, answer each next call within 24 in-game hours of the previous call.',
+            sections: [
+              {
+                heading: '5-Stop Ringing Booth Sequence',
+                ordered: true,
+                steps: [
+                  'North Station Plaza phone booth (SE side): Answer the ringing phone for Louise’s initial call.',
+                  'Forsaken Graveyard Gate phone booth: Answer the second ringing booth right outside the graveyard entrance.',
+                  '1st Ave phone booth: Answer the third call along 1st Avenue (NW of South Station Plaza).',
+                  'Old Theater phone booth (near South Station): Answer the fourth call, then IMMEDIATELY speak with the man standing beside the booth (he claims it is a prank — mandatory to advance!).',
+                  'The Warren — Wall of Wealth (00:00–06:00): Enter after midnight and catch up with Louise at the same Wall of Wealth where you inspected the 4th cipher digit to complete the quest.',
+                ],
+              },
+            ],
+          },
+        ],
         checkIds: ['sq-16', 'sq-06', 'sq-04', 'sq-09', 'sq-05'],
         missable: true,
         linkedQuestId: 'sq-16',
@@ -301,7 +386,27 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'Start Free Will & MQ 2-1: The Great Break-In (18:00 Tour)',
         kind: 'main',
         details:
-          'Arrive in Yusnaan and talk to Diviner I in Fountain Square to start Free Will (sq-28 — mark your calendar to return tomorrow between 06:00–17:59!). Buy the Sneaking-In Ticket (2,000 Gil) and enter the Industrial Area tour gate strictly at 18:00. Clear the Cyclops, grab the Jade Hair Comb & Bronze Pocket Watch (cop-17), and sneak into Augur’s Quarter.',
+          'Arrive in Yusnaan and talk to Diviner I in Fountain Square to start Free Will (sq-28 — mark your calendar to return tomorrow between 06:00–17:59!). Try the Augur’s Quarter main gate, buy the Sneaking-In Ticket (2,000 Gil) from the pink-suited drumming Tour Guide, and enter the Industrial Area north gate between 18:00 and 19:00. Beat the Cyclops, loot the ID Card past 2 Skeletons, grab Jade Hair Comb & Bronze Pocket Watch (cop-17), and open Augur’s Quarter.',
+        routeGuides: [
+          {
+            title: 'MQ 2-1: The Great Break-In — Exact ID Card & Industrial Tour Route',
+            badge: '18:00–19:00',
+            sections: [
+              {
+                heading: 'Step-by-Step Infiltration & Fallback',
+                ordered: true,
+                steps: [
+                  'Augur’s Quarter Main Gate (south end): Inspect the gate console (denied entry) and speak with the Knowledgeable Tourist nearby.',
+                  'Tour Guide (Pleasure Alley / Reveler’s Quarter): Head down and right to find the man in a pink/purple party suit playing a drum; buy the Sneaking-In Ticket for 2,000 Gil.',
+                  'Industrial Area North Gate (18:00–19:00): Show the ticket to the gatekeeper between 18:00 and 19:00 (arriving early gives a wait prompt straight to 18:00).',
+                  'Supply Line → Warehouse District: Follow the linear catwalks, defeat the Cyclops event boss at the end, and drop into the Warehouse District.',
+                  'ID Card & Exit: Follow the blue marker past 2 Skeletons to pick up the glowing ID Card, unlock the Underground Route console gates, emerge into Pleasure Alley, and unlock Augur’s Quarter.',
+                  'Fallback (if missed): If you end the day after beating Cyclops without looting the ID Card, the Tour Guide sells a replacement ID Card for 15,000 Gil.',
+                ],
+              },
+            ],
+          },
+        ],
         checkIds: ['cop-17'],
         missable: true,
         linkedQuestId: 'sq-28',
@@ -314,10 +419,46 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'MQ 2-2: Fireworks Missables (00:30 Cutoff) & Fighting Actress',
         kind: 'cutoff',
         details:
-          'During MQ 2-2 ONLY: immediately clear Fireworks in a Bottle (sq-21, 19:00–23:00 — fails at 00:00!) and Fireworks for a Steal (sq-25) for 11 total Fireworks. Turn in 10+ Fireworks to the Director BEFORE 00:30! Also win The Fighting Actress (sq-22, Slaughterhouse 19:00–03:00) for the Midnight Mauve garb and check the Chocobo Girl poster (cop-18).',
+          'During MQ 2-2 ONLY: immediately clear Fireworks in a Bottle (sq-21, 19:00–23:00 — fails if not delivered before 23:00!) and Fireworks for a Steal (sq-25, return to Funicula — keeping them fails!) for 11 total Fireworks. Turn in 10+ Fireworks to the Pyrotechnician Boss BEFORE 00:30, grab the Chocobo Girls password ("meow-meow, choco-chow") for Miqo’te Dress & poster phone no. (cop-18), and clear The Fighting Actress (sq-22, Slaughterhouse 19:00–03:00) for Midnight Mauve.',
         tactics: [
           'Use Chronostasis heavily between 19:00 and 00:30 so you never miss the 23:00 bottle or 00:30 fireworks cutoffs.',
-          'At 00:00, Teleport to Luxerion Warren to finish the final phone call for The Girl Who Cried Wolf (sq-16), then Teleport right back to Yusnaan before 03:00!',
+          'At 00:00, Teleport to Luxerion Warren (Wall of Wealth) to finish Stop #5 of The Girl Who Cried Wolf (sq-16), then Teleport right back to Yusnaan before 03:00!',
+        ],
+        routeGuides: [
+          {
+            title: 'MQ 2-2: Fastest 10+ Fireworks Route, Miqo’te Dress & Slaughterhouse Stage Cue',
+            badge: '00:30 / 03:00',
+            summary:
+              'Complete sq-21 + sq-25 first for 11 Fireworks (zero wasted time, and both quests vanish forever once MQ 2-2 finishes). All alternative firework sources and the exact 02:45–03:00 stage cue are below.',
+            sections: [
+              {
+                heading: 'Recommended 2-Quest Route (11 Fireworks Total)',
+                ordered: true,
+                steps: [
+                  'Speak with Director Sarzhak (after 19:00) and the Pyrotechnician Boss under the Statue of God for Boss’s Note (10+ Fireworks due before 00:30).',
+                  'Fireworks in a Bottle (sq-21, 19:00–23:00): Talk to the Drunk Pyrotechnician on Central Avenue, buy Bacchus’s Brew (1,000 Gil) from a waiter at Banquet of the Lord (east Glutton’s Quarter), and return BEFORE 23:00 for 4× Fireworks.',
+                  'Fireworks for a Steal (sq-25, 19:00–03:00, MQ 2-2 only): Talk to Funicula (west Glutton’s Quarter near Road to War), defeat the Skata’ne on Road of War for 5× stolen Fireworks, return them to Funicula (keeping them FAILS the quest!), then follow him to his shop in Hawker’s Row and talk again for 7× Fireworks.',
+                  'Return 10+ Fireworks to the Pyrotechnician Boss before 00:30, then talk to Director Sarzhak upstairs.',
+                ],
+              },
+              {
+                heading: 'Alternative Fireworks & Bonus Miqo’te Dress',
+                steps: [
+                  '4 Pyrotechnician Map Markers (Boss’s Note): Cactuar Statue in Reveler’s Quarter before 22:30 (3×) · Central Avenue via sq-21 before 23:00 (4×) · near Slaughterhouse before 23:30 (3×) · north toward Monorail Station before 00:00 (2×).',
+                  'Chocobo Girls Password & Miqo’te Dress (17:00–03:00): Inspect the wall poster behind the Blitz Lv.2 chest south of the station (and the back alley poster for Chocobo Girl’s Phone No. / cop-18) for password "meow-meow, choco-chow". Talk to all 4 girls (2 in Glutton’s Quarter, 1 in Champion’s Quarter, 1 in Reveler’s Quarter) for 1× Firework each + the Miqo’te Dress garb.',
+                  'Slaughterhouse Arena Fireworks (19:00–03:00): Two bouts 19:00–23:00 pay 4× each; 23:00–01:00 pays 2×; 01:00–03:00 pays 3× (too late for same night’s 00:30 deadline).',
+                ],
+              },
+              {
+                heading: 'Slaughterhouse Stage Sequence (sq-22) & 02:45–03:00 Cue',
+                ordered: true,
+                steps: [
+                  'Talk to Slaughterhouse Zoe (Champion’s Quarter, 19:00–03:00) for The Fighting Actress and win 3 sequential bouts (Ice excels on all 3): 5× Gremlin → 1× Anubys → 1× Zaltys Brimstone to claim Midnight Mauve.',
+                  'Equip Midnight Mauve as your DEFAULT Schema (so Lightning wears it in the field) and speak with Director Sarzhak during the 02:45–03:00 cue window (arriving 19:00–02:45 prompts a time-skip straight to 03:00). Grants Femme Fatale and launches MQ 2-3.',
+                ],
+              },
+            ],
+          },
         ],
         checkIds: ['sq-21', 'sq-25', 'sq-22', 'cop-18'],
         missable: true,
@@ -331,11 +472,34 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'MQ 2-3: A Solitary Patron (Yusnaan Patron Boss)',
         kind: 'boss',
         details:
-          'Speak to the Director wearing Midnight Mauve before 03:00 to trigger the Song of the Savior show, infiltrate Patron’s Palace, and defeat Snow Villiers (400,000 HP Normal on Days 1–5; scales to Snow+ 700,000 HP on Day 6 and Snow++ 1,000,000 HP on Day 10!). Grants +1 Max EP, Ghostly Hood, and Hope at the Edge of Despair.',
+          'Speak to Director Sarzhak wearing Midnight Mauve as default Schema (02:45–03:00 cue or time-skip) to trigger the Song of the Savior show, navigate Snow’s Palace switches and the Ice-Corridor detour for Serah’s Pendant, and defeat Snow Villiers (320k Easy / 400k Normal / 1.4M Hard on Days 1–5; scales to Snow+ 700k Normal on Day 6 and Snow++ 1.0M Normal on Day 10!). Grants +1 Max EP, Ghostly Hood, and Hope at the Edge of Despair.',
         tactics: [
-          'Weak to Fire (150%); resists Ice (10%). Equip Fira / Flamestrike and Black Mage or Midnight Mauve.',
+          'Weak to Fire (150%); resists Ice (10%). Equip Fira / Flamestrike, Frostbane Choker (looted in Switch Room #3), and Black Mage or Midnight Mauve.',
           'READ HIS STANCES: Chaos Charge = attack aggressively for double stagger; Recast = counters magic (use PHYSICAL only); Riposte = counters physical (use MAGIC only).',
-          'Grab palace Statue Fragments (cop-20) along the halls on your way out or on Day 5.',
+          'Grab 2× Statue Fragments (cop-20) right behind your drop-in spot in Hero’s Garden before entering the palace.',
+        ],
+        routeGuides: [
+          {
+            title: 'MQ 2-3: Snow’s Palace Switch Rooms & Ice-Corridor Route',
+            badge: 'Palace Route',
+            summary:
+              'Chain Chronostasis using the frequent Chaos Infusions inside the palace so this entire dungeon costs minimal clock time.',
+            sections: [
+              {
+                heading: 'Hero’s Garden → 3 Switch Rooms → Ice Door & Serah’s Pendant',
+                ordered: true,
+                steps: [
+                  'Hero’s Garden → Passageway: Check behind you for 2× Statue Fragment (cop-20) and SW corner for Thorn of Courage, enter the palace, retrace the Prologue Ballroom route upstairs, and unlock the Prologue locked door with your ID Card.',
+                  'Switch Room #1: Hit the switch, pass south, climb the left ladder in the next room for Flamestrike Lv.2, drop down, and exit east.',
+                  'Switch Room #2: Climb the stacked crates and loop the upper perimeter to press the switch; drop through the opened door and turn right for Heavy Guard Lv.2 before taking the left path.',
+                  'Switch Room #3: Climb the stacked crates straight ahead (ignore the first ladder), loop around to the second ladder, hit the switch, and loot Frostbane Choker (equip now for Snow’s Ice attacks!).',
+                  'Friendly Guard & Ice Door: Hop over the crates past the guard shop (restock Potions/Phoenix Downs if needed), climb upstairs to hit the sealed Ice Door, and grab Prophecy of Aspiration to the east.',
+                  'Ice-Corridor Detour (Serah’s Pendant): Head west past the Ice Door and north up the ladder past the cage into the switch room → climb the center ladder and follow the upper perimeter to press the switch → drop down, defeat 2× Anubys guarding the door, claim Serah’s Pendant inside the cell, and drop down the nearby shaft.',
+                  'Boss Door: Head east/south over the crates and back up the ladder past the guard shop to the Ice Door — save, equip Fire + Frostbane Choker, and open the door for Snow Villiers.',
+                ],
+              },
+            ],
+          },
         ],
         checkIds: ['ach-lr-04'],
         linkedEnemyId: 'enemy-snow',
@@ -412,8 +576,8 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
     realTitle: 'Dead Dunes MQ 4-4/4-5 (Grendel) & Wildlands MQ 5-1/5-2/5-4',
     regions: 'The Ark → Dead Dunes (Day) → Wildlands (Evening/Night)',
     summary:
-      'Beat the Dead Dunes Temple Ruins boss today before Day 7/8 scaling turns it into Parandus (480,000 HP) and before Fang departs. Then return to the Wildlands to unlock Chocobo Glide and start Main Quest 5.',
-    cutoffWarning: 'BOSS SCALING & PARTY CUTOFF: Clear MQ 4-5 by Day 6 (before Parandus replaces Grendel on Day 7/8). Fang leaves permanently once you finish 4-5 — decide now whether to hunt Skeleton Ω with her help!',
+      'Beat the Dead Dunes Temple Ruins boss today before Day 7 scaling turns it into Parandus (480,000 HP on Days 7–9; 600,000 HP on Days 10–12) and before Fang departs. Then return to the Wildlands to unlock Chocobo Glide and start Main Quest 5.',
+    cutoffWarning: 'BOSS SCALING & PARTY CUTOFF: Clear MQ 4-5 by Day 6 (before Parandus replaces Grendel strictly on Day 7). Fang leaves permanently once you finish 4-5 — decide now whether to hunt Skeleton Ω with her help!',
     blocks: [
       {
         timeWindow: '06:00–14:00',
@@ -423,9 +587,46 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'MQ 4-4 Murals of the Gods, Bhakti & Pre-Gate Prep',
         kind: 'main',
         details:
-          'Grab Bronze Malistone ×5 in the Ark and check Day 6 shop upgrades (Hi-Potions, Sorcery Level Boost, Rare Merchant Vigilance garb). Collect the 3 Desert Shrine Tablets (using Pilgrim’s Cruxes), view all 3 Murals in the Temple Ruins to assemble the Saint’s Crux (MQ 4-4), and immediately finish The Life of a Machine (sq-60; 3× Bhakti’s Oil). Accept What Rough Beast Slouches (sq-65) and Last One Standing (sq-59).',
+          'Grab Bronze Malistone ×5 in the Ark and check Day 6 shop upgrades (Hi-Potions, Sorcery Level Boost, Rare Merchant Vigilance garb). Collect the 3 Desert Shrine Tablets (Grave of the Colossi, Atomos’s Sands, Dry Floodlands), assemble Crux Body → Crux Tip → Crux Base into the Saint’s Crux across the 3 Temple Ruins Murals (MQ 4-4), and finish The Life of a Machine (sq-60; 3× Bhakti’s Oil). Accept What Rough Beast Slouches (sq-65), Skeletons in the Closet (sq-66), and Last One Standing (sq-59).',
         tactics: [
+          'Timed Temple Ruins doors swap hourly: Red doors open on ODD hours, Blue doors open on EVEN hours.',
           'If doing Skeletons in the Closet (sq-66) with Fang before opening the Sacred Gate, make sure you ALREADY hold 25 Dead Man’s Teeth and 28 Yellowed Skulls (otherwise leave Skeleton Ω for Ultimate Lair Floor 20!).',
+        ],
+        routeGuides: [
+          {
+            title: 'Dead Dunes 3 Tablet Shrines, Sacred Grove Mural Order & Skeleton Ω Tip',
+            badge: 'MQ 4-4',
+            summary:
+              'Visit the 3 desert Shrines of the Tablet in any order (extra Pilgrim’s Cruxes are sold inside Ruffian’s main building), then run the 3 Temple Ruins Murals from Sacred Grove to fuse the Saint’s Crux.',
+            sections: [
+              {
+                heading: 'All 3 Desert Shrines of the Tablet (Any Order)',
+                ordered: true,
+                steps: [
+                  'Grave of the Colossi Shrine: North of Ruffian near the Cactuar waystone; pass the Bandit’s Bloodseal and spend 1× Pilgrim’s Crux to enter. (Skeletons ambush you on the way back out.)',
+                  'Atomos’s Sands Shrine: North of Ruffian, built into the base of fal’Cie Atomos’s resting place (Cactuar waystone outside). Loot Bhakti’s Oil down the entrance to the left and Pretty Orb in the antechamber.',
+                  'Dry Floodlands Shrine: Southwest of Oasis Lighthouse against the left of two rock clumps (Cactuar waystone beside it). Loot Bhakti’s Oil and the Pain Dampener sphere in the main chamber on the way out.',
+                ],
+              },
+              {
+                heading: 'Sacred Grove → 3 Murals → Saint’s Crux Synthesis Order',
+                ordered: true,
+                steps: [
+                  'Twilight Gallery → Crux Body: From Sacred Grove (where Bhakti stands north for sq-60), head south down the long hall (grab side-room Pilgrim’s Cruxes), hit the red device at the end to unlock the door you passed, then go north into Twilight Gallery and insert Tablet #1.',
+                  'Gallery of Creation → Crux Tip: Continue west through the red-marked door past the Gurangatch (Collector Catalog behind it), climb into the Golden Chamber (follow the upper west wall → drop for Demon Claw → dead-tree room south then east past the Earth Eater area → north to the Cactuar waystone → two rooms south to hit the eastern corridor switch → through the Pilgrim’s Crux door & teleport stone), then head east down Path of the Dead and take the RIGHT split to insert Tablet #2.',
+                  'Gallery of Forgetfulness → Crux Base → Saint’s Crux: Warp back to Sacred Gate via the Cactuar waystone, enter the unlocked side door directly beside the sealed Sacred Gate, and insert Tablet #3 to automatically fuse Crux Body + Crux Tip + Crux Base into the Saint’s Crux.',
+                ],
+              },
+              {
+                heading: 'Skeleton Extinction Room Tip (sq-66)',
+                steps: [
+                  'Accept Skeletons in the Closet (sq-66) from Jamus at the south bar in Ruffian after activating at least one mural (Crux Body).',
+                  '60 kills spawn Skeleton Ω: Slash Skeleton statues blocking Temple Ruins doorways (Sacred Grove / Golden Chamber hallways) for guaranteed spawns + Yellowed Skulls, and clear the Grave of the Colossi Shrine exit ambush — easiest while Fang fights alongside you before MQ 4-5! Alternatively, skip all field grinding and defeat Skeleton Ω on Ultimate Lair Floor 20 (Day 13).',
+                  'HOLD 25× Dead Man’s Teeth (Climbing the Ranks I & II) and 28× Yellowed Skulls (Pride and Greed I–III) before killing Skeleton Ω!',
+                ],
+              },
+            ],
+          },
         ],
         checkIds: ['sq-60', 'sq-66'],
         missable: true,
@@ -439,7 +640,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'MQ 4-5: The Holy Clavis (Dead Dunes Shrine Boss)',
         kind: 'boss',
         details:
-          'Open the Sacred Gate with the Saint’s Crux and defeat Grendel (380,000 HP Normal on Days 1–6; scales to Parandus 480,000 HP on Day 7/8+). Grants +1 Recovery Item Slot, Preta Hood, and The Mystery of the Holy Clavis.',
+          'Open the Sacred Gate with the Saint’s Crux and defeat Grendel (304k Easy / 380k Normal / 1.33M Hard on Days 1–6; strictly replaced by Parandus on Day 7: 480,000 Normal on Days 7–9, scaling to 600,000 Normal on Days 10–12!). Grants +1 Recovery Item Slot, Preta Hood (2nd: Preta Hood+; 3rd: Preta Crown), and The Mystery of the Holy Clavis.',
         tactics: [
           'Weak to Wind (150%); resists Lightning (50%). Bring Aero / Aerora / Galestrike.',
           'Break Protective Circle by attacking aggressively during Séance, then stagger again once barriers shatter.',
@@ -456,7 +657,44 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'Unlock Chocobo Glide, Start MQ 5 & Night Wildlands Quests',
         kind: 'main',
         details:
-          'Feed the Angel of Valhalla to 250 points to unlock full Glide (Stage 2/3; maxing him unlocks The Chocobo’s Savior). Glide into NW Eremite Plains to reach Sazh’s Crash Site (MQ 5-1), follow the chick outside for Fragment of Mischief (MQ 5-2), and turn in the Moogle Fragment + Soul Seeds to any Seedhunter for Fragment of Radiance (MQ 5-4). Plant Tantal Greens (12h) for The Old Man and the Field (sq-46), and clear The Secret Lives of Sheep (sq-51, 18:00–05:59) and Matchmaker (sq-57).',
+          'Feed the Angel of Valhalla to 250 points for Lv. 2 Glide (and 400 points for Lv. 3 Max + The Chocobo’s Savior using the 4 respawning Yeul’s Flowers). Glide from Research Camp west and north across NW Eremite Plains to Sazh’s Wrecked Airship (MQ 5-1), follow the chocobo chick outside for Fragment of Mischief (MQ 5-2), and deliver the Moogle Fragment + Soul Seeds to any Seedhunter for Fragment of Radiance (MQ 5-4). Plant Tantal Greens (12h) for The Old Man and the Field (sq-46), and clear The Secret Lives of Sheep (sq-51, 18:00–05:59) and Matchmaker (sq-57).',
+        routeGuides: [
+          {
+            title: 'MQ 5-1 to 5-6: Exact Sources for All 5 of Sazh’s Soul Fragments',
+            badge: '5 Fragments',
+            summary:
+              'Reach Sazh’s Wrecked Airship in NW Eremite Plains (from Research Camp → west → north across the plateau; loot Broken Gyroscope behind the ship) to start MQ 5-1. Gather all 5 Soul Fragments in any order, then return to Sazh for +1 Max EP and +1 Recovery Item Slot.',
+            sections: [
+              {
+                heading: 'All 5 Soul Fragment Locations & Triggers',
+                ordered: true,
+                steps: [
+                  'MQ 5-2 — Fragment of Mischief (Wrecked Airship / Chocobo Chick): Immediately after speaking with Sazh inside the airship, follow the chocobo chick outside and open the treasure sphere right beside the hull.',
+                  'MQ 5-3 — Fragment of Smiles (Canvas of Prayers — Key to Her Heart, cop-75): Speak to Chocolina at any Canvas board to post Key to Her Heart, pick up Beloved’s Gift from the treasure sphere at the extreme southwest corner of the Wildlands (past Aryas Village where the road meets the Dead Dunes), and turn it in to Chocolina.',
+                  'MQ 5-4 — Fragment of Radiance (Moogle Village + Soul Seed Trader): Join Seedhunters via Soul Seeds (sq-08, Baird in Luxerion Arcade) and clear Peace and Quiet, Kupo (sq-43, Moogle Village 19:00–07:00) for the Moogle Fragment; sell a Soul Seed and trade the Moogle Fragment to any Soul Seed trader.',
+                  'MQ 5-5 — Fragment of Courage (Yusnaan Slaughterhouse Special Match): Enter the Slaughterhouse in Yusnaan’s Champion’s Quarter (19:00–03:00, after MQ 2-2) and defeat Zaltys Brimstone in the special match (weak to Ice).',
+                  'MQ 5-6 — Fragment of Kindness (Dead Dunes Oasis Lighthouse — Cactair): Warp to Dry Floodlands Shrine, head NE toward Oasis Lighthouse, spend 1× Pilgrim’s Crux on the monument to dispel the sandstorm, and defeat Cactair (200 HP, takes 1 dmg/hit, absorbs Ice — spam fast multi-hit Light Attack/Blitz; first two 1,000 Needles casts fail, third hits hard).',
+                ],
+              },
+            ],
+          },
+          {
+            title: 'Chocobo Lv. 2 (250 pts) → Lv. 3 (400 pts) — All 4 Yeul’s Flower Spots',
+            badge: '+50 pts / 24h',
+            sections: [
+              {
+                heading: '24-Hour Respawning Yeul’s Flower Circuit (Unlocked via Chocobo Cheer, sq-42)',
+                ordered: true,
+                steps: [
+                  'City of Ruins — northeast corner.',
+                  'Aryas Village — small ravine west of the village.',
+                  'Jagd Woods — fifth forest clearing (north section).',
+                  'Eremite Plains — up in the hills (accessible as soon as Lv. 2 Glide unlocks at 250 pts).',
+                ],
+              },
+            ],
+          },
+        ],
         checkIds: ['sq-46', 'sq-51', 'sq-57', 'ach-lr-12'],
         linkedQuestId: 'sq-51',
       },

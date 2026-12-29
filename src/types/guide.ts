@@ -29,6 +29,19 @@ export type LrRegion =
 
 export type ScheduleBlockKind = 'main' | 'side' | 'prep' | 'boss' | 'cutoff' | 'lair';
 
+export interface WalkthroughGuideSection {
+  heading?: string;
+  ordered?: boolean;
+  steps: string[];
+}
+
+export interface WalkthroughRouteGuide {
+  title: string;
+  badge?: string;
+  summary?: string;
+  sections: WalkthroughGuideSection[];
+}
+
 export interface ScheduleBlock {
   timeWindow: string;
   region: LrRegion;
@@ -38,6 +51,7 @@ export interface ScheduleBlock {
   kind: ScheduleBlockKind;
   details: string;
   tactics?: string[];
+  routeGuides?: WalkthroughRouteGuide[];
   checkIds?: string[];
   missable?: boolean;
   isNgPlus?: boolean;
@@ -71,6 +85,7 @@ export interface SideQuestEntry {
   missableNote?: string;
   mutuallyExclusiveWith?: string;
   ngPlusOnly?: boolean;
+  routeGuides?: WalkthroughRouteGuide[];
   tags: ScopeTag[];
 }
 

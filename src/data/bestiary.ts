@@ -35,7 +35,7 @@ export const BESTIARY_SCALING_NOTES: BestiaryScalingNotes = {
       days: 'Days 10–12',
       hpMultiplier: '×2.0',
       abilityDropRank: 'Lv.3 (Last Ones: Lv.4)',
-      note: 'Tier 3 scaling; Snow++ (1,000,000 HP) replaces Snow+ on Day 10.',
+      note: 'Tier 3 scaling; Snow++ (1,000,000 HP) replaces Snow+ and Parandus scales to 600,000 Normal HP on Day 10.',
     },
     {
       days: 'Day 13 (Extra Day)',
@@ -1025,7 +1025,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     spoilerSafeName: 'Luxerion Hunter Boss',
     category: 'Main Boss',
     region: 'Luxerion',
-    baseHp: '320,000 (Days 1–6 fixed)',
+    baseHp: '320,000 Normal (Days 1–6; Easy: 256,000; Hard: 1,120,000)',
     extinctionCount: null,
     affinities: {
       Fire: 'Normal',
@@ -1044,7 +1044,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       'Meteor Javelin launches Lightning and prevents guarding if it connects — prioritize a clean Perfect Guard rather than trying to race the cast.',
       'Exploit Lightning weakness (150%) while avoiding Wind (50%).',
     ],
-    dayScalingNote: 'Fought during MQ 1-5 on Days 1–6 (320,000 HP Normal). Starting Day 7, he upgrades into Noel+ (860,000 HP, drops Endless Paradox).',
+    dayScalingNote: 'Fought during MQ 1-5 on Days 1–6 (256,000 Easy / 320,000 Normal / 1,120,000 Hard). Strictly on Day 7, he upgrades into Noel+ (860,000 Normal, drops Endless Paradox).',
     isBoss: true,
   },
   {
@@ -1053,7 +1053,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     spoilerSafeName: 'Luxerion Hunter Boss+ (Days 7–12)',
     category: 'Main Boss',
     region: 'Luxerion',
-    baseHp: '860,000 (Days 7–12 fixed)',
+    baseHp: '860,000 Normal (Days 7–12; Easy: 688,000; Hard: 3,010,000)',
     extinctionCount: null,
     affinities: {
       Fire: 'Normal',
@@ -1070,7 +1070,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       'Shares the exact move set and Lightning weakness (150%) of the Days 1–6 encounter, with much higher HP and higher status resistance.',
       'Perfect Guard Meteor Javelin after Blessing of Shadows to prevent getting launched out of guard stance.',
     ],
-    dayScalingNote: 'Replaces the base MQ 1-5 boss from Day 7 through Day 12 (860,000 HP Normal). Drops Endless Paradox instead of Shadow Hunter.',
+    dayScalingNote: 'Replaces the base MQ 1-5 boss from Day 7 through Day 12 (688,000 Easy / 860,000 Normal / 3,010,000 Hard). Drops Endless Paradox instead of Shadow Hunter.',
     isBoss: true,
   },
   {
@@ -1079,7 +1079,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     spoilerSafeName: 'Yusnaan Patron Boss',
     category: 'Main Boss',
     region: 'Yusnaan',
-    baseHp: '400,000 (Days 1–5 fixed)',
+    baseHp: '400,000 Normal (Days 1–5; Easy: 320,000; Hard: 1,400,000)',
     extinctionCount: null,
     affinities: {
       Fire: 'Weak',
@@ -1097,7 +1097,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       'Chaos Charge is your prime stagger window — unleash Fire (150% weakness; Ice is 10%) and heavy hits before Impact Driver, Brutal Bash, Fist of Destruction, and Chaos Geyser fire.',
       'Depths of Despair boosts his offensive stats while retaining the exact Recast / Riposte / Chaos Charge counter system.',
     ],
-    dayScalingNote: 'Base 400,000 HP form appears on Days 1–5. Upgraded Snow+ begins on Day 6 (700,000 HP, Days 6–9) and Snow++ begins on Day 10 (1,000,000 HP, Days 10–12).',
+    dayScalingNote: 'Base form appears on Days 1–5 (320,000 Easy / 400,000 Normal / 1,400,000 Hard). Upgraded Snow+ begins on Day 6 (700,000 Normal, Days 6–9) and Snow++ begins on Day 10 (1,000,000 Normal, Days 10–12).',
     isBoss: true,
   },
   {
@@ -1106,7 +1106,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     spoilerSafeName: 'Yusnaan Patron Boss+ (Days 6–9)',
     category: 'Main Boss',
     region: 'Yusnaan',
-    baseHp: '700,000 (Days 6–9 fixed)',
+    baseHp: '700,000 Normal (Days 6–9; Easy: 560,000; Hard: 2,450,000)',
     extinctionCount: null,
     affinities: {
       Fire: 'Weak',
@@ -1122,7 +1122,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     bossTelegraphs: [
       'Begins on Day 6 (not Day 7!). Retains Fire weakness (150%), 90% Ice resistance, and Recast/Riposte counter stances with elevated HP and attack power.',
     ],
-    dayScalingNote: 'MQ 2-3 Day 6–9 upgraded form (700,000 HP Normal). Clear Yusnaan by Day 5 to face the 400,000 HP baseline instead.',
+    dayScalingNote: 'MQ 2-3 Day 6–9 upgraded form (560,000 Easy / 700,000 Normal / 2,450,000 Hard). Clear Yusnaan by Day 5 to face the 400,000 Normal baseline instead.',
     isBoss: true,
   },
   {
@@ -1131,7 +1131,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     spoilerSafeName: 'Yusnaan Patron Boss++ (Days 10–12)',
     category: 'Main Boss',
     region: 'Yusnaan',
-    baseHp: '1,000,000 (Days 10–12 fixed)',
+    baseHp: '1,000,000 Normal (Days 10–12; Easy: 800,000; Hard: 3,500,000)',
     extinctionCount: null,
     affinities: {
       Fire: 'Weak',
@@ -1145,9 +1145,9 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     normalDrops: 'Ghostly Hood (guaranteed Head Accessory pickup)',
     hardDrops: 'Chill, Crystal Malistone, Life Smeltwater',
     bossTelegraphs: [
-      'Highest day-scaled tier of the MQ 2-3 boss (1,000,000 Normal HP). Punishes mistimed Recast/Riposte counters severely; maintain Fire bursts during Chaos Charge.',
+      'Highest day-scaled tier of the MQ 2-3 boss (800,000 Easy / 1,000,000 Normal / 3,500,000 Hard). Punishes mistimed Recast/Riposte counters severely; maintain Fire bursts during Chaos Charge.',
     ],
-    dayScalingNote: 'MQ 2-3 Days 10–12 tier (1,000,000 HP Normal). Identical Ghostly Hood drop to earlier tiers.',
+    dayScalingNote: 'MQ 2-3 Days 10–12 tier (800,000 Easy / 1,000,000 Normal / 3,500,000 Hard). Identical Ghostly Hood drop to earlier tiers.',
     isBoss: true,
   },
   {
@@ -1156,7 +1156,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     spoilerSafeName: 'Wildlands Temple Boss',
     category: 'Main Boss',
     region: 'Wildlands',
-    baseHp: '230,000 (Days 1–12 fixed)',
+    baseHp: '230,000 Normal (Days 1–12 fixed; Easy: 184,000; Hard: 805,000)',
     extinctionCount: null,
     affinities: {
       Fire: 'Normal',
@@ -1173,9 +1173,9 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       'Commando mode opens with Megaflare — immediately switch to your defensive Schema and Perfect Guard it. Follow with physical combos to build Stagger.',
       'Ravager mode announces "Readying..." → "Gathering energy..." → "Ready!", unleashing 3–4 random casts of Flare, Chill, Surge, and Tornado. Build stagger with elemental magic.',
       'Below ~66% HP he accelerates; near ~33% HP he uses Absolution (cleanses debuffs), Body and Soul (heals/buffs), and Invigorate (refreshes stagger gauge). Veil renders status ailments impractical.',
-      'Pop Overclock immediately after any Stagger to melt his relatively compact 230,000 HP bar.',
+      'Pop Overclock immediately after any Stagger to melt his relatively compact 230,000 Normal HP bar.',
     ],
-    dayScalingNote: 'Fixed 230,000 Normal HP across Days 1–12 — NEVER scales by day! Safe to tackle as soon as Chocobo Glide is unlocked.',
+    dayScalingNote: 'Fixed across Days 1–12 (184,000 Easy / 230,000 Normal / 805,000 Hard) — NEVER scales by day! Safe to tackle as soon as Chocobo Glide is unlocked.',
     isBoss: true,
   },
   {
@@ -1184,7 +1184,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     spoilerSafeName: 'Dead Dunes Shrine Boss',
     category: 'Main Boss',
     region: 'Dead Dunes',
-    baseHp: '380,000 (Days 1–6 fixed)',
+    baseHp: '380,000 Normal (Days 1–6; Easy: 304,000; Hard: 1,330,000)',
     extinctionCount: null,
     affinities: {
       Fire: 'Normal',
@@ -1195,14 +1195,14 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       Magic: 'Normal',
     },
     staggerCondition: 'Attack while Protective Circle is active (effectiveness jumps sharply during Séance) to break the barrier, then continue attacking once barriers fall.',
-    normalDrops: 'Preta Hood (guaranteed Head Accessory pickup)',
+    normalDrops: 'Preta Hood (1st kill; 2nd: Preta Hood+; 3rd: Preta Crown — guaranteed Head Accessory pickup)',
     hardDrops: 'Surge, Crystal Malistone, Soul Smeltwater',
     bossTelegraphs: [
       'Opens with Protective Circle (Protect/Shell, elevated Keep, Fire/Ice/Lightning/Wind halved and Physical/Magic reduced to 40%). Staggering him breaks the circle and inflicts Unprotected + Unshelled.',
       'Breath of Rancor and Séance inflict severe ailments; Séance → Shadow Clan is his most dangerous combo.',
       'Bring Wind spells (150% weakness) and Perfect Guard Séance / Shadow Clan rather than getting locked down by Pain or Fog.',
     ],
-    dayScalingNote: 'Fought in the Clavis Chamber during MQ 4-5 on Days 1–6 (380,000 HP fixed). From Day 7 onward, Parandus (480,000 HP) replaces Grendel.',
+    dayScalingNote: 'Fought in the Clavis Chamber during MQ 4-5 on Days 1–6 (304,000 Easy / 380,000 Normal / 1,330,000 Hard). Strictly on Day 7, Parandus replaces Grendel (480,000 Normal on Days 7–9; 600,000 Normal on Days 10–12).',
     isBoss: true,
   },
   {
@@ -1211,7 +1211,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     spoilerSafeName: 'Dead Dunes Shrine Boss+',
     category: 'Main Boss',
     region: 'Dead Dunes',
-    baseHp: '480,000 (Days 7–12 fixed)',
+    baseHp: '480,000 (Days 7–9) / 600,000 (Days 10–12) Normal (Easy: 384,000 / 480,000; Hard: 1,680,000 / 2,100,000)',
     extinctionCount: null,
     affinities: {
       Fire: 'Normal',
@@ -1222,13 +1222,13 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       Magic: 'Normal',
     },
     staggerCondition: 'Identical to Grendel: build stagger while Protective Circle is up (strongest during Séance), then stagger again once barriers drop.',
-    normalDrops: 'Preta Hood (guaranteed Head Accessory pickup)',
+    normalDrops: 'Preta Hood (1st kill; 2nd: Preta Hood+; 3rd: Preta Crown — guaranteed Head Accessory pickup)',
     hardDrops: 'Surge, Crystal Malistone, Soul Smeltwater',
     bossTelegraphs: [
-      'Uses the exact Protective Circle, Breath of Rancor, and Séance → Shadow Clan rotation as Grendel with 480,000 fixed Normal HP.',
-      'Fixed at 480,000 Normal HP throughout Days 7–12. Exploit Wind weakness and break Protective Circle during Séance.',
+      'Uses the exact Protective Circle, Breath of Rancor, and Séance → Shadow Clan rotation as Grendel, with higher HP across two day bands.',
+      'Scales up on Days 10–12: 480,000 Normal (384,000 Easy / 1,680,000 Hard) on Days 7–9, rising to 600,000 Normal (480,000 Easy / 2,100,000 Hard) on Days 10–12. Exploit Wind weakness (150%) and break Protective Circle during Séance.',
     ],
-    dayScalingNote: 'Replaces Grendel in Dead Dunes MQ 4-5 on Days 7–12 (fixed 480,000 HP Normal). Identical Preta Hood drop.',
+    dayScalingNote: 'Replaces Grendel in Dead Dunes MQ 4-5 strictly from Day 7 onward: Days 7–9 = 480,000 Normal (384k Easy / 1.68M Hard); Days 10–12 = 600,000 Normal (480k Easy / 2.1M Hard). Drops Preta Hood (2nd: Preta Hood+; 3rd: Preta Crown).',
     isBoss: true,
   },
 
@@ -1241,7 +1241,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     spoilerSafeName: 'Dead Dunes Flying Superboss',
     category: 'Superboss',
     region: 'Dead Dunes',
-    baseHp: '11,000,000 Normal (8.8M Easy / 38.5M Hard)',
+    baseHp: '11,000,000 Normal (Easy: 8,800,000; Hard: 38,500,000)',
     extinctionCount: null,
     affinities: {
       Fire: 'Normal',
@@ -1270,7 +1270,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     spoilerSafeName: 'Ultimate Lair Floor 33 Superboss',
     category: 'Superboss',
     region: 'Dead Dunes',
-    baseHp: '7,500,000 Normal (6.0M Easy / 26.25M Hard)',
+    baseHp: '7,500,000 Normal (Easy: 6,000,000; Hard: 26,250,000)',
     extinctionCount: null,
     affinities: {
       Fire: 'Normal',
@@ -1300,7 +1300,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     spoilerSafeName: 'Final Boss',
     category: 'Superboss',
     region: 'Final Day',
-    baseHp: '600k / 700k / 900k / 1.05M Normal (4 Forms; Hard: 2.1M / 2.45M / 3.15M / 3.675M)',
+    baseHp: '600k / 700k / 900k / 1.05M Normal (4 Forms; Easy: 480k / 560k / 720k / 840k; Hard: 2.1M / 2.45M / 3.15M / 3.675M)',
     extinctionCount: null,
     affinities: {
       Fire: 'Normal',
@@ -1329,7 +1329,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     spoilerSafeName: 'NG+ Day 14 Final Superboss',
     category: 'Superboss',
     region: 'Final Day',
-    baseHp: '4,000,000 + 5,000,000 Normal (2 Phases; Hard: 14M + 17.5M)',
+    baseHp: '4,000,000 + 5,000,000 Normal (2 Phases; Easy: 3.2M + 4.0M; Hard: 14M + 17.5M)',
     extinctionCount: null,
     affinities: {
       Fire: 'Normal',

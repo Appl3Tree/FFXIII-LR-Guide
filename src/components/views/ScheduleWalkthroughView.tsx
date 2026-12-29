@@ -41,6 +41,7 @@ import type {
 } from '../../types/guide';
 import { DayHorizonBanner } from '../svg/DayHorizonBanner';
 import { ScheduleMatrixSvg } from '../svg/ScheduleMatrixSvg';
+import { InlineRouteGuides } from '../ui/InlineRouteGuides';
 import { LrCheckbox } from '../ui/LrCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
@@ -129,6 +130,7 @@ function affinityChipClass(val: string): string {
 }
 
 interface EnemyHpBreakdown {
+  easy: string | null;
   normal: string;
   hard: string;
   omega: string | null;
@@ -136,10 +138,18 @@ interface EnemyHpBreakdown {
 
 function parseEnemyHpBreakdown(enemy: LrBestiaryEntry): EnemyHpBreakdown {
   const raw = enemy.baseHp;
-  const omegaMatch = /Ω:\s*([^)]+)/i.exec(raw);
+  const omegaMatch = /Ω:\s*([^;)]+)/i.exec(raw);
   const omega = omegaMatch ? omegaMatch[1]!.trim() : null;
 
-  const hardColonMatch = /Hard:\s*([^)]+)/i.exec(raw);
+  const easyColonMatch = /Easy:\s*([^;)]+)/i.exec(raw);
+  const easySuffixMatch = /([\d.,]+\s*[kKmM]?)\s+Easy/i.exec(raw);
+  const easy = easyColonMatch
+    ? easyColonMatch[1]!.trim()
+    : easySuffixMatch
+      ? easySuffixMatch[1]!.trim()
+      : null;
+
+  const hardColonMatch = /Hard:\s*([^;)]+)/i.exec(raw);
   const hardSuffixMatch = /([\d.,]+\s*[kKmM]?)\s+Hard/i.exec(raw);
   let hard: string | null = hardColonMatch
     ? hardColonMatch[1]!.trim()
@@ -165,10 +175,10 @@ function parseEnemyHpBreakdown(enemy: LrBestiaryEntry): EnemyHpBreakdown {
     .replace(/\s*\(Ω:[^)]+\)/i, '')
     .replace(/\s*Normal\s*\(([^)]+)\)/i, (_, inner: string) => {
       const cleaned = inner
-        .replace(/;?\s*Hard:[^;)]+/gi, '')
-        .split(/[;/]/)
+        .replace(/;?\s*(?:Easy|Hard):[^;)]+/gi, '')
+        .split(';')
         .map((part) => part.trim())
-        .filter((part) => part.length > 0 && !/\bHard\b/i.test(part));
+        .filter((part) => part.length > 0 && !/\b(?:Easy|Hard)\b/i.test(part));
       return cleaned.length > 0 ? ` (${cleaned.join(' · ')})` : '';
     })
     .trim();
@@ -177,6 +187,7 @@ function parseEnemyHpBreakdown(enemy: LrBestiaryEntry): EnemyHpBreakdown {
   }
 
   return {
+    easy,
     normal,
     hard: hard ?? '×3.5 Normal',
     omega,
@@ -269,8 +280,20 @@ function InlineEnemyIntelCard({
         </button>
       </div>
 
-      {/* Normal / Hard / Omega HP Breakdown */}
-      <dl className={`grid gap-2 text-xs ${hp.omega ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+      {/* Easy / Normal / Hard / Omega HP Breakdown */}
+      <dl
+        className={`grid gap-2 text-xs ${
+          hp.easy || hp.omega ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
+        }`}
+      >
+        {hp.easy && (
+          <div className="lr-plate-inset px-2.5 py-1.5">
+            <dt className="font-clock text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+              Easy HP
+            </dt>
+            <dd className="font-clock font-bold text-[var(--text-primary)] mt-0.5">{hp.easy}</dd>
+          </div>
+        )}
         <div className="lr-plate-inset px-2.5 py-1.5">
           <dt className="font-clock text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
             Normal HP
@@ -437,6 +460,8 @@ function InlineSideQuestCard({
         <strong className="text-[var(--text-primary)]">Requirements &amp; Notes:</strong>{' '}
         {cleanSpoilerText(sq.summary, spoilerSafe)}
       </p>
+
+      <InlineRouteGuides guides={sq.routeGuides} spoilerSafe={spoilerSafe} />
 
       {sq.missableNote && (
         <div className="callout-crimson px-3 py-2 text-xs text-[var(--text-primary)] flex items-start gap-2">
@@ -1167,6 +1192,13 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                     </div>
                   )}
 
+                  {/* Inline Step-by-Step Puzzle & Route Guides */}
+                  <InlineRouteGuides
+                    guides={block.routeGuides}
+                    spoilerSafe={spoilerSafe}
+                    indentClass="sm:ml-7"
+                  />
+
                   {/* Inline Collapsible Enemy Intel, Quest Briefings, & Sub-Check Pills */}
                   {(() => {
                     const dedupedCheckIds = Array.from(new Set(block.checkIds ?? []));
@@ -1211,7 +1243,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                         : linkedEnemy.name
                       : '';
                     const enemyNormalHp = linkedEnemy
-                      ? linkedEnemy.baseHp.split(' (')[0]!.replace(/\s+Normal$/i, '').trim()
+                      ? parseEnemyHpBreakdown(linkedEnemy).normal
                       : '';
 
                     const questId = standaloneSq?.id ?? standaloneCop?.id ?? null;

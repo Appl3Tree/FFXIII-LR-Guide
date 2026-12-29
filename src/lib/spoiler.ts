@@ -47,6 +47,7 @@ const SPOILER_REPLACEMENTS: readonly [RegExp, string][] = [
   [/\b(?:revive|resurrect|recreate)\s+Serah\b/gi, "fulfill the Savior's promise"],
   [/\b(?:reviving|resurrecting|recreating)\s+Serah\b/gi, "fulfilling the Savior's promise"],
   [/\bPaddra Nsu-Yeuls?\b/gi, 'the Seeress'],
+  [/\bYeul['’]s\b/gi, 'the Seeress’s'],
   [/\bYeuls?\b/gi, 'the Seeress'],
   [/\bEtro['’]s\b/gi, "the Goddess's"],
   [/\bEtro\b/gi, 'the Goddess'],
