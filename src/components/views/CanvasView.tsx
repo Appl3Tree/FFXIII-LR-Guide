@@ -125,14 +125,16 @@ export function CanvasView({ jumpRequest }: CanvasViewProps) {
             <span className="font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
               Chocolina Noticeboard Tasks
             </span>
-            <h2 className="text-xl sm:text-2xl font-display font-bold text-[var(--text-primary)] mt-0.5">
+            <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)] mt-0.5">
               All 83 Canvas of Prayers
             </h2>
           </div>
-          <span className="font-clock text-base font-bold text-[var(--accent-brass-strong)]">
+          <span className="lr-seal lr-seal-brass">
             {doneCount} / {CANVAS_OF_PRAYERS.length} complete
           </span>
         </div>
+
+        <div className="lr-divider" aria-hidden="true" />
 
         <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
           Canvas tasks never grant Eradia and do not count toward the Day 13 Extra Day threshold
@@ -290,23 +292,13 @@ export function CanvasView({ jumpRequest }: CanvasViewProps) {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                      {cop.region}
-                    </span>
-                    {isEther && (
-                      <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-brass-soft)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
-                        Ether Reward
-                      </span>
-                    )}
+                    <span className="lr-seal">{cop.region}</span>
+                    {isEther && <span className="lr-seal lr-seal-brass">Ether Reward</span>}
                     {isRoadworks && (
-                      <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-brass-soft)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
-                        FFXIV Gear &amp; Route
-                      </span>
+                      <span className="lr-seal lr-seal-brass">FFXIV Gear &amp; Route</span>
                     )}
                     {cop.extinctionWarning && (
-                      <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-crimson-soft)] border border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]">
-                        Extinction Risk
-                      </span>
+                      <span className="lr-seal lr-seal-crimson">Extinction Risk</span>
                     )}
                   </div>
                   {cop.prerequisite && (

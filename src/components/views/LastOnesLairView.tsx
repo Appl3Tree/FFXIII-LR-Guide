@@ -119,19 +119,21 @@ export function LastOnesLairView({
             <span className="font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-crimson-strong)]">
               Extinction Tracker &amp; Day 13 Extra Dungeon
             </span>
-            <h2 className="text-xl sm:text-2xl font-display font-bold text-[var(--text-primary)] mt-0.5">
+            <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)] mt-0.5">
               All 31 Ω Last Ones &amp; 33-Floor Ultimate Lair
             </h2>
           </div>
-          <div className="flex items-center gap-3 font-clock text-sm font-bold">
-            <span className="text-[var(--accent-brass-strong)]">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="lr-seal lr-seal-brass">
               {totalDone} / {LAST_ONES.length} Ω Cleared
             </span>
-            <span className="text-xs text-[var(--text-muted)]">
-              (Lair {lairDone}/28 · Final Day {finalDayDone}/3)
+            <span className="lr-seal lr-seal-ink">
+              Lair {lairDone}/28 · Final {finalDayDone}/3
             </span>
           </div>
         </div>
+
+        <div className="lr-divider" aria-hidden="true" />
 
         <div className="callout-crimson p-3 text-xs text-[var(--text-primary)] flex items-start gap-2">
           <AlertTriangle
@@ -270,19 +272,13 @@ export function LastOnesLairView({
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span
-                        className={`px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider border ${
-                          lo.finalDayOnly
-                            ? 'bg-[var(--accent-crimson-soft)] border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]'
-                            : 'bg-[var(--accent-brass-soft)] border-[var(--border-brass)] text-[var(--accent-brass-strong)]'
-                        }`}
+                        className={`lr-seal ${lo.finalDayOnly ? 'lr-seal-crimson' : 'lr-seal-brass'}`}
                       >
                         {lo.lairFloor !== null ? `Lair Floor ${lo.lairFloor}` : 'Final Day Only'}
                       </span>
-                      <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                        {lo.region}
-                      </span>
+                      <span className="lr-seal">{lo.region}</span>
                     </div>
-                    <span className="font-clock text-xs font-bold text-[var(--text-primary)]">
+                    <span className="lr-seal lr-seal-ink">
                       Extinction: {NUMBER_FMT.format(lo.extinctionCount)}
                     </span>
                   </div>
@@ -508,7 +504,7 @@ export function LastOnesLairView({
                       </span>
                     </div>
                     {uq.requiredForLastOneStanding && (
-                      <span className="px-2 py-0.5 text-[10px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-crimson-soft)] border border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]">
+                      <span className="lr-seal lr-seal-crimson">
                         Req. for Last One Standing
                       </span>
                     )}

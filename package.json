@@ -16,9 +16,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.2.5",
-    "@fontsource/playfair-display": "^5.2.5",
-    "@fontsource/rajdhani": "^5.2.5",
+    "@fontsource/cormorant-garamond": "^6.0.1",
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@fontsource/lora": "^6.0.1",
     "firebase": "^13.5.1",
     "lucide-react": "^0.475.0",
     "react": "^18.3.1",

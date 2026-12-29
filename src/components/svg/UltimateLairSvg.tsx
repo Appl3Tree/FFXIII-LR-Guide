@@ -94,9 +94,9 @@ export const UltimateLairSvg = memo(function UltimateLairSvg({
             x="370"
             y="17"
             textAnchor="middle"
-            fontSize="10.5"
+            fontSize="9.5"
             fontWeight="700"
-            fontFamily="Rajdhani, Inter, sans-serif"
+            fontFamily="'JetBrains Mono', monospace"
             fill="var(--text-muted)"
           >
             DAY 13 EXTRA DAY · DEAD DUNES NE · NO CHRONOSTASIS · CLOCK TICKS IN COMBAT · LAIR Ω CLEARED: {lairDoneCount}/28
@@ -129,9 +129,9 @@ export const UltimateLairSvg = memo(function UltimateLairSvg({
                   x={x + 49}
                   y={tier.y + 28}
                   textAnchor="middle"
-                  fontSize="11.5"
+                  fontSize="10"
                   fontWeight="700"
-                  fontFamily="Rajdhani, Inter, sans-serif"
+                  fontFamily="'JetBrains Mono', monospace"
                   fill="var(--text-primary)"
                 >
                   {tier.floors}
@@ -139,9 +139,9 @@ export const UltimateLairSvg = memo(function UltimateLairSvg({
                 <text
                   x={x + 112}
                   y={tier.y + 20}
-                  fontSize="11.5"
+                  fontSize="13"
                   fontWeight="700"
-                  fontFamily="Inter, sans-serif"
+                  fontFamily="'Cormorant Garamond', Georgia, serif"
                   fill="var(--text-primary)"
                 >
                   {tier.title}
@@ -149,8 +149,8 @@ export const UltimateLairSvg = memo(function UltimateLairSvg({
                 <text
                   x={x + 112}
                   y={tier.y + 37}
-                  fontSize="10"
-                  fontFamily="Inter, sans-serif"
+                  fontSize="9.8"
+                  fontFamily="'Lora', Georgia, serif"
                   fill="var(--text-secondary)"
                 >
                   {tier.detail}
@@ -165,7 +165,7 @@ export const UltimateLairSvg = memo(function UltimateLairSvg({
             textAnchor="middle"
             fontSize="10"
             fontWeight="600"
-            fontFamily="Inter, sans-serif"
+            fontFamily="'Lora', Georgia, serif"
             fill="var(--accent-crimson-strong)"
           >
             Always pick up the red-sparkle Last One accessory/weapon drop before touching the Cactuar warp statue!

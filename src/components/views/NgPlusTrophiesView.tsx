@@ -139,7 +139,7 @@ export function NgPlusTrophiesView({ jumpRequest }: NgPlusTrophiesViewProps) {
             <span className="font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
               {platform === 'ps3' ? 'Trophy & NG+ Planner' : 'Achievement & NG+ Planner'}
             </span>
-            <h2 className="text-xl sm:text-2xl font-display font-bold text-[var(--text-primary)]">
+            <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)]">
               {platform === 'ps3'
                 ? 'All 43 PS3 Trophies (incl. Platinum)'
                 : 'All 42 Achievements & NG+ Forge Cleanup'}
@@ -169,6 +169,8 @@ export function NgPlusTrophiesView({ jumpRequest }: NgPlusTrophiesViewProps) {
             </select>
           </div>
         </div>
+
+        <div className="lr-divider" aria-hidden="true" />
 
         {/* Stat Strip */}
         <div className="grid sm:grid-cols-3 gap-2.5">
@@ -310,29 +312,15 @@ export function NgPlusTrophiesView({ jumpRequest }: NgPlusTrophiesViewProps) {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className={`px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider border ${GRADE_BADGE[ach.grade]}`}
-                    >
-                      {ach.grade}
-                    </span>
+                    <span className={`lr-seal ${GRADE_BADGE[ach.grade]}`}>{ach.grade}</span>
                     {showGamerscore && ach.xboxGamerscore && (
-                      <span className="px-2 py-0.5 text-[11px] font-clock font-bold bg-[var(--accent-brass-soft)] text-[var(--accent-brass-strong)]">
-                        {ach.xboxGamerscore} G
-                      </span>
+                      <span className="lr-seal lr-seal-brass">{ach.xboxGamerscore} G</span>
                     )}
-                    <span className="px-2 py-0.5 text-[11px] font-clock font-semibold bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                      {ach.category}
-                    </span>
+                    <span className="lr-seal">{ach.category}</span>
                     {ach.requiresNgPlus && (
-                      <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-brass-soft)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
-                        NG+ Required
-                      </span>
+                      <span className="lr-seal lr-seal-brass">NG+ Required</span>
                     )}
-                    {ach.isMissable && (
-                      <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-crimson-soft)] border border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]">
-                        Missable
-                      </span>
-                    )}
+                    {ach.isMissable && <span className="lr-seal lr-seal-crimson">Missable</span>}
                   </div>
                 </div>
 

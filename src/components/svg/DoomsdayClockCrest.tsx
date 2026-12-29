@@ -101,9 +101,9 @@ export const DoomsdayClockCrest = memo(function DoomsdayClockCrest({
               x={tick.xText}
               y={tick.yText + 2.1}
               textAnchor="middle"
-              fontSize={tick.isThirteenth ? '5.4' : '4.7'}
+              fontSize={tick.isThirteenth ? '6.0' : '5.2'}
               fontWeight="700"
-              fontFamily="Rajdhani, Inter, sans-serif"
+              fontFamily="'Cormorant Garamond', Georgia, serif"
               fill={
                 tick.isThirteenth
                   ? 'var(--accent-crimson-strong)'

@@ -15,6 +15,7 @@ import {
 } from '../../data/dayMeta';
 import { getProgressSummary } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { getDayRoman } from '../../lib/clockwork';
 import { cleanSpoilerText } from '../../lib/spoiler';
 import { parseRouteBookmark } from '../../lib/storage';
 import type { ActiveView, GuidePlatform } from '../../types/guide';
@@ -261,19 +262,19 @@ export function ClockworkHubView({
         <div className="lr-plate lr-boss-bar flex flex-col overflow-hidden">
           <div className="relative h-28 sm:h-32 overflow-hidden">
             <DayHorizonBanner day={dayEntry.day} />
-            <div className="absolute inset-x-0 bottom-0 px-4 py-2 bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/85 to-transparent flex items-center justify-between gap-2">
-              <span className="font-clock text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent-brass-strong)]">
-                Active Focus · {dayEntry.dayCode}
+            <div className="absolute inset-x-0 bottom-0 px-4 py-2 bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/90 to-transparent flex items-center justify-between gap-2">
+              <span className="lr-seal lr-seal-brass">
+                Day {getDayRoman(dayEntry.day)} · {dayEntry.dayCode}
               </span>
-              <span className="font-clock text-xs font-semibold text-[var(--text-secondary)]">
-                {dayBlockDone} / {dayEntry.blockCount} blocks complete
+              <span className="lr-seal lr-seal-ink">
+                {dayBlockDone} / {dayEntry.blockCount} blocks
               </span>
             </div>
           </div>
 
           <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
             <div className="space-y-2">
-              <h2 className="text-xl sm:text-2xl font-display font-bold text-[var(--text-primary)] leading-tight">
+              <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)] leading-tight">
                 <SpoilerText
                   safe={dayEntry.safeTitle}
                   real={dayEntry.realTitle}
@@ -283,6 +284,7 @@ export function ClockworkHubView({
               <p className="text-xs font-clock font-semibold uppercase tracking-wider text-[var(--accent-brass-strong)]">
                 {dayEntry.regions}
               </p>
+              <div className="lr-divider my-1" aria-hidden="true" />
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                 {cleanSpoilerText(dayEntry.summary, spoilerSafe)}
               </p>
@@ -399,12 +401,12 @@ export function ClockworkHubView({
               key={cell.label}
               type="button"
               onClick={() => onNavigateView(cell.view)}
-              className="bg-[var(--bg-surface)] border border-[var(--border-control)] rounded-[2px] p-3 text-left hover:border-[var(--accent-brass)] transition-colors group"
+              className="lr-plate-subtle border-[var(--border-control)] p-3 text-left hover:border-[var(--accent-brass)] transition-colors group"
             >
-              <div className="text-[11px] font-clock font-bold uppercase tracking-wider text-[var(--text-muted)] group-hover:text-[var(--accent-brass-strong)]">
+              <div className="text-[10px] font-clock font-bold uppercase tracking-[0.08em] text-[var(--text-muted)] group-hover:text-[var(--accent-brass-strong)]">
                 {cell.label}
               </div>
-              <div className="text-lg font-clock font-bold text-[var(--text-primary)] mt-0.5">
+              <div className="text-lg font-clock font-bold text-[var(--text-primary)] mt-1">
                 {cell.value}
               </div>
               <div className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
@@ -415,22 +417,24 @@ export function ClockworkHubView({
         </div>
       </section>
 
-      {/* Compact Day 0–14 Day Matrix */}
+      {/* Compact Day 0–14 Roman Clockwork Matrix */}
       <section className="lr-plate p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-base font-display font-bold text-[var(--text-primary)]">
-              13-Day Clock Matrix (Day 0 – Day 14)
+            <h3 className="text-xl font-display font-bold text-[var(--text-primary)]">
+              13-Day Doomsday Dial (Day 0 – Day XIV)
             </h3>
             <p className="text-xs text-[var(--text-muted)]">
-              Select any day to inspect its hourly blocks. Crimson markers flag hard cutoffs or
-              boss tier shifts.
+              Select any day to inspect its hourly rail. Crimson diamonds flag hard cutoffs or boss
+              tier shifts.
             </p>
           </div>
-          <span className="font-clock text-xs font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
+          <span className="lr-seal lr-seal-brass">
             {summary.scheduleDone} / {summary.scheduleTotal} blocks done
           </span>
         </div>
+
+        <div className="lr-divider" aria-hidden="true" />
 
         <div className="grid grid-cols-3 sm:grid-cols-5 xl:grid-cols-5 gap-2">
           {DAY_META.map((d) => {
@@ -438,6 +442,7 @@ export function ClockworkHubView({
             const total = d.blockCount;
             const isComplete = done === total && total > 0;
             const isCurrent = d.day === activeDay;
+            const roman = getDayRoman(d.day);
             return (
               <button
                 key={d.day}
@@ -445,20 +450,25 @@ export function ClockworkHubView({
                 onClick={() => onJumpToSchedule(d.day)}
                 className={`p-2.5 text-left border rounded-[2px] transition-colors ${
                   isCurrent
-                    ? 'border-[var(--accent-brass)] bg-[var(--accent-brass-soft)]'
+                    ? 'border-[var(--accent-brass)] border-t-2 bg-[var(--accent-brass-soft)]'
                     : isComplete
                       ? 'border-[var(--border-brass)] bg-[var(--bg-inset)] opacity-90'
                       : 'border-[var(--border-control)] bg-[var(--bg-inset)] hover:border-[var(--accent-brass)]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
-                  <span className="font-clock text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                    D{d.day}
+                  <span className="inline-flex items-baseline gap-1.5">
+                    <span className="font-display text-base font-bold leading-none text-[var(--text-primary)]">
+                      {roman}
+                    </span>
+                    <span className="font-clock text-[10px] font-bold uppercase text-[var(--text-muted)]">
+                      D{d.day}
+                    </span>
                   </span>
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1.5">
                     {d.hasCutoff && (
                       <span
-                        className="w-2 h-2 bg-[var(--accent-crimson)] inline-block"
+                        className="w-2 h-2 rotate-45 bg-[var(--accent-crimson)] inline-block"
                         title="Cutoff warning on this day"
                         aria-label="Cutoff warning"
                       />
@@ -485,7 +495,7 @@ export function ClockworkHubView({
               <ShieldAlert className="w-4 h-4" aria-hidden="true" />
               <span>Critical Cutoff Watch</span>
             </div>
-            <h3 className="text-lg font-display font-bold text-[var(--text-primary)]">
+            <h3 className="text-xl font-display font-bold text-[var(--text-primary)]">
               Permanent Missables &amp; Mutual Exclusions
             </h3>
           </div>
@@ -507,6 +517,8 @@ export function ClockworkHubView({
           </button>
         </div>
 
+        <div className="lr-divider" aria-hidden="true" />
+
         <div className="grid md:grid-cols-2 gap-3">
           {CRITICAL_CUTOFFS.map((item) => {
             const isReviewed = reviewedSet.has(item.id);
@@ -519,9 +531,7 @@ export function ClockworkHubView({
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-clock text-[11px] font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
-                      {item.tag}
-                    </span>
+                    <span className="lr-seal lr-seal-crimson">{item.tag}</span>
                     <button
                       type="button"
                       aria-pressed={isReviewed}

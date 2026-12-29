@@ -25,6 +25,7 @@ import type { ScheduleJumpRequest } from './components/views/ScheduleWalkthrough
 import type { SimpleJumpRequest } from './components/views/SideQuestsView';
 import { DAY_META } from './data/dayMeta';
 import { useGuideProgress } from './hooks/useGuideProgress';
+import { getDayRoman } from './lib/clockwork';
 import { prefersReducedMotion } from './lib/spoiler';
 import type { ActiveView, SearchResultItem } from './types/guide';
 
@@ -152,7 +153,6 @@ export default function App() {
   const [gearJump, setGearJump] = useState<SimpleJumpRequest | null>(null);
   const [trophyJump, setTrophyJump] = useState<SimpleJumpRequest | null>(null);
 
-  const headerRef = useRef<HTMLElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const drawerPrevFocusRef = useRef<HTMLElement | null>(null);
@@ -160,12 +160,7 @@ export default function App() {
   const wasShellInertRef = useRef(false);
   const jumpNonceRef = useRef(0);
 
-  const { activeDay, spoilerSafe, theme } = state.preferences;
-
-  // Keep native color-scheme synced with Light / Dark mode
-  useEffect(() => {
-    document.documentElement.style.colorScheme = theme === 'light' ? 'light' : 'dark';
-  }, [theme]);
+  const { activeDay, spoilerSafe } = state.preferences;
 
   // Auto-close any open modal or mobile drawer if a sync conflict arrives
   useEffect(() => {
@@ -174,29 +169,6 @@ export default function App() {
       setDrawerOpen(false);
     }
   }, [conflict]);
-
-  // Single cached ResizeObserver for --lr-header-height
-  useEffect(() => {
-    const headerEl = headerRef.current;
-    if (!headerEl) return;
-    let lastHeight = 0;
-    const applyHeight = (h: number) => {
-      const rounded = Math.round(h);
-      if (rounded > 0 && rounded !== lastHeight) {
-        lastHeight = rounded;
-        document.documentElement.style.setProperty('--lr-header-height', `${rounded}px`);
-      }
-    };
-    applyHeight(headerEl.getBoundingClientRect().height);
-
-    if (typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver((entries) => {
-      const rect = entries[0]?.contentRect;
-      if (rect) applyHeight(rect.height);
-    });
-    observer.observe(headerEl);
-    return () => observer.disconnect();
-  }, []);
 
   // Clear inert synchronously before modal/drawer unmount restores focus, and
   // apply inert in useEffect after child overlays have captured previous focus.
@@ -254,8 +226,7 @@ export default function App() {
   useEffect(() => {
     if (!isDrawerVisible) return;
     const shellEl = shellRef.current;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.classList.add('lr-scroll-lock');
 
     drawerPrevFocusRef.current =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -296,7 +267,7 @@ export default function App() {
     document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = prevOverflow;
+      document.body.classList.remove('lr-scroll-lock');
       const prev = drawerPrevFocusRef.current;
       if (prev && prev.isConnected && !shellEl?.inert) {
         prev.focus({ preventScroll: true });
@@ -481,39 +452,57 @@ export default function App() {
           Skip to main guide content
         </a>
 
-        {/* Sticky Top 60px 13-Day Clock Ribbon */}
-        <header
-          ref={headerRef}
-          className="sticky top-0 z-30 min-h-[60px] bg-[var(--bg-header)] border-b border-[var(--border-brass)]"
-        >
-          <div className="max-w-[1480px] mx-auto px-3 sm:px-4 min-h-[60px] flex items-center justify-between gap-2 sm:gap-3">
+        {/* Sticky Cathedral Clockwork Header Ribbon */}
+        <header className="sticky top-0 z-30 lr-header-chrome">
+          <div className="max-w-[1480px] mx-auto px-3 sm:px-4 min-h-[62px] flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 sm:gap-x-3 gap-y-1 py-1 sm:py-0">
+            {/* Engraved Hub Back-Link (top bar on <sm mobile, inline left on sm+) */}
+            <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto border-b sm:border-b-0 border-[var(--border-subtle)] pb-1 sm:pb-0 shrink-0">
+              <a
+                href="https://appl3tree.github.io/FF-Guides/"
+                className="lr-hub-backlink min-h-11 shrink-0"
+              >
+                <span aria-hidden="true">←</span>
+                <span>All Guides</span>
+              </a>
+
+              <span
+                aria-hidden="true"
+                className="hidden sm:inline-block w-px h-7 bg-[var(--border-brass)] opacity-60 shrink-0"
+              />
+
+              <span className="sm:hidden lr-seal lr-seal-brass">
+                Day {getDayRoman(activeDay)} · D{activeDay}
+              </span>
+            </div>
+
             {/* Crest + Single Semantic H1 (visible across every viewport 390px..1440px+) */}
-            <h1 className="m-0 leading-none min-w-0">
+            <h1 className="m-0 leading-none min-w-0 shrink">
               <button
                 type="button"
                 onClick={() => handleNavigateView('hub')}
                 className="inline-flex items-center gap-2 sm:gap-2.5 text-left group py-1 max-w-full"
               >
-                <DoomsdayClockCrest activeDay={activeDay} size={34} className="shrink-0" />
+                <DoomsdayClockCrest activeDay={activeDay} size={36} className="shrink-0" />
                 <span className="min-w-0">
-                  <span className="block font-display text-sm sm:text-base font-bold tracking-[0.02em] sm:tracking-[0.03em] text-[var(--text-primary)] group-hover:text-[var(--accent-brass-strong)] leading-tight truncate">
+                  <span className="block font-display text-base sm:text-[17px] font-bold tracking-[0.03em] sm:tracking-[0.04em] text-[var(--text-primary)] group-hover:text-[var(--accent-brass-strong)] leading-tight truncate">
                     LIGHTNING RETURNS
                   </span>
-                  <span className="block font-clock text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.13em] sm:tracking-[0.15em] text-[var(--accent-brass-strong)] leading-tight truncate">
+                  <span className="block font-clock text-[10px] font-semibold uppercase tracking-[0.11em] text-[var(--accent-brass-strong)] leading-tight truncate">
                     FFXIII · 100% Guide
                   </span>
                 </span>
               </button>
             </h1>
 
-            {/* 13-Day Clock Ribbon D0–D14 (xl+) */}
+            {/* 13-Day Roman Clockwork Ribbon 0, I–XIV (xl+) */}
             <nav
               aria-label="13-Day Clock Ribbon"
-              className="hidden xl:flex items-center gap-0.5 px-1.5 py-1 bg-[var(--bg-inset)] border border-[var(--border-subtle)] rounded-[2px]"
+              className="hidden xl:flex items-center gap-0.5 px-1.5 pt-1.5 pb-1 lr-clock-ribbon mx-auto shrink-0"
             >
               {DAY_META.map((d) => {
                 const isSelected = activeView === 'schedule' && activeDay === d.day;
                 const isFocusDay = activeDay === d.day;
+                const roman = getDayRoman(d.day);
                 return (
                   <button
                     key={d.day}
@@ -521,8 +510,8 @@ export default function App() {
                     onClick={() => handleJumpToSchedule(d.day)}
                     aria-label={`Jump to Day ${d.day}`}
                     aria-current={isSelected ? 'true' : undefined}
-                    title={`${d.dayCode}: ${spoilerSafe ? d.safeTitle : d.realTitle}`}
-                    className={`relative px-1.5 py-1 text-[11px] font-clock font-bold uppercase tracking-wider rounded-[2px] transition-colors ${
+                    title={`${d.dayCode} (${roman}): ${spoilerSafe ? d.safeTitle : d.realTitle}`}
+                    className={`relative min-w-[26px] px-1.5 py-0.5 text-[11px] font-display font-bold tracking-[0.04em] rounded-[2px] transition-colors ${
                       isSelected
                         ? 'bg-[var(--accent-brass)] text-[var(--accent-brass-ink)]'
                         : isFocusDay
@@ -530,11 +519,11 @@ export default function App() {
                           : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
                     }`}
                   >
-                    D{d.day}
+                    {roman}
                     {d.hasCutoff && (
                       <span
                         aria-hidden="true"
-                        className="absolute top-0.5 right-0.5 w-1 h-1 bg-[var(--accent-crimson)]"
+                        className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rotate-45 bg-[var(--accent-crimson)]"
                       />
                     )}
                   </button>
@@ -547,22 +536,25 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleJumpToSchedule(activeDay)}
-                className="hidden sm:inline-flex xl:hidden items-center lr-touch-target px-2.5 py-1.5 text-xs font-clock font-bold uppercase tracking-wider lr-btn-ghost text-[var(--accent-brass-strong)]"
+                className="hidden sm:inline-flex xl:hidden items-center lr-touch-target px-2.5 py-1.5 text-[11px] font-clock font-bold uppercase tracking-wider lr-btn-ghost text-[var(--accent-brass-strong)]"
                 title="Open active day schedule"
               >
-                Day {activeDay}
+                Day {getDayRoman(activeDay)}
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveModal('search')}
                 aria-label="Search guide (Ctrl+K)"
-                className="lr-touch-target inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-clock font-bold uppercase tracking-wider lr-btn-ghost"
+                className="lr-touch-target inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-clock font-bold uppercase tracking-wider lr-btn-ghost"
               >
-                <Search className="w-3.5 h-3.5 text-[var(--accent-brass-strong)]" aria-hidden="true" />
-                <span className="hidden sm:inline">Search</span>
-                <kbd className="hidden md:inline-block ml-1 px-1 py-0.5 text-[10px] bg-[var(--bg-inset)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
-                  Ctrl K
+                <Search
+                  className="w-3.5 h-3.5 text-[var(--accent-brass-strong)]"
+                  aria-hidden="true"
+                />
+                <span className="hidden md:inline">Search</span>
+                <kbd className="hidden lg:inline-block ml-0.5 px-1 py-0.5 text-[10px] bg-[var(--bg-inset)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                  ⌘K
                 </kbd>
               </button>
 
@@ -570,7 +562,7 @@ export default function App() {
                 type="button"
                 onClick={() => setActiveModal('auth')}
                 aria-label={syncChipLabel}
-                className={`lr-touch-target inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-clock font-bold uppercase tracking-wider ${
+                className={`lr-touch-target inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-clock font-bold uppercase tracking-wider ${
                   syncStatus === 'conflict' || syncStatus === 'error'
                     ? 'bg-[var(--accent-crimson-soft)] border border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]'
                     : 'lr-btn-ghost'
@@ -581,9 +573,15 @@ export default function App() {
                 ) : syncStatus === 'conflict' || syncStatus === 'error' ? (
                   <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
                 ) : user ? (
-                  <Cloud className="w-3.5 h-3.5 text-[var(--accent-emerald)]" aria-hidden="true" />
+                  <Cloud
+                    className="w-3.5 h-3.5 text-[var(--accent-emerald)]"
+                    aria-hidden="true"
+                  />
                 ) : (
-                  <CloudOff className="w-3.5 h-3.5 text-[var(--accent-brass-strong)]" aria-hidden="true" />
+                  <CloudOff
+                    className="w-3.5 h-3.5 text-[var(--accent-brass-strong)]"
+                    aria-hidden="true"
+                  />
                 )}
                 <span className="hidden sm:inline">{syncChipLabel}</span>
               </button>
@@ -594,7 +592,7 @@ export default function App() {
                 aria-controls="celestial-drawer"
                 aria-label="Open Celestial Index menu"
                 onClick={() => setDrawerOpen(true)}
-                className="lg:hidden lr-touch-target inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-clock font-bold uppercase tracking-wider lr-btn-active"
+                className="lg:hidden lr-touch-target inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-clock font-bold uppercase tracking-wider lr-btn-active"
               >
                 <PanelRightOpen className="w-4 h-4" aria-hidden="true" />
                 <span className="hidden sm:inline">Index</span>
@@ -697,8 +695,7 @@ export default function App() {
       {/* Mobile / Tablet (<lg) Right Slide-Over Celestial Index Drawer */}
       {isDrawerVisible && (
         <div
-          className="fixed inset-0 z-40 lg:hidden flex justify-end"
-          style={{ backgroundColor: 'var(--scrim)' }}
+          className="fixed inset-0 z-40 lg:hidden flex justify-end lr-scrim"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setDrawerOpen(false);
           }}

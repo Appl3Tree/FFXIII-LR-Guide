@@ -261,22 +261,14 @@ export function CommandPalette({
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="px-1.5 py-0.5 text-[10px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
-                        {KIND_LABELS[item.kind]}
-                      </span>
+                      <span className="lr-seal lr-seal-brass">{KIND_LABELS[item.kind]}</span>
                       <span className="text-sm font-semibold text-[var(--text-primary)]">
                         {item.title}
                       </span>
                       {item.isMissable && (
-                        <span className="px-1.5 py-0.5 text-[10px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-crimson-soft)] border border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]">
-                          Missable
-                        </span>
+                        <span className="lr-seal lr-seal-crimson">Missable</span>
                       )}
-                      {item.isNgPlus && (
-                        <span className="px-1.5 py-0.5 text-[10px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-brass-soft)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
-                          NG+
-                        </span>
-                      )}
+                      {item.isNgPlus && <span className="lr-seal lr-seal-brass">NG+</span>}
                     </div>
                     <p className="text-xs text-[var(--text-secondary)] mt-1 line-clamp-2">
                       {item.subtitle}

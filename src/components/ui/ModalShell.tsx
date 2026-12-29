@@ -39,8 +39,7 @@ export function ModalShell({
 
   useEffect(() => {
     if (!open) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.classList.add('lr-scroll-lock');
 
     previousFocusRef.current =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -84,7 +83,7 @@ export function ModalShell({
     document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = prevOverflow;
+      document.body.classList.remove('lr-scroll-lock');
       const prev = previousFocusRef.current;
       if (prev && prev.isConnected) {
         prev.focus({ preventScroll: true });
@@ -96,8 +95,7 @@ export function ModalShell({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
-      style={{ backgroundColor: 'var(--scrim)' }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto lr-scrim"
       onMouseDown={(e) => {
         if (!disableBackdropClose && e.target === e.currentTarget) {
           onClose();

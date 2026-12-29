@@ -1,74 +1,110 @@
-@import '@fontsource/playfair-display/latin-700.css';
-@import '@fontsource/rajdhani/latin-600.css';
-@import '@fontsource/rajdhani/latin-700.css';
-@import '@fontsource/inter/latin-400.css';
-@import '@fontsource/inter/latin-500.css';
-@import '@fontsource/inter/latin-600.css';
-@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-700.css';
+@import '@fontsource/cormorant-garamond/extra-600.css';
+@import '@fontsource/cormorant-garamond/extra-700.css';
+@import '@fontsource/lora/latin-400.css';
+@import '@fontsource/lora/latin-400-italic.css';
+@import '@fontsource/lora/latin-500.css';
+@import '@fontsource/lora/latin-600.css';
+@import '@fontsource/lora/latin-700.css';
+@import '@fontsource/lora/math-400.css';
+@import '@fontsource/lora/math-600.css';
+@import '@fontsource/lora/math-700.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+@import '@fontsource/jetbrains-mono/latin-700.css';
+@import '@fontsource/jetbrains-mono/greek-400.css';
+@import '@fontsource/jetbrains-mono/greek-500.css';
+@import '@fontsource/jetbrains-mono/greek-700.css';
+@import '@fontsource/jetbrains-mono/extra-400.css';
+@import '@fontsource/jetbrains-mono/extra-500.css';
+@import '@fontsource/jetbrains-mono/extra-700.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Cathedral Vellum Light */
-  --bg-ground: #f8f4ec;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f2ebe0;
-  --bg-inset: #ece3d4;
-  --bg-header: #f5efe4;
+  color-scheme: light;
 
-  --text-primary: #1c1613;
-  --text-secondary: #433830;
-  --text-muted: #5e5045;
+  /* Self-Hosted Cathedral Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --accent-brass: #9a6b1e;
-  --accent-brass-strong: #7d5414;
-  --accent-brass-soft: #f5ebd8;
-  --accent-brass-ink: #ffffff;
+  /* Aged Luxerion Cathedral Parchment (Light Mode) */
+  --bg-ground: #f6f0e4;
+  --bg-surface: #fffcf5;
+  --bg-elevated: #efe6d4;
+  --bg-inset: #eae0cc;
+  --bg-header: #f2e9d8;
 
-  --accent-crimson: #be123c;
-  --accent-crimson-strong: #9f1239;
-  --accent-crimson-soft: #fce8ee;
-  --accent-crimson-ink: #ffffff;
+  --text-primary: #1c1714;
+  --text-secondary: #3f352d;
+  --text-muted: #5c4e41;
 
-  --accent-slate: #3e4c59;
-  --accent-slate-soft: #e9eef2;
+  --accent-brass: #8f671e;
+  --accent-brass-strong: #735012;
+  --accent-brass-soft: #f4ead3;
+  --accent-brass-ink: #fffcf5;
+
+  --accent-crimson: #b91c3c;
+  --accent-crimson-strong: #9b1431;
+  --accent-crimson-soft: #fae7ec;
+  --accent-crimson-ink: #fffcf5;
+
+  --accent-slate: #3b4956;
+  --accent-slate-soft: #eaeef2;
 
   --accent-emerald: #166534;
-  --accent-emerald-soft: #e4f3e8;
+  --accent-emerald-soft: #e3f2e7;
 
-  --border-subtle: #c8bca8;
-  --border-control: #7d6a4e;
-  --border-brass: #8a6526;
-  --border-crimson: #be123c;
-  --plate-inner: rgba(154, 107, 30, 0.14);
-  --scrim: rgba(28, 22, 19, 0.58);
+  --border-subtle: #cbbca2;
+  --border-control: #7d6a4c;
+  --border-brass: #8f6b29;
+  --border-crimson: #b91c3c;
 
-  --lr-header-height: 60px;
+  --plate-inner: rgba(143, 107, 41, 0.28);
+  --plate-inner-subtle: rgba(143, 107, 41, 0.14);
+  --plate-shadow: rgba(28, 23, 20, 0.14);
+  --inset-shadow: rgba(28, 23, 20, 0.08);
+  --arch-highlight: rgba(143, 107, 41, 0.12);
+  --seal-inner: rgba(255, 252, 245, 0.5);
+  --clock-tick: rgba(143, 107, 41, 0.34);
+  --scrim: rgba(28, 23, 20, 0.62);
+
+  --lr-header-height: 108px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --lr-header-height: 62px;
+  }
 }
 
 .dark {
-  /* Obsidian Belfry Dark */
-  --bg-ground: #0b0908;
-  --bg-surface: #141110;
-  --bg-elevated: #1c1715;
-  --bg-inset: #100d0c;
-  --bg-header: #110e0d;
+  color-scheme: dark;
 
-  --text-primary: #f5efe6;
-  --text-secondary: #cfc5b6;
-  --text-muted: #a69988;
+  /* Midnight Obsidian Belfry (Dark Mode) */
+  --bg-ground: #0a090e;
+  --bg-surface: #131119;
+  --bg-elevated: #1b1824;
+  --bg-inset: #0d0b13;
+  --bg-header: #0e0c15;
 
-  --accent-brass: #d4a24c;
-  --accent-brass-strong: #e8bd6f;
-  --accent-brass-soft: rgba(212, 162, 76, 0.14);
-  --accent-brass-ink: #120e0c;
+  --text-primary: #f5efe2;
+  --text-secondary: #cfc5b4;
+  --text-muted: #a79b8a;
 
-  --accent-crimson: #be123c;
-  --accent-crimson-strong: #fb7185;
-  --accent-crimson-soft: rgba(225, 29, 72, 0.16);
-  --accent-crimson-ink: #fff5f7;
+  --accent-brass: #c9a252;
+  --accent-brass-strong: #e2be72;
+  --accent-brass-soft: rgba(201, 162, 82, 0.14);
+  --accent-brass-ink: #0d0a08;
+
+  --accent-crimson: #b91c3c;
+  --accent-crimson-strong: #f4627e;
+  --accent-crimson-soft: rgba(185, 28, 60, 0.18);
+  --accent-crimson-ink: #fff4f6;
 
   --accent-slate: #94a3b8;
   --accent-slate-soft: rgba(148, 163, 184, 0.14);
@@ -76,19 +112,26 @@
   --accent-emerald: #4ade80;
   --accent-emerald-soft: rgba(74, 222, 128, 0.13);
 
-  --border-subtle: #3a312b;
-  --border-control: #7d6a4e;
-  --border-brass: #8c6b32;
-  --border-crimson: #e11d48;
-  --plate-inner: rgba(212, 162, 76, 0.1);
-  --scrim: rgba(7, 5, 5, 0.78);
+  --border-subtle: #332d3b;
+  --border-control: #7c6b4d;
+  --border-brass: #8e6f33;
+  --border-crimson: #d43554;
+
+  --plate-inner: rgba(201, 162, 82, 0.24);
+  --plate-inner-subtle: rgba(201, 162, 82, 0.11);
+  --plate-shadow: rgba(0, 0, 0, 0.56);
+  --inset-shadow: rgba(0, 0, 0, 0.36);
+  --arch-highlight: rgba(201, 162, 82, 0.12);
+  --seal-inner: rgba(201, 162, 82, 0.14);
+  --clock-tick: rgba(201, 162, 82, 0.32);
+  --scrim: rgba(6, 5, 10, 0.82);
 }
 
 @layer base {
   html {
     background-color: var(--bg-ground);
     color: var(--text-primary);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
 
@@ -97,7 +140,12 @@
     min-height: 100vh;
     background-color: var(--bg-ground);
     color: var(--text-primary);
+    font-family: var(--font-sans);
     overflow-x: clip;
+  }
+
+  body.lr-scroll-lock {
+    overflow: hidden;
   }
 
   #root {
@@ -106,36 +154,74 @@
     min-height: 100vh;
   }
 
-  .dark body::before {
+  /* Light Mode Luxerion Cathedral Parchment Astrolabe Backdrop */
+  body::before {
     content: '';
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 0;
     background-image:
-      radial-gradient(circle at 84% 14%, rgba(212, 162, 76, 0.085) 0%, transparent 45%),
-      radial-gradient(circle at 12% 86%, rgba(225, 29, 72, 0.055) 0%, transparent 42%),
+      radial-gradient(circle at 82% 14%, rgba(143, 103, 30, 0.08) 0%, transparent 44%),
+      radial-gradient(circle at 12% 88%, rgba(185, 28, 60, 0.045) 0%, transparent 42%),
       repeating-conic-gradient(
-        from -13.846deg at 84% 14%,
-        rgba(212, 162, 76, 0.032) 0deg 0.75deg,
-        transparent 0.75deg 27.692deg
+        from -13.846deg at 82% 14%,
+        rgba(143, 103, 30, 0.032) 0deg 0.65deg,
+        transparent 0.65deg 27.692deg
       ),
       radial-gradient(
-        circle at 84% 14%,
-        transparent 190px,
-        rgba(212, 162, 76, 0.055) 191px,
-        transparent 192px,
-        transparent 290px,
-        rgba(212, 162, 76, 0.04) 291px,
-        transparent 292px
+        circle at 82% 14%,
+        transparent 185px,
+        rgba(143, 103, 30, 0.07) 186px,
+        transparent 187px,
+        transparent 284px,
+        rgba(143, 103, 30, 0.055) 285px,
+        transparent 286px,
+        transparent 380px,
+        rgba(185, 28, 60, 0.04) 381px,
+        transparent 382px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 119px,
+        rgba(143, 103, 30, 0.028) 119px 120px
+      );
+  }
+
+  /* Dark Mode Midnight Obsidian Doomsday Clockwork Backdrop */
+  .dark body::before {
+    background-image:
+      radial-gradient(circle at 82% 14%, rgba(201, 162, 82, 0.095) 0%, transparent 46%),
+      radial-gradient(circle at 10% 88%, rgba(185, 28, 60, 0.08) 0%, transparent 44%),
+      repeating-conic-gradient(
+        from -13.846deg at 82% 14%,
+        rgba(201, 162, 82, 0.042) 0deg 0.7deg,
+        transparent 0.7deg 27.692deg
+      ),
+      radial-gradient(
+        circle at 82% 14%,
+        transparent 185px,
+        rgba(201, 162, 82, 0.08) 186px,
+        transparent 187px,
+        transparent 284px,
+        rgba(201, 162, 82, 0.055) 285px,
+        transparent 286px,
+        transparent 380px,
+        rgba(185, 28, 60, 0.055) 381px,
+        transparent 382px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 119px,
+        rgba(201, 162, 82, 0.022) 119px 120px
       );
   }
 
   h1,
   h2,
   h3 {
-    font-family: 'Playfair Display', Georgia, serif;
-    letter-spacing: 0.01em;
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
   }
 
   [tabindex='-1']:focus {
@@ -143,7 +229,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-brass);
+    outline: 2px solid var(--accent-brass-strong);
     outline-offset: 2px;
   }
 
@@ -153,37 +239,356 @@
   }
 }
 
-.font-display {
-  font-family: 'Playfair Display', Georgia, serif;
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  .font-mono,
+  .font-clock {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lr-anchor {
+    scroll-margin-top: calc(var(--lr-header-height, 62px) + 16px);
+  }
+
+.lr-scrim {
+  background-color: var(--scrim);
 }
 
-.font-clock {
-  font-family: 'Rajdhani', 'Inter', sans-serif;
-  font-variant-numeric: tabular-nums;
+/* Sticky Cathedral Header Bar with Crimson-Brass Underscore */
+.lr-header-chrome {
+  background-color: var(--bg-header);
+  background-image: linear-gradient(
+    180deg,
+    var(--arch-highlight) 0%,
+    transparent 52%
+  );
+  border-bottom: 1px solid var(--border-brass);
+  box-shadow:
+    inset 0 -2px 0 var(--plate-inner-subtle),
+    0 4px 18px -10px var(--plate-shadow);
 }
 
-.lr-anchor {
-  scroll-margin-top: calc(var(--lr-header-height, 60px) + 16px);
-}
-
-/* Sharp 2px double-ruled gothic brass plate */
-.lr-plate {
-  background-color: var(--bg-surface);
+/* Engraved Hub Back-Link (← All Guides) */
+.lr-hub-backlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.35rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent-brass-strong);
+  background-color: var(--bg-elevated);
   border: 1px solid var(--border-brass);
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px var(--plate-inner);
+  box-shadow: inset 0 0 0 1px var(--plate-inner-subtle);
+  transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+.lr-hub-backlink:hover {
+  background-color: var(--accent-brass-soft);
+  border-color: var(--accent-brass-strong);
+  color: var(--text-primary);
+}
+
+.lr-hub-backlink:focus-visible {
+  outline: 2px solid var(--accent-brass-strong);
+  outline-offset: 2px;
+  border-color: var(--accent-brass-strong);
+}
+
+/* Architectural Gothic Stone-and-Brass Plate (2px sharp corners, double-rule inset gold border, cathedral-arch top highlight) */
+.lr-plate {
+  position: relative;
+  background-color: var(--bg-surface);
+  background-image:
+    radial-gradient(68% 46px at 50% 0%, var(--arch-highlight) 0%, transparent 100%),
+    linear-gradient(90deg, var(--accent-brass) 0 8px, transparent 8px),
+    linear-gradient(180deg, var(--accent-brass) 0 8px, transparent 8px),
+    linear-gradient(270deg, var(--accent-brass) 0 8px, transparent 8px),
+    linear-gradient(180deg, var(--accent-brass) 0 8px, transparent 8px);
+  background-position:
+    top center,
+    top 3px left 3px,
+    top 3px left 3px,
+    top 3px right 3px,
+    top 3px right 3px;
+  background-size:
+    100% 48px,
+    8px 1px,
+    1px 8px,
+    8px 1px,
+    1px 8px;
+  background-repeat: no-repeat;
+  border: 1px solid var(--border-brass);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 1px var(--bg-surface),
+    inset 0 0 0 2px var(--plate-inner),
+    0 8px 24px -14px var(--plate-shadow);
 }
 
 .lr-plate-subtle {
+  position: relative;
   background-color: var(--bg-surface);
+  background-image: radial-gradient(
+    75% 28px at 50% 0%,
+    var(--plate-inner-subtle) 0%,
+    transparent 100%
+  );
   border: 1px solid var(--border-subtle);
   border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--plate-inner-subtle);
 }
 
 .lr-plate-inset {
   background-color: var(--bg-inset);
   border: 1px solid var(--border-subtle);
   border-radius: 2px;
+  box-shadow: inset 0 1px 3px var(--inset-shadow);
+}
+
+/* Right Celestial Index Double-Rule Architectural Spine */
+.lr-dock-spine {
+  background-color: var(--bg-surface);
+  border-left: 1px solid var(--border-brass);
+  box-shadow: inset 3px 0 0 var(--bg-surface), inset 4px 0 0 var(--plate-inner);
+}
+
+/* Ornate Crimson-Gold-Crimson Cathedral Divider with Center Diamond Ornament */
+.lr-divider {
+  position: relative;
+  height: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.lr-divider::before {
+  content: '';
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent-crimson) 18%,
+    var(--accent-brass) 42%,
+    var(--accent-brass-strong) 50%,
+    var(--accent-brass) 58%,
+    var(--accent-crimson) 82%,
+    transparent 100%
+  );
+}
+
+.lr-divider::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background-color: var(--accent-brass);
+  border: 1px solid var(--accent-crimson);
+  box-shadow: 0 0 0 2px var(--bg-surface);
+}
+
+/* Top Crimson -> Antique Brass -> Gold -> Brass -> Crimson Crown with Keystone Diamond */
+.lr-boss-bar {
+  position: relative;
+}
+
+.lr-boss-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--accent-crimson) 0%,
+    var(--accent-brass) 28%,
+    var(--accent-brass-strong) 50%,
+    var(--accent-brass) 72%,
+    var(--accent-crimson) 100%
+  );
+}
+
+.lr-boss-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  z-index: 3;
+  pointer-events: none;
+  transform: translate(-50%, 0) rotate(45deg);
+  background-color: var(--accent-brass-strong);
+  border: 1px solid var(--accent-crimson);
+}
+
+/* Engraved Sharp-Edged (2px) Seal Badges */
+.lr-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.14rem 0.48rem;
+  font-family: var(--font-mono);
+  font-size: 0.675rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+  box-shadow: inset 0 0 0 1px var(--seal-inner);
+}
+
+.lr-seal-brass {
+  border-color: var(--border-brass);
+  background-color: var(--accent-brass-soft);
+  color: var(--accent-brass-strong);
+}
+
+.lr-seal-crimson {
+  border-color: var(--border-crimson);
+  background-color: var(--accent-crimson-soft);
+  color: var(--accent-crimson-strong);
+}
+
+.lr-seal-ink {
+  border-color: var(--border-subtle);
+  background-color: var(--bg-inset);
+  color: var(--text-primary);
+}
+
+.lr-seal-emerald {
+  border-color: var(--accent-emerald);
+  background-color: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+}
+
+.lr-seal-time {
+  border-color: var(--border-brass);
+  background-color: var(--accent-brass-soft);
+  color: var(--accent-brass-strong);
+  border-left-width: 2.5px;
+  border-left-color: var(--accent-brass);
+}
+
+/* Clockwork Ribbon & Dial Tick Ruler */
+.lr-clock-ribbon {
+  background-color: var(--bg-inset);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--clock-tick) 0 1px,
+    transparent 1px 12px
+  );
+  background-size: 100% 4px;
+  background-position: top left;
+  background-repeat: no-repeat;
+  border: 1px solid var(--border-brass);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 3px var(--inset-shadow);
+}
+
+/* Vertical 13-Day / Hourly Clockwork Rail */
+.lr-hour-rail {
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .lr-hour-rail {
+    padding-left: 1.65rem;
+  }
+
+  .lr-hour-rail::before {
+    content: '';
+    position: absolute;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.45rem;
+    width: 2px;
+    background: linear-gradient(
+      180deg,
+      var(--accent-crimson) 0%,
+      var(--border-brass) 12%,
+      var(--border-brass) 88%,
+      var(--accent-crimson) 100%
+    );
+    opacity: 0.72;
+    pointer-events: none;
+  }
+
+  .lr-hour-rail::after {
+    content: '';
+    position: absolute;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.25rem;
+    width: 6px;
+    background-image: repeating-linear-gradient(
+      180deg,
+      var(--clock-tick) 0 1px,
+      transparent 1px 16px
+    );
+    pointer-events: none;
+  }
+
+  .lr-hour-node {
+    position: relative;
+  }
+
+  .lr-hour-node::before {
+    content: '';
+    position: absolute;
+    top: 1.35rem;
+    left: -1.45rem;
+    width: 9px;
+    height: 9px;
+    transform: rotate(45deg);
+    background-color: var(--bg-surface);
+    border: 1.5px solid var(--accent-brass);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .lr-hour-node[data-urgent='true']::before {
+    border-color: var(--accent-crimson);
+    background-color: var(--accent-crimson-soft);
+  }
+
+  .lr-hour-node[data-done='true']::before {
+    background-color: var(--accent-brass);
+    border-color: var(--accent-brass-strong);
+  }
+}
+
+/* Doomsday Hourglass 13-Day Segmented Track */
+.lr-hourglass-track {
+  position: relative;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-brass);
+  border-radius: 2px;
+  padding: 2px;
+  box-shadow: inset 0 1px 3px var(--inset-shadow);
 }
 
 /* Diagonal chamfered Doomsday CTA */
@@ -194,7 +599,7 @@
   gap: 0.5rem;
   background-color: var(--accent-brass);
   color: var(--accent-brass-ink);
-  font-family: 'Rajdhani', 'Inter', sans-serif;
+  font-family: var(--font-mono);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -219,32 +624,13 @@
   transform: translateY(1px);
 }
 
-/* Top crimson -> brass -> gold fracture bar for bosses & key headers */
-.lr-boss-bar {
-  position: relative;
-}
-
-.lr-boss-bar::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--accent-crimson) 0%,
-    var(--accent-brass) 54%,
-    var(--accent-brass-strong) 100%
-  );
-}
-
 /* Semantic Callouts */
 .callout-crimson {
   background-color: var(--accent-crimson-soft);
   border: 1px solid var(--border-crimson);
   border-left: 3px solid var(--accent-crimson);
   border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--seal-inner);
 }
 
 .callout-brass {
@@ -252,6 +638,7 @@
   border: 1px solid var(--border-brass);
   border-left: 3px solid var(--accent-brass);
   border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--seal-inner);
 }
 
 .callout-slate {
@@ -274,7 +661,7 @@
 }
 
 .lr-control:focus-visible {
-  outline: 2px solid var(--accent-brass);
+  outline: 2px solid var(--accent-brass-strong);
   outline-offset: 2px;
   border-color: var(--accent-brass);
 }
@@ -318,6 +705,7 @@
   background-color: var(--accent-brass);
   border-color: var(--accent-brass-strong);
 }
+}
 
 /* Touch targets on narrow / coarse pointers */
 @media (max-width: 639px), (pointer: coarse) {
@@ -331,6 +719,10 @@
   .lr-plate,
   .lr-plate-subtle,
   .lr-plate-inset,
+  .lr-clock-ribbon,
+  .lr-hourglass-track,
+  .lr-hub-backlink,
+  .lr-seal,
   .callout-crimson,
   .callout-brass,
   .callout-slate,
@@ -338,6 +730,7 @@
   .lr-btn-ghost {
     border: 1px solid CanvasText;
     box-shadow: none;
+    background-image: none;
   }
 
   .lr-bevel-cta,

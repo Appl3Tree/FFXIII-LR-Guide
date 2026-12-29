@@ -135,7 +135,7 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
             <span className="font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
               Combat Reference · Open by Default
             </span>
-            <h2 className="text-xl sm:text-2xl font-display font-bold text-[var(--text-primary)] mt-0.5">
+            <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)] mt-0.5">
               Complete Bestiary ({LR_BESTIARY.length} Foes)
             </h2>
           </div>
@@ -154,6 +154,8 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
             )}
           </button>
         </div>
+
+        <div className="lr-divider" aria-hidden="true" />
 
         <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
           All base HP figures reflect Normal difficulty Days 1–6 baselines. Every entry displays
@@ -316,27 +318,23 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
-                          className={`px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider border ${
+                          className={`lr-seal ${
                             enemy.isSuperboss
-                              ? 'bg-[var(--accent-crimson-soft)] border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]'
+                              ? 'lr-seal-crimson'
                               : enemy.isBoss
-                                ? 'bg-[var(--accent-brass-soft)] border-[var(--border-brass)] text-[var(--accent-brass-strong)]'
-                                : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)] text-[var(--text-secondary)]'
+                                ? 'lr-seal-brass'
+                                : ''
                           }`}
                         >
                           {enemy.category}
                         </span>
-                        <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                          {enemy.region}
-                        </span>
+                        <span className="lr-seal">{enemy.region}</span>
                         {enemy.isNgPlusHard && (
-                          <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-crimson-soft)] border border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]">
-                            NG+ / Hard Variant
-                          </span>
+                          <span className="lr-seal lr-seal-crimson">NG+ / Hard Variant</span>
                         )}
                       </div>
 
-                      <h3 className="text-lg font-display font-bold text-[var(--text-primary)]">
+                      <h3 className="text-xl font-display font-bold text-[var(--text-primary)]">
                         <SpoilerText
                           safe={safeName}
                           real={enemy.name}

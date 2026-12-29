@@ -115,14 +115,16 @@ export function SideQuestsView({ jumpRequest }: SideQuestsViewProps) {
             <span className="font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
               Eradia &amp; Extra Day Tracker
             </span>
-            <h2 className="text-xl sm:text-2xl font-display font-bold text-[var(--text-primary)] mt-0.5">
+            <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)] mt-0.5">
               All 66 Side Quests
             </h2>
           </div>
-          <span className="font-clock text-base font-bold text-[var(--accent-brass-strong)]">
+          <span className="lr-seal lr-seal-brass">
             {doneCount} / {SIDE_QUESTS.length} complete
           </span>
         </div>
+
+        <div className="lr-divider" aria-hidden="true" />
 
         {/* Explicit Mutual Exclusion & NG+ Callout */}
         <div className="callout-crimson p-3.5 space-y-2 text-xs text-[var(--text-secondary)]">
@@ -257,29 +259,17 @@ export function SideQuestsView({ jumpRequest }: SideQuestsViewProps) {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-clock text-xs font-bold px-2 py-0.5 bg-[var(--bg-elevated)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
+                    <span className="lr-seal lr-seal-brass">
                       #{String(sq.number).padStart(2, '0')}
                     </span>
-                    <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                      {sq.region}
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-clock font-semibold bg-[var(--accent-brass-soft)] text-[var(--accent-brass-strong)]">
+                    <span className="lr-seal">{sq.region}</span>
+                    <span className="lr-seal lr-seal-time">
                       <Clock className="w-3 h-3" aria-hidden="true" />
                       <span>{sq.timeWindow}</span>
                     </span>
-                    <span className="px-2 py-0.5 text-[11px] font-clock font-bold text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-subtle)]">
-                      {sq.eradiaReward}
-                    </span>
-                    {isMissable && (
-                      <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-crimson-soft)] border border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]">
-                        Missable
-                      </span>
-                    )}
-                    {sq.ngPlusOnly && (
-                      <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-brass-soft)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
-                        NG+ Turn-In
-                      </span>
-                    )}
+                    <span className="lr-seal lr-seal-ink">{sq.eradiaReward}</span>
+                    {isMissable && <span className="lr-seal lr-seal-crimson">Missable</span>}
+                    {sq.ngPlusOnly && <span className="lr-seal lr-seal-brass">NG+ Turn-In</span>}
                   </div>
                   <span className="text-xs font-clock text-[var(--text-muted)]">
                     {sq.availableDays}

@@ -325,7 +325,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
             <span className="font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
               Complete Schemata Armory
             </span>
-            <h2 className="text-xl sm:text-2xl font-display font-bold text-[var(--text-primary)] mt-0.5">
+            <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)] mt-0.5">
               Garbs, Weapons, Shields, Accessories &amp; Shops
             </h2>
           </div>
@@ -334,6 +334,8 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
             Shields · {LR_ACCESSORIES.length} Accessories · {LR_ABILITIES_GUIDE.length} Abilities
           </span>
         </div>
+
+        <div className="lr-divider" aria-hidden="true" />
 
         {/* 7 Encyclopedia Tabs */}
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Equipment categories">
@@ -492,13 +494,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                 <li key={g.id} id={g.id} className="lr-anchor lr-plate-subtle p-4 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <h3 className="text-base font-bold text-[var(--text-primary)]">{g.name}</h3>
-                    <span
-                      className={`px-2 py-0.5 text-[10px] font-clock font-bold uppercase tracking-wider border ${
-                        !g.pcIncluded
-                          ? 'bg-[var(--accent-crimson-soft)] border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]'
-                          : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)] text-[var(--text-secondary)]'
-                      }`}
-                    >
+                    <span className={`lr-seal ${!g.pcIncluded ? 'lr-seal-crimson' : ''}`}>
                       {AVAILABILITY_LABELS[g.availability]}
                     </span>
                   </div>
@@ -542,9 +538,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                 <li key={w.id} id={w.id} className="lr-anchor lr-plate-subtle p-4 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <h3 className="text-base font-bold text-[var(--text-primary)]">{w.name}</h3>
-                    <span className="px-2 py-0.5 text-[10px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                      {AVAILABILITY_LABELS[w.availability]}
-                    </span>
+                    <span className="lr-seal">{AVAILABILITY_LABELS[w.availability]}</span>
                   </div>
                   <div className="flex flex-wrap gap-2 text-xs font-clock font-bold text-[var(--accent-brass-strong)]">
                     <span>STR {w.strength}</span>
@@ -586,9 +580,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                 <li key={s.id} id={s.id} className="lr-anchor lr-plate-subtle p-4 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <h3 className="text-base font-bold text-[var(--text-primary)]">{s.name}</h3>
-                    <span className="px-2 py-0.5 text-[10px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                      {AVAILABILITY_LABELS[s.availability]}
-                    </span>
+                    <span className="lr-seal">{AVAILABILITY_LABELS[s.availability]}</span>
                   </div>
                   <div className="flex flex-wrap gap-2 text-xs font-clock font-bold text-[var(--accent-brass-strong)]">
                     <span>HP {s.maxHp}</span>
@@ -626,9 +618,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                 <li key={a.id} id={a.id} className="lr-anchor lr-plate-subtle p-4 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <h3 className="text-base font-bold text-[var(--text-primary)]">{a.name}</h3>
-                    <span className="px-2 py-0.5 text-[10px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-brass-soft)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
-                      {a.slot} Accessory
-                    </span>
+                    <span className="lr-seal lr-seal-brass">{a.slot} Accessory</span>
                   </div>
                   <p className="text-xs text-[var(--text-primary)] font-medium">
                     {cleanSpoilerText(a.effect, spoilerSafe)}
@@ -654,9 +644,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                 <li key={it.id} id={it.id} className="lr-anchor lr-plate-subtle p-4 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <h3 className="text-base font-bold text-[var(--text-primary)]">{it.name}</h3>
-                    <span className="px-2 py-0.5 text-[10px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                      {it.category}
-                    </span>
+                    <span className="lr-seal">{it.category}</span>
                   </div>
                   <p className="text-xs text-[var(--text-primary)]">
                     {cleanSpoilerText(it.effect, spoilerSafe)}
@@ -690,7 +678,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                         />
                         <span>{sh.name}</span>
                       </h3>
-                      <span className="px-2 py-0.5 text-[10px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                      <span className="lr-seal">
                         {sh.region} · {sh.kind}
                       </span>
                     </div>
@@ -800,10 +788,8 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                       <span>{cleanSpoilerText(abl.name, spoilerSafe)}</span>
                     </h3>
                     <span
-                      className={`px-2 py-0.5 text-[10px] font-clock font-bold uppercase tracking-wider border ${
-                        abl.category === 'Synthesis Passive'
-                          ? 'bg-[var(--accent-brass-soft)] border-[var(--border-brass)] text-[var(--accent-brass-strong)]'
-                          : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)] text-[var(--text-secondary)]'
+                      className={`lr-seal ${
+                        abl.category === 'Synthesis Passive' ? 'lr-seal-brass' : ''
                       }`}
                     >
                       {abl.category}

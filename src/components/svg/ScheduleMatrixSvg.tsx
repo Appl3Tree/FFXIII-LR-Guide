@@ -54,8 +54,8 @@ export const ScheduleMatrixSvg = memo(function ScheduleMatrixSvg({
   const descId = useId();
   const scrollerRef = useRef<HTMLDivElement>(null);
 
-  const leftPad = 104;
-  const colW = 66;
+  const leftPad = 108;
+  const colW = 74;
   const topPad = 42;
   const laneH = 38;
   const width = leftPad + colW * 15 + 16;
@@ -134,9 +134,9 @@ export const ScheduleMatrixSvg = memo(function ScheduleMatrixSvg({
                   x={x + colW / 2}
                   y={topPad - 9}
                   textAnchor="middle"
-                  fontSize="11"
+                  fontSize="10.5"
                   fontWeight="700"
-                  fontFamily="Rajdhani, Inter, sans-serif"
+                  fontFamily="'JetBrains Mono', monospace"
                   fill={
                     d === activeDay
                       ? 'var(--accent-brass-strong)'
@@ -169,7 +169,7 @@ export const ScheduleMatrixSvg = memo(function ScheduleMatrixSvg({
                   y={y + laneH / 2 + 4}
                   fontSize="11"
                   fontWeight="600"
-                  fontFamily="Inter, sans-serif"
+                  fontFamily="'Lora', Georgia, serif"
                   fill="var(--text-secondary)"
                 >
                   {region}
@@ -211,9 +211,9 @@ export const ScheduleMatrixSvg = memo(function ScheduleMatrixSvg({
                   x={x + w / 2}
                   y={y + h / 2 + 3.5}
                   textAnchor="middle"
-                  fontSize="8.8"
-                  fontWeight="700"
-                  fontFamily="Rajdhani, Inter, sans-serif"
+                  fontSize="8.4"
+                  fontWeight="600"
+                  fontFamily="'Lora', Georgia, serif"
                   fill="var(--text-primary)"
                 >
                   {span.label}
@@ -233,9 +233,9 @@ export const ScheduleMatrixSvg = memo(function ScheduleMatrixSvg({
                   x={cx}
                   y={by + 6}
                   textAnchor="middle"
-                  fontSize="9"
+                  fontSize="8.5"
                   fontWeight="700"
-                  fontFamily="Rajdhani, Inter, sans-serif"
+                  fontFamily="'JetBrains Mono', monospace"
                   fill="var(--accent-crimson-strong)"
                 >
                   {cut.note}

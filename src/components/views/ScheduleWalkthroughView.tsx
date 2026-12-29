@@ -28,6 +28,7 @@ import {
 import { getProgressLabel } from '../../data/progressLabels';
 import { SIDE_QUESTS } from '../../data/sideQuests';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { getDayRoman } from '../../lib/clockwork';
 import { cleanSpoilerText, scrollElementIntoView } from '../../lib/spoiler';
 import type {
   CanvasQuestEntry,
@@ -231,20 +232,18 @@ function InlineEnemyIntelCard({
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <span
-              className={`px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider border ${
+              className={`lr-seal ${
                 enemy.isSuperboss
-                  ? 'bg-[var(--accent-crimson-soft)] border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]'
+                  ? 'lr-seal-crimson'
                   : enemy.isBoss
-                    ? 'bg-[var(--accent-brass-soft)] border-[var(--border-brass)] text-[var(--accent-brass-strong)]'
-                    : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)] text-[var(--text-secondary)]'
+                    ? 'lr-seal-brass'
+                    : ''
               }`}
             >
               {enemy.category}
             </span>
-            <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-              {enemy.region}
-            </span>
-            <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-inset)] border border-[var(--border-subtle)] text-[var(--text-primary)]">
+            <span className="lr-seal">{enemy.region}</span>
+            <span className="lr-seal lr-seal-ink">
               {enemy.extinctionCount !== null
                 ? `Extinction: ${NUMBER_FMT.format(enemy.extinctionCount)}`
                 : enemy.isBoss || enemy.isSuperboss
@@ -252,9 +251,7 @@ function InlineEnemyIntelCard({
                   : 'Non-extinguishable'}
             </span>
             {enemy.isNgPlusHard && (
-              <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-crimson-soft)] border border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]">
-                NG+ / Hard Variant
-              </span>
+              <span className="lr-seal lr-seal-crimson">NG+ / Hard Variant</span>
             )}
           </div>
           <h4 className="text-base font-display font-bold text-[var(--text-primary)]">
@@ -384,29 +381,17 @@ function InlineSideQuestCard({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-clock text-[11px] font-bold px-2 py-0.5 bg-[var(--bg-elevated)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
+            <span className="lr-seal lr-seal-brass">
               Side Quest #{String(sq.number).padStart(2, '0')}
             </span>
-            <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-              {sq.region}
-            </span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-clock font-semibold bg-[var(--accent-brass-soft)] text-[var(--accent-brass-strong)]">
+            <span className="lr-seal">{sq.region}</span>
+            <span className="lr-seal lr-seal-time">
               <Clock className="w-3 h-3" aria-hidden="true" />
               <span>{sq.timeWindow}</span>
             </span>
-            <span className="px-2 py-0.5 text-[11px] font-clock font-bold text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-subtle)]">
-              {sq.eradiaReward}
-            </span>
-            {isMissable && (
-              <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-crimson-soft)] border border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]">
-                Missable
-              </span>
-            )}
-            {sq.ngPlusOnly && (
-              <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-brass-soft)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
-                NG+ Turn-In
-              </span>
-            )}
+            <span className="lr-seal lr-seal-ink">{sq.eradiaReward}</span>
+            {isMissable && <span className="lr-seal lr-seal-crimson">Missable</span>}
+            {sq.ngPlusOnly && <span className="lr-seal lr-seal-brass">NG+ Turn-In</span>}
           </div>
           <h4 className="text-base font-display font-bold text-[var(--text-primary)]">
             {cleanSpoilerText(sq.name, spoilerSafe)}
@@ -489,16 +474,10 @@ function InlineCanvasPrayerCard({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-clock text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 bg-[var(--accent-brass-soft)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
-              Canvas of Prayers
-            </span>
-            <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-              {cop.region}
-            </span>
+            <span className="lr-seal lr-seal-brass">Canvas of Prayers</span>
+            <span className="lr-seal">{cop.region}</span>
             {cop.extinctionWarning && (
-              <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-crimson-soft)] border border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]">
-                Extinction Risk
-              </span>
+              <span className="lr-seal lr-seal-crimson">Extinction Risk</span>
             )}
           </div>
           <h4 className="text-base font-display font-bold text-[var(--text-primary)]">
@@ -583,20 +562,12 @@ function InlineLastOneCard({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span
-              className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider border ${
-                lo.finalDayOnly
-                  ? 'bg-[var(--accent-crimson-soft)] border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]'
-                  : 'bg-[var(--accent-brass-soft)] border-[var(--border-brass)] text-[var(--accent-brass-strong)]'
-              }`}
-            >
+            <span className={`lr-seal ${lo.finalDayOnly ? 'lr-seal-crimson' : 'lr-seal-brass'}`}>
               <Flame className="w-3 h-3" aria-hidden="true" />
               <span>{lo.lairFloor !== null ? `Lair Floor ${lo.lairFloor}` : 'Final Day Only'}</span>
             </span>
-            <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-              {lo.region}
-            </span>
-            <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-inset)] border border-[var(--border-subtle)] text-[var(--text-primary)]">
+            <span className="lr-seal">{lo.region}</span>
+            <span className="lr-seal lr-seal-ink">
               Extinction: {NUMBER_FMT.format(lo.extinctionCount)}
             </span>
           </div>
@@ -682,16 +653,10 @@ function InlineUniqueSpawnCard({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-brass-soft)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
-              Unique Encounter
-            </span>
-            <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-              {uq.region}
-            </span>
+            <span className="lr-seal lr-seal-brass">Unique Encounter</span>
+            <span className="lr-seal">{uq.region}</span>
             {uq.requiredForLastOneStanding && (
-              <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-crimson-soft)] border border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]">
-                Required: Last One Standing
-              </span>
+              <span className="lr-seal lr-seal-crimson">Required: Last One Standing</span>
             )}
           </div>
           <h4 className="text-base font-display font-bold text-[var(--text-primary)]">
@@ -753,30 +718,16 @@ function InlineAchievementCard({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span
-              className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider border ${GRADE_BADGE[ach.grade]}`}
-            >
+            <span className={`lr-seal ${GRADE_BADGE[ach.grade]}`}>
               <Trophy className="w-3 h-3" aria-hidden="true" />
               <span>{ach.grade}</span>
             </span>
             {ach.xboxGamerscore && (
-              <span className="px-2 py-0.5 text-[11px] font-clock font-bold bg-[var(--accent-brass-soft)] text-[var(--accent-brass-strong)]">
-                {ach.xboxGamerscore} G
-              </span>
+              <span className="lr-seal lr-seal-brass">{ach.xboxGamerscore} G</span>
             )}
-            <span className="px-2 py-0.5 text-[11px] font-clock font-semibold bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-              {ach.category}
-            </span>
-            {ach.requiresNgPlus && (
-              <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-brass-soft)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
-                NG+ Required
-              </span>
-            )}
-            {ach.isMissable && (
-              <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-crimson-soft)] border border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]">
-                Missable
-              </span>
-            )}
+            <span className="lr-seal">{ach.category}</span>
+            {ach.requiresNgPlus && <span className="lr-seal lr-seal-brass">NG+ Required</span>}
+            {ach.isMissable && <span className="lr-seal lr-seal-crimson">Missable</span>}
           </div>
           <h4 className="text-base font-display font-bold text-[var(--text-primary)]">
             {cleanSpoilerText(ach.name, spoilerSafe)}
@@ -947,8 +898,8 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             </button>
-            <span className="font-clock text-sm font-bold uppercase tracking-[0.12em] text-[var(--accent-brass-strong)]">
-              Day 0 – Day 14 Schedule
+            <span className="font-display text-base font-bold uppercase tracking-[0.08em] text-[var(--accent-brass-strong)]">
+              Day {getDayRoman(dayEntry.day)} · Clockwork Schedule (0 – XIV)
             </span>
             <button
               type="button"
@@ -988,15 +939,16 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
           </div>
         </div>
 
-        {/* Horizontal Day Buttons */}
+        {/* Horizontal Roman Clockwork Day Dial */}
         <div
-          className="flex items-center gap-1 overflow-x-auto pb-1"
+          className="flex items-center gap-1 overflow-x-auto p-1.5 pt-2 lr-clock-ribbon"
           role="tablist"
           aria-label="Choose walkthrough day"
         >
           {DAYS_WALKTHROUGH.map((d, idx) => {
             const isSelected = d.day === dayEntry.day;
             const dDone = d.blocks.every((b) => isChecked(b.id));
+            const roman = getDayRoman(d.day);
             return (
               <button
                 key={d.day}
@@ -1019,7 +971,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                     dayTabRefs,
                   )
                 }
-                className={`lr-touch-target shrink-0 px-2.5 py-1.5 text-xs font-clock font-bold uppercase tracking-wider border rounded-[2px] transition-colors relative ${
+                className={`lr-touch-target shrink-0 min-w-[42px] px-2 py-1 border rounded-[2px] transition-colors relative flex flex-col items-center justify-center leading-none ${
                   isSelected
                     ? 'lr-btn-active'
                     : dDone
@@ -1027,11 +979,14 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                       : 'lr-btn-ghost'
                 }`}
               >
-                D{d.day}
+                <span className="font-display text-sm font-bold">{roman}</span>
+                <span className="font-clock text-[9px] font-semibold uppercase tracking-wider opacity-80 mt-0.5">
+                  D{d.day}
+                </span>
                 {d.cutoffWarning && (
                   <span
                     aria-hidden="true"
-                    className="absolute top-0.5 right-0.5 w-1.5 h-1.5 bg-[var(--accent-crimson)]"
+                    className="absolute top-1 right-1 w-1.5 h-1.5 rotate-45 bg-[var(--accent-crimson)]"
                   />
                 )}
               </button>
@@ -1059,11 +1014,11 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
       >
         <div className="relative h-24 sm:h-28 overflow-hidden">
           <DayHorizonBanner day={dayEntry.day} />
-          <div className="absolute inset-x-0 bottom-0 px-4 py-2 bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/85 to-transparent flex flex-wrap items-center justify-between gap-2">
-            <span className="font-clock text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent-brass-strong)]">
-              {dayEntry.dayCode} · {dayEntry.regions}
+          <div className="absolute inset-x-0 bottom-0 px-4 py-2 bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/90 to-transparent flex flex-wrap items-center justify-between gap-2">
+            <span className="lr-seal lr-seal-brass">
+              Day {getDayRoman(dayEntry.day)} · {dayEntry.dayCode} · {dayEntry.regions}
             </span>
-            <span className="font-clock text-xs font-bold text-[var(--text-primary)]">
+            <span className="lr-seal lr-seal-ink">
               {doneCount} / {dayEntry.blocks.length} completed
             </span>
           </div>
@@ -1071,7 +1026,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
 
         <div className="p-4 sm:p-5 space-y-3">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <h2 className="text-xl sm:text-2xl font-display font-bold text-[var(--text-primary)]">
+            <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)] leading-tight">
               <SpoilerText
                 safe={dayEntry.safeTitle}
                 real={dayEntry.realTitle}
@@ -1119,45 +1074,39 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
           </button>
         </div>
       ) : (
-        <ol className="space-y-3.5">
+        <ol className="space-y-4 lr-hour-rail">
           {visibleBlocks.map((block) => {
             const checked = isChecked(block.id);
             const bookmarkKey = `day-${dayEntry.day}:${block.id}`;
             const isBookmarked = routeBookmark === bookmarkKey;
             const safeBlockTitle = block.safeTitle ?? cleanSpoilerText(block.title, true);
+            const isUrgent =
+              block.kind === 'boss' || block.kind === 'cutoff' || Boolean(block.missable);
 
             return (
               <li
                 key={block.id}
                 id={block.id}
-                className={`lr-anchor lr-plate-subtle ${
+                data-done={checked ? 'true' : 'false'}
+                data-urgent={isUrgent ? 'true' : 'false'}
+                className={`lr-anchor lr-hour-node lr-plate-subtle ${
                   block.kind === 'boss' || block.kind === 'cutoff' ? 'lr-boss-bar' : ''
                 } ${checked ? 'opacity-80' : ''}`}
               >
                 <div className="p-4 space-y-3">
-                  {/* Top meta bar */}
+                  {/* Top engraved chronometer & seal bar */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-clock font-bold bg-[var(--accent-brass-soft)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
+                      <span className="lr-seal lr-seal-time">
                         <Clock className="w-3 h-3" aria-hidden="true" />
                         <span>{block.timeWindow}</span>
                       </span>
-                      <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                        {block.region}
-                      </span>
-                      <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)]">
-                        {KIND_LABELS[block.kind]}
-                      </span>
+                      <span className="lr-seal">{block.region}</span>
+                      <span className="lr-seal lr-seal-ink">{KIND_LABELS[block.kind]}</span>
                       {block.missable && (
-                        <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-crimson-soft)] border border-[var(--border-crimson)] text-[var(--accent-crimson-strong)]">
-                          Missable
-                        </span>
+                        <span className="lr-seal lr-seal-crimson">Missable</span>
                       )}
-                      {block.isNgPlus && (
-                        <span className="px-2 py-0.5 text-[11px] font-clock font-bold uppercase tracking-wider bg-[var(--accent-brass-soft)] border border-[var(--border-brass)] text-[var(--accent-brass-strong)]">
-                          NG+
-                        </span>
-                      )}
+                      {block.isNgPlus && <span className="lr-seal lr-seal-brass">NG+</span>}
                     </div>
 
                     <button

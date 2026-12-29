@@ -41,10 +41,8 @@ function applyInitialTheme(): void {
   const root = document.documentElement;
   if (theme === 'light') {
     root.classList.remove('dark');
-    root.style.colorScheme = 'light';
   } else {
     root.classList.add('dark');
-    root.style.colorScheme = 'dark';
   }
 }
 

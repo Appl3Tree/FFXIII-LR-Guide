@@ -34,6 +34,7 @@ export default defineConfig(({ mode }) => {
     base: '/FFXIII-LR-Guide/',
     build: {
       outDir: 'dist',
+      assetsInlineLimit: 0,
       rollupOptions: {
         output: {
           manualChunks: {
