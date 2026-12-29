@@ -37,6 +37,9 @@ const [
   gear,
   achievements,
   progress,
+  companionProgress,
+  routeChecks,
+  cutoffGates,
   progressLabels,
 ] = await Promise.all([
   loadModule('data/daysWalkthrough'),
@@ -49,6 +52,9 @@ const [
   loadModule('data/gearAndShops'),
   loadModule('data/achievements'),
   loadModule('data/progressIds'),
+  loadModule('data/companionProgress'),
+  loadModule('data/routeChecks'),
+  loadModule('data/cutoffGates'),
   loadModule('data/progressLabels'),
 ]);
 
@@ -366,33 +372,49 @@ for (const [label, ids] of [
   }
 }
 
-const coreChecked = Object.fromEntries(
+const all100Checked = Object.fromEntries(
   [
-    ...progress.ALL_SCHEDULE_IDS,
-    ...progress.ALL_SIDE_QUEST_IDS,
-    ...progress.ALL_CANVAS_IDS,
-    ...progress.ALL_LAST_ONE_IDS,
-    ...progress.SHARED_ACHIEVEMENT_IDS,
+    ...progress.ALL_TRACKABLE_IDS,
+    ...progress.ALL_GARB_IDS,
+    ...routeChecks.NON_GARB_ROUTE_CHECK_IDS,
   ].map((id) => [id, true]),
 );
-const fullSummary = progress.getProgressSummary(coreChecked);
+const storySummary = companionProgress.getPlaystyleSummary(all100Checked, 'story', 'steam');
+const platSteamSummary = companionProgress.getPlaystyleSummary(all100Checked, 'platinum', 'steam');
+const platPs3Summary = companionProgress.getPlaystyleSummary(all100Checked, 'platinum', 'ps3');
+const fullSteamSummary = companionProgress.getPlaystyleSummary(all100Checked, '100%', 'steam');
+const fullPs3Summary = companionProgress.getPlaystyleSummary(all100Checked, '100%', 'ps3');
 check(
-  fullSummary.overallDone === fullSummary.overallTotal &&
-    fullSummary.overallPercent === 100 &&
-    fullSummary.sideQuestsTotal === 66 &&
-    fullSummary.canvasTotal === 83 &&
-    fullSummary.lastOnesTotal === 31 &&
-    fullSummary.achievementsTotal === 42 &&
-    fullSummary.ps3AchievementsTotal === 43 &&
-    fullSummary.ps3AchievementsDone === 42,
-  `Progress summary mismatch: ${JSON.stringify(fullSummary)}`,
+  storySummary.percent === 100 &&
+    storySummary.total < platSteamSummary.total &&
+    platSteamSummary.percent === 100 &&
+    platSteamSummary.achievements.total === 42 &&
+    platPs3Summary.achievements.total === 43 &&
+    fullSteamSummary.percent === 100 &&
+    fullSteamSummary.garbs.total === 90 &&
+    fullPs3Summary.garbs.total === 92 &&
+    fullSteamSummary.total > platSteamSummary.total,
+  `Playstyle summary mismatch: story=${JSON.stringify(storySummary)} platSteam=${JSON.stringify(platSteamSummary)} fullSteam=${JSON.stringify(fullSteamSummary)}`,
 );
-const platOnlySummary = progress.getProgressSummary({ [progress.PS3_PLATINUM_ID]: true });
+const platOnlySteam = companionProgress.getPlaystyleSummary({ [progress.PS3_PLATINUM_ID]: true }, 'platinum', 'steam');
+const platOnlyPs3 = companionProgress.getPlaystyleSummary({ [progress.PS3_PLATINUM_ID]: true }, 'platinum', 'ps3');
 check(
-  platOnlySummary.overallDone === 0 && platOnlySummary.ps3AchievementsDone === 1,
-  'PS3-only Platinum must not inflate core 100% denominator',
+  platOnlySteam.done === 0 && platOnlyPs3.achievements.done === 1,
+  'PS3-only Platinum must not inflate Steam/Xbox completion denominator',
 );
-for (const id of progress.ALL_TRACKABLE_IDS) {
+for (const id of Object.keys(routeChecks.ROUTE_CHECK_LABELS)) {
+  if (id.startsWith('garb-')) check(garbIds.has(id), `Route check broken garb ID "${id}"`);
+  if (id.startsWith('wpn-')) check(weaponIds.has(id), `Route check broken weapon ID "${id}"`);
+  if (id.startsWith('shd-')) check(shieldIds.has(id), `Route check broken shield ID "${id}"`);
+  if (id.startsWith('acc-')) check(accessoryIds.has(id), `Route check broken accessory ID "${id}"`);
+}
+check(cutoffGates.CUTOFF_GATES.length >= 18, `Expected 18+ cutoff gates, got ${cutoffGates.CUTOFF_GATES.length}`);
+const allLabelIds = new Set([
+  ...progress.ALL_TRACKABLE_IDS,
+  ...progress.ALL_GARB_IDS,
+  ...Object.keys(routeChecks.ROUTE_CHECK_LABELS),
+]);
+for (const id of allLabelIds) {
   for (const safe of [true, false]) {
     const label = progressLabels.getProgressLabel(id, safe);
     check(label && label !== id, `Unresolved ${safe ? 'safe' : 'full'} progress label for ${id}`);

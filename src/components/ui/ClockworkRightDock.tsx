@@ -1,8 +1,10 @@
 import { Eye, EyeOff, X } from 'lucide-react';
 import { type ComponentType, useId, useMemo } from 'react';
-import { getProgressSummary } from '../../data/progressIds';
+import { getPlaystyleSummary } from '../../data/companionProgress';
+import { usePlaystyle } from '../../hooks/useCompanion';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { getDayRoman, SECTION_ROMAN_NUMERALS } from '../../lib/clockwork';
+import { PLAYSTYLES } from '../../lib/companionStorage';
 import type { ActiveView } from '../../types/guide';
 import {
   ArkChestIcon,
@@ -88,12 +90,13 @@ export function ClockworkRightDock({
   onCloseDrawer,
 }: ClockworkRightDockProps) {
   const { state, updatePreferences } = useGuideProgress();
-  const summary = useMemo(() => getProgressSummary(state.checked), [state.checked]);
-  const { spoilerSafe, theme, activeDay } = state.preferences;
+  const playstyle = usePlaystyle();
+  const { spoilerSafe, theme, activeDay, platform = 'steam' } = state.preferences;
+  const summary = useMemo(() => getPlaystyleSummary(state.checked, playstyle, platform), [state.checked, playstyle, platform]);
   const hourglassGradId = useId();
-  const fillWidth = Math.max(0, Math.min(260, (summary.overallPercent / 100) * 260));
+  const fillWidth = (summary.percent / 100) * 260;
   const ringCircumference = 2 * Math.PI * 17;
-  const ringDashOffset = ringCircumference * (1 - Math.max(0, Math.min(1, summary.overallPercent / 100)));
+  const ringDashOffset = ringCircumference * (1 - summary.percent / 100);
   const isLightTheme = theme === 'light';
 
   const handleNav = (view: ActiveView) => {
@@ -195,16 +198,16 @@ export function ClockworkRightDock({
                 Doomsday Gauge
               </span>
               <span className="font-clock text-sm font-bold text-[var(--text-primary)]">
-                {summary.overallPercent.toFixed(1)}%
+                {summary.percent.toFixed(1)}%
               </span>
             </div>
 
             <div
               role="progressbar"
-              aria-label="Overall 100% guide completion"
-              aria-valuenow={summary.overallDone}
+              aria-label={`${PLAYSTYLES[playstyle].shortLabel} guide completion`}
+              aria-valuenow={summary.done}
               aria-valuemin={0}
-              aria-valuemax={summary.overallTotal}
+              aria-valuemax={summary.total}
               className="mt-1.5 lr-hourglass-track"
             >
               <svg
@@ -242,9 +245,9 @@ export function ClockworkRightDock({
             </div>
 
             <div className="mt-1 flex items-center justify-between text-[10px] font-clock text-[var(--text-muted)]">
-              <span>XIII-Day Core</span>
+              <span>{PLAYSTYLES[playstyle].shortLabel}</span>
               <span className="font-bold text-[var(--text-secondary)]">
-                {summary.overallDone}/{summary.overallTotal}
+                {summary.done}/{summary.total}
               </span>
             </div>
           </div>
@@ -257,7 +260,7 @@ export function ClockworkRightDock({
               Eradia
             </dt>
             <dd className="text-[11px] font-clock font-bold text-[var(--text-primary)] mt-0.5">
-              {summary.sideQuestsDone}/{summary.sideQuestsTotal}
+              {summary.sideQuests.done}/{summary.sideQuests.total}
             </dd>
           </div>
           <div className="lr-plate-inset px-1 py-1.5">
@@ -265,7 +268,7 @@ export function ClockworkRightDock({
               Canvas
             </dt>
             <dd className="text-[11px] font-clock font-bold text-[var(--text-primary)] mt-0.5">
-              {summary.canvasDone}/{summary.canvasTotal}
+              {summary.canvas.total ? `${summary.canvas.done}/${summary.canvas.total}` : '—'}
             </dd>
           </div>
           <div className="lr-plate-inset px-1 py-1.5">
@@ -273,7 +276,7 @@ export function ClockworkRightDock({
               Ω Lair
             </dt>
             <dd className="text-[11px] font-clock font-bold text-[var(--text-primary)] mt-0.5">
-              {summary.lastOnesDone}/{summary.lastOnesTotal}
+              {summary.lastOnes.total ? `${summary.lastOnes.done}/${summary.lastOnes.total}` : '—'}
             </dd>
           </div>
         </dl>

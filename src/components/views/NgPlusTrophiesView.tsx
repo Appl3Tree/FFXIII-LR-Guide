@@ -13,6 +13,7 @@ import {
   HardModeCrownIcon,
 } from '../ui/GameIcons';
 import { LrCheckbox } from '../ui/LrCheckbox';
+import { RecoveryBadges } from '../ui/RecoveryBadges';
 import { SpoilerText } from '../ui/SpoilerText';
 import type { SimpleJumpRequest } from './SideQuestsView';
 
@@ -322,10 +323,11 @@ export function NgPlusTrophiesView({ jumpRequest }: NgPlusTrophiesViewProps) {
                       <span className="lr-seal lr-seal-brass">{ach.xboxGamerscore} G</span>
                     )}
                     <span className="lr-seal">{ach.category}</span>
-                    {ach.requiresNgPlus && (
-                      <span className="lr-seal lr-seal-brass">NG+ Required</span>
+                    {ach.requiresNgPlus ? (
+                      <RecoveryBadges requiresNgPlus />
+                    ) : (
+                      ach.isMissable && <RecoveryBadges timeWindow={ach.id === 'ach-lr-08'} />
                     )}
-                    {ach.isMissable && <span className="lr-seal lr-seal-crimson">Missable</span>}
                   </div>
                 </div>
 

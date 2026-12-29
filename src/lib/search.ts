@@ -77,6 +77,9 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       const { details } = block;
       const tactics = block.tactics?.join(' ') ?? '';
       const guideText = flattenRouteGuides(block.routeGuides);
+      const quickCardText = block.bossQuickCard
+        ? `${block.bossQuickCard.weakness} ${block.bossQuickCard.resistances} ${block.bossQuickCard.reward} ${block.bossQuickCard.stagger} ${block.bossQuickCard.warning}`
+        : '';
 
       items.push(
         makeItem({
@@ -90,7 +93,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
           targetView: 'schedule',
           targetDay: day.day,
           targetAnchorId: block.id,
-          keywords: `schedule ${day.dayCode} ${block.timeWindow} ${block.region} ${block.kind} ${blockTitle} ${details} ${tactics} ${guideText}`,
+          keywords: `schedule ${day.dayCode} ${block.timeWindow} ${block.region} ${block.kind} ${blockTitle} ${details} ${tactics} ${guideText} ${quickCardText}`,
         }),
       );
     }

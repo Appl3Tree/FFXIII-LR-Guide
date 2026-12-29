@@ -5,9 +5,11 @@ import {
   CHRONOSTASIS_AND_DIFFICULTY_GUIDE,
   DAY_META,
 } from '../../data/dayMeta';
-import { getProgressSummary } from '../../data/progressIds';
+import { getPlaystyleSummary, isScheduleTarget } from '../../data/companionProgress';
+import { usePlaystyle } from '../../hooks/useCompanion';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { getDayRoman } from '../../lib/clockwork';
+import { PLAYSTYLES } from '../../lib/companionStorage';
 import { cleanSpoilerText } from '../../lib/spoiler';
 import { parseRouteBookmark } from '../../lib/storage';
 import type { ActiveView, GuidePlatform } from '../../types/guide';
@@ -21,8 +23,11 @@ import {
   HardModeCrownIcon,
   LastOneSkullCrystalIcon,
   LibraEyeIcon,
+  SchemaGarbIcon,
   SoulSeedOrbIcon,
 } from '../ui/GameIcons';
+import { PlaystyleSelector } from '../ui/PlaystyleSelector';
+import { RecoveryBadges } from '../ui/RecoveryBadges';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { handleTabListKeyDown } from './tabListNav';
@@ -170,7 +175,8 @@ export function ClockworkHubView({
   const { spoilerSafe, activeDay, routeBookmark, platform = 'steam', reviewedCutoffs = [] } =
     state.preferences;
 
-  const summary = useMemo(() => getProgressSummary(state.checked), [state.checked]);
+  const playstyle = usePlaystyle();
+  const summary = useMemo(() => getPlaystyleSummary(state.checked, playstyle, platform), [state.checked, playstyle, platform]);
   const dayEntry = useMemo(
     () => DAY_META.find((d) => d.day === activeDay) ?? DAY_META[1]!,
     [activeDay],
@@ -182,7 +188,8 @@ export function ClockworkHubView({
   const reviewedSet = useMemo(() => new Set(reviewedCutoffs), [reviewedCutoffs]);
   const allReviewed = CUTOFF_IDS.every((id) => reviewedSet.has(id));
 
-  const dayBlockDone = dayEntry.blockIds.filter((id) => Boolean(state.checked[id])).length;
+  const dayTargetIds = dayEntry.blockIds.filter((id) => isScheduleTarget(id, playstyle));
+  const dayBlockDone = dayTargetIds.filter((id) => Boolean(state.checked[id])).length;
   const platformDetails = PLATFORM_INFO[platform];
 
   const toggleCutoffReviewed = (id: string) => {
@@ -210,6 +217,8 @@ export function ClockworkHubView({
     }
   };
 
+  const counter = ({ done, total }: { done: number; total: number }) => total ? `${done}/${total}` : '—';
+
   const completionCells: {
     label: string;
     value: string;
@@ -219,29 +228,29 @@ export function ClockworkHubView({
   }[] = [
     {
       label: 'Schedule',
-      value: `${summary.scheduleDone}/${summary.scheduleTotal}`,
-      sub: 'Day 0–14 blocks',
+      value: counter(summary.schedule),
+      sub: playstyle === 'story' ? 'Main route' : 'Day 0–14 blocks',
       view: 'schedule',
       icon: ChronostasisBoltIcon,
     },
     {
       label: 'Side Quests',
-      value: `${summary.sideQuestsDone}/${summary.sideQuestsTotal}`,
-      sub: '64 NG1 · 65 NG+',
+      value: counter(summary.sideQuests),
+      sub: playstyle === 'story' ? 'Whither Faith' : playstyle === 'platinum' ? 'Extra Day target' : 'Across both branches',
       view: 'sidequests',
       icon: SoulSeedOrbIcon,
     },
     {
       label: 'Canvas',
-      value: `${summary.canvasDone}/${summary.canvasTotal}`,
-      sub: '4 Ether · 3 Roads',
+      value: counter(summary.canvas),
+      sub: summary.canvas.total ? '4 Ether · 3 Roads' : 'Optional in Story',
       view: 'canvas',
       icon: CanvasParchmentIcon,
     },
     {
       label: 'Last Ones',
-      value: `${summary.lastOnesDone}/${summary.lastOnesTotal}`,
-      sub: '28 Lair · 3 Final',
+      value: counter({ done: summary.lastOnes.done + summary.uniques.done, total: summary.lastOnes.total + summary.uniques.total }),
+      sub: summary.lastOnes.total ? 'Ω + unique foes' : 'Optional in Story',
       view: 'lastones',
       icon: LastOneSkullCrystalIcon,
     },
@@ -254,13 +263,17 @@ export function ClockworkHubView({
     },
     {
       label: platform === 'ps3' ? 'Trophies' : 'Achievements',
-      value:
-        platform === 'ps3'
-          ? `${summary.ps3AchievementsDone}/${summary.ps3AchievementsTotal}`
-          : `${summary.achievementsDone}/${summary.achievementsTotal}`,
-      sub: '0 Hard Required',
+      value: counter(summary.achievements),
+      sub: summary.achievements.total ? '0 Hard Required' : 'Optional in Story',
       view: 'trophies',
       icon: HardModeCrownIcon,
+    },
+    {
+      label: 'Garbs',
+      value: counter(summary.garbs),
+      sub: summary.garbs.total ? `${summary.route.done}/${summary.route.total} field & NG+ checks` : 'True 100% only',
+      view: 'gear',
+      icon: SchemaGarbIcon,
     },
   ];
 
@@ -270,9 +283,9 @@ export function ClockworkHubView({
       <GameEmblem
         activeDay={dayEntry.day}
         dayCode={dayEntry.dayCode}
-        overallPercent={summary.overallPercent}
-        scheduleDone={summary.scheduleDone}
-        scheduleTotal={summary.scheduleTotal}
+        overallPercent={summary.percent}
+        scheduleDone={summary.schedule.done}
+        scheduleTotal={summary.schedule.total}
         onContinueDay={() => onJumpToSchedule(dayEntry.day)}
       />
 
@@ -287,7 +300,7 @@ export function ClockworkHubView({
                 Day {getDayRoman(dayEntry.day)} · {dayEntry.dayCode}
               </span>
               <span className="lr-seal lr-seal-ink">
-                {dayBlockDone} / {dayEntry.blockCount} blocks
+                {dayTargetIds.length ? `${dayBlockDone} / ${dayTargetIds.length} route steps` : 'No story targets today'}
               </span>
             </div>
           </div>
@@ -316,7 +329,10 @@ export function ClockworkHubView({
                   className="w-4 h-4 text-[var(--accent-crimson-strong)] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
-                <span>{cleanSpoilerText(dayEntry.cutoffWarning, spoilerSafe)}</span>
+                <div className="space-y-1.5">
+                  <p>{cleanSpoilerText(dayEntry.cutoffWarning, spoilerSafe)}</p>
+                  <div className="flex flex-wrap gap-1"><RecoveryBadges timeWindow={dayEntry.day !== 14} /></div>
+                </div>
               </div>
             )}
 
@@ -354,12 +370,14 @@ export function ClockworkHubView({
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
               <span className="font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
-                Edition &amp; 100% Target
+                Edition &amp; Route Target
               </span>
-              <span className="font-clock text-xs font-bold text-[var(--text-primary)]">
-                {summary.overallPercent.toFixed(1)}%
+              <span className="font-clock text-xs font-bold text-[var(--text-primary)]" role="status">
+                {summary.done}/{summary.total} · {summary.percent.toFixed(1)}%
               </span>
             </div>
+
+            <PlaystyleSelector showDescription />
 
             <div>
               <label
@@ -403,19 +421,18 @@ export function ClockworkHubView({
           <div className="callout-brass p-3 text-xs text-[var(--text-secondary)] space-y-1">
             <div className="font-clock font-bold uppercase tracking-wider text-[var(--accent-brass-strong)] flex items-center gap-1.5">
               <ChronostasisBoltIcon className="w-4 h-4 shrink-0" />
-              <span>Easy Mode 100% Rule</span>
+              <span>{PLAYSTYLES[playstyle].shortLabel}</span>
             </div>
             <p>
-              Every achievement and trophy unlocks on Easy Mode. Only 6 Forge &amp; Head Accessory
-              upgrades require New Game+ (Clear Save).
+              Every trophy unlocks on Easy Mode; six require Clear-Save NG+. True 100% also tracks
+              Hard Mode gear and the NG+ finale. The checklist spans runs, not the current game save.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 6-Cell Completion Bar */}
       <section aria-label="Category completion summary">
-        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
           {completionCells.map((cell) => {
             const CellIcon = cell.icon;
             return (
@@ -456,7 +473,7 @@ export function ClockworkHubView({
             </p>
           </div>
           <span className="lr-seal lr-seal-brass">
-            {summary.scheduleDone} / {summary.scheduleTotal} blocks done
+            {summary.schedule.done} / {summary.schedule.total} route steps
           </span>
         </div>
 
@@ -464,8 +481,9 @@ export function ClockworkHubView({
 
         <div className="grid grid-cols-3 sm:grid-cols-5 xl:grid-cols-5 gap-2">
           {DAY_META.map((d) => {
-            const done = d.blockIds.filter((id) => Boolean(state.checked[id])).length;
-            const total = d.blockCount;
+            const ids = d.blockIds.filter((id) => isScheduleTarget(id, playstyle));
+            const done = ids.filter((id) => Boolean(state.checked[id])).length;
+            const total = ids.length;
             const isComplete = done === total && total > 0;
             const isCurrent = d.day === activeDay;
             const roman = getDayRoman(d.day);
@@ -500,7 +518,7 @@ export function ClockworkHubView({
                       />
                     )}
                     <span className="font-clock text-[11px] font-bold text-[var(--accent-brass-strong)]">
-                      {done}/{total}
+                      {total ? `${done}/${total}` : '—'}
                     </span>
                   </div>
                 </div>
@@ -522,7 +540,7 @@ export function ClockworkHubView({
               <span>Critical Cutoff Watch</span>
             </div>
             <h3 className="text-xl font-display font-bold text-[var(--text-primary)]">
-              Permanent Missables &amp; Mutual Exclusions
+              This Run’s Missables &amp; Mutual Exclusions
             </h3>
           </div>
 
@@ -569,6 +587,7 @@ export function ClockworkHubView({
                       {isReviewed ? 'Reviewed' : 'Mark Reviewed'}
                     </button>
                   </div>
+                  <div className="flex flex-wrap gap-1.5"><RecoveryBadges timeWindow={item.id !== 'cutoff-avid-reader-sinless'} /></div>
                   <h4 className="text-sm font-bold text-[var(--text-primary)]">{item.title}</h4>
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                     {item.detail}

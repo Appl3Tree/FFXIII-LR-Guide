@@ -29,6 +29,8 @@ import {
   LibraEyeIcon,
   SchemaGarbIcon,
 } from '../ui/GameIcons';
+import { LrCheckbox } from '../ui/LrCheckbox';
+import { RecoveryBadges } from '../ui/RecoveryBadges';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import type { SimpleJumpRequest } from './SideQuestsView';
 import { handleTabListKeyDown } from './tabListNav';
@@ -200,7 +202,7 @@ function indexInTab(tab: GearTab, anchorId: string): number {
 }
 
 export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewProps) {
-  const { state } = useGuideProgress();
+  const { state, isChecked, toggleChecked } = useGuideProgress();
   const [activeTab, setActiveTab] = useState<GearTab>('garbs');
   const [query, setQuery] = useState('');
   const [pcFilter, setPcFilter] = useState<PcFilter>('all');
@@ -497,13 +499,29 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
         <>
           {activeCatalog.tab === 'garbs' && (
             <ul className="grid md:grid-cols-2 gap-3">
-              {activeCatalog.items.slice(0, visibleCount).map((g) => (
-                <li key={g.id} id={g.id} className="lr-anchor lr-plate-subtle p-4 space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <h3 className="text-base font-bold text-[var(--text-primary)]">{g.name}</h3>
-                    <span className={`lr-seal ${!g.pcIncluded ? 'lr-seal-crimson' : ''}`}>
-                      {AVAILABILITY_LABELS[g.availability]}
-                    </span>
+              {activeCatalog.items.slice(0, visibleCount).map((g) => {
+                const owned = isChecked(g.id);
+                return (
+                <li key={g.id} id={g.id} className={`lr-anchor lr-plate-subtle p-4 space-y-2 ${owned ? 'opacity-85' : ''}`}>
+                  <div className="flex flex-wrap items-start justify-between gap-1.5">
+                    <div className="flex items-start gap-2">
+                      <LrCheckbox
+                        id={`chk-${g.id}`}
+                        checked={owned}
+                        onChange={() => toggleChecked(g.id)}
+                        label={null}
+                        ariaLabel={`Mark ${g.name} collected`}
+                      />
+                      <h3 className={`text-base font-bold text-[var(--text-primary)] leading-snug ${owned ? 'line-through opacity-75' : ''}`}>
+                        {g.name}
+                      </h3>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1">
+                      {g.tags.includes('missable') && <RecoveryBadges />}
+                      <span className={`lr-seal ${!g.pcIncluded ? 'lr-seal-crimson' : ''}`}>
+                        {AVAILABILITY_LABELS[g.availability]}
+                      </span>
+                    </div>
                   </div>
                   <div className="flex flex-wrap gap-2 text-xs font-clock font-bold text-[var(--accent-brass-strong)]">
                     <span>Max ATB +{g.maxAtb}</span>
@@ -535,7 +553,8 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                     </p>
                   )}
                 </li>
-              ))}
+                );
+              })}
             </ul>
           )}
 

@@ -42,6 +42,14 @@ export interface WalkthroughRouteGuide {
   sections: WalkthroughGuideSection[];
 }
 
+export interface BossQuickCard {
+  weakness: string;
+  resistances: string;
+  reward: string;
+  stagger: string;
+  warning: string;
+}
+
 export interface ScheduleBlock {
   timeWindow: string;
   region: LrRegion;
@@ -52,6 +60,7 @@ export interface ScheduleBlock {
   details: string;
   tactics?: string[];
   routeGuides?: WalkthroughRouteGuide[];
+  bossQuickCard?: BossQuickCard;
   checkIds?: string[];
   missable?: boolean;
   isNgPlus?: boolean;
@@ -263,6 +272,7 @@ export interface LrShopEntry {
     | 'Forge'
     | 'Sorcery'
     | 'General'
+    | 'EP Shop'
     | 'Adventuring Essentials'
     | 'Restaurant';
   region: LrRegion;

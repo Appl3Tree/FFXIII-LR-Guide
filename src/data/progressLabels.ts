@@ -1,7 +1,9 @@
 import { LR_ACHIEVEMENTS } from './achievements';
 import { CANVAS_OF_PRAYERS } from './canvasOfPrayers';
 import { DAYS_WALKTHROUGH } from './daysWalkthrough';
+import { LR_GARBS } from './gearAndShops';
 import { LAST_ONES, UNIQUE_ONE_SPAWNS } from './lastOnesAndLair';
+import { ROUTE_CHECK_LABELS } from './routeChecks';
 import { SIDE_QUESTS } from './sideQuests';
 import { cleanSpoilerText } from '../lib/spoiler';
 
@@ -65,6 +67,21 @@ function getLabelMap(): Map<string, LabelPair> {
     map.set(ach.id, {
       safe: `Achievement: ${safeName} (${ach.grade})`,
       full: `Achievement: ${ach.name} (${ach.grade})`,
+    });
+  }
+
+  for (const garb of LR_GARBS) {
+    const safeName = cleanSpoilerText(garb.name, true);
+    map.set(garb.id, {
+      safe: `Garb: ${safeName}`,
+      full: `Garb: ${garb.name}`,
+    });
+  }
+
+  for (const [id, rawLabel] of Object.entries(ROUTE_CHECK_LABELS)) {
+    map.set(id, {
+      safe: cleanSpoilerText(rawLabel, true),
+      full: rawLabel,
     });
   }
 

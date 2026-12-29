@@ -6,6 +6,7 @@ import { cleanSpoilerText, scrollElementIntoView } from '../../lib/spoiler';
 import type { LrRegion } from '../../types/guide';
 import { CanvasParchmentIcon, ChronostasisBoltIcon } from '../ui/GameIcons';
 import { LrCheckbox } from '../ui/LrCheckbox';
+import { RecoveryBadges } from '../ui/RecoveryBadges';
 import type { SimpleJumpRequest } from './SideQuestsView';
 
 interface CanvasViewProps {
@@ -300,7 +301,10 @@ export function CanvasView({ jumpRequest }: CanvasViewProps) {
                       <span className="lr-seal lr-seal-brass">FFXIV Gear &amp; Route</span>
                     )}
                     {cop.extinctionWarning && (
-                      <span className="lr-seal lr-seal-crimson">Extinction Risk</span>
+                      <>
+                        <span className="lr-seal lr-seal-crimson">Extinction Risk</span>
+                        <RecoveryBadges />
+                      </>
                     )}
                   </div>
                   {cop.prerequisite && (

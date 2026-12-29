@@ -7,11 +7,15 @@ import {
   ChevronRight,
   ChevronUp,
   EyeOff,
+  Focus,
+  MonitorUp,
 } from 'lucide-react';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { LR_ACHIEVEMENTS } from '../../data/achievements';
 import { LR_BESTIARY } from '../../data/bestiary';
 import { CANVAS_OF_PRAYERS } from '../../data/canvasOfPrayers';
+import { getPlaystyleSummary, isScheduleTarget } from '../../data/companionProgress';
+import { getDayCutoffGates, getNextMissableCutoff } from '../../data/cutoffGates';
 import { DAYS_WALKTHROUGH } from '../../data/daysWalkthrough';
 import {
   LAST_ONES,
@@ -19,9 +23,13 @@ import {
   type UniqueOneSpawnEntry,
 } from '../../data/lastOnesAndLair';
 import { getProgressLabel } from '../../data/progressLabels';
+import { getRouteChecks } from '../../data/routeChecks';
 import { SIDE_QUESTS } from '../../data/sideQuests';
+import { useCompanion } from '../../hooks/useCompanion';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { useWakeLock } from '../../hooks/useWakeLock';
 import { getDayRoman } from '../../lib/clockwork';
+import { updateCompanion } from '../../lib/companionStorage';
 import { cleanSpoilerText, scrollElementIntoView } from '../../lib/spoiler';
 import type {
   CanvasQuestEntry,
@@ -29,6 +37,7 @@ import type {
   LrAchievementEntry,
   LrAffinityElement,
   LrBestiaryEntry,
+  ScheduleBlock,
   ScheduleBlockKind,
   SideQuestEntry,
 } from '../../types/guide';
@@ -42,8 +51,12 @@ import {
   LastOneSkullCrystalIcon,
   LibraEyeIcon,
 } from '../ui/GameIcons';
+import { BeforeYouLeaveGate } from '../ui/BeforeYouLeaveGate';
+import { BossQuickCard } from '../ui/BossQuickCard';
 import { InlineRouteGuides } from '../ui/InlineRouteGuides';
 import { LrCheckbox } from '../ui/LrCheckbox';
+import { PlaystyleSelector } from '../ui/PlaystyleSelector';
+import { RecoveryBadges } from '../ui/RecoveryBadges';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { handleTabListKeyDown } from './tabListNav';
@@ -77,6 +90,18 @@ const ELEMENTS: readonly LrAffinityElement[] = [
 ];
 
 const NUMBER_FMT = new Intl.NumberFormat('en-US');
+const ARK_EP_SHOP_GUIDES = DAYS_WALKTHROUGH[0].blocks[1].routeGuides;
+const WAKE_LOCK_COPY = {
+  off: '',
+  unsupported: 'Screen Wake Lock is unavailable in this browser.',
+  pending: 'Requesting Screen Wake Lock…',
+  active: 'Screen stays awake while this tab is visible.',
+  released: 'Screen Wake Lock is paused or was denied. It will retry when you return to this tab.',
+};
+
+function hasCutoff(block: ScheduleBlock): boolean {
+  return block.kind === 'cutoff' || Boolean(block.missable);
+}
 
 const GRADE_BADGE: Record<LrAchievementEntry['grade'], string> = {
   Platinum: 'bg-[var(--accent-slate-soft)] border-[var(--accent-brass)] text-[var(--text-primary)]',
@@ -411,8 +436,7 @@ function InlineSideQuestCard({
               <span>{sq.timeWindow}</span>
             </span>
             <span className="lr-seal lr-seal-ink">{sq.eradiaReward}</span>
-            {isMissable && <span className="lr-seal lr-seal-crimson">Missable</span>}
-            {sq.ngPlusOnly && <span className="lr-seal lr-seal-brass">NG+ Turn-In</span>}
+            {sq.ngPlusOnly ? <RecoveryBadges requiresNgPlus /> : isMissable && <RecoveryBadges />}
           </div>
           <h4 className="text-base font-display font-bold text-[var(--text-primary)]">
             {cleanSpoilerText(sq.name, spoilerSafe)}
@@ -500,7 +524,7 @@ function InlineCanvasPrayerCard({
             <span className="lr-seal lr-seal-brass">Canvas of Prayers</span>
             <span className="lr-seal">{cop.region}</span>
             {cop.extinctionWarning && (
-              <span className="lr-seal lr-seal-crimson">Extinction Risk</span>
+              <><span className="lr-seal lr-seal-crimson">Extinction Risk</span><RecoveryBadges /></>
             )}
           </div>
           <h4 className="text-base font-display font-bold text-[var(--text-primary)]">
@@ -589,6 +613,7 @@ function InlineLastOneCard({
               <LastOneSkullCrystalIcon className="w-3.5 h-3.5 shrink-0" />
               <span>{lo.lairFloor !== null ? `Lair Floor ${lo.lairFloor}` : 'Final Day Only'}</span>
             </span>
+            {lo.finalDayOnly && <RecoveryBadges />}
             <span className="lr-seal">{lo.region}</span>
             <span className="lr-seal lr-seal-ink">
               Extinction: {NUMBER_FMT.format(lo.extinctionCount)}
@@ -746,8 +771,7 @@ function InlineAchievementCard({
               <span className="lr-seal lr-seal-brass">{ach.xboxGamerscore} G</span>
             )}
             <span className="lr-seal">{ach.category}</span>
-            {ach.requiresNgPlus && <span className="lr-seal lr-seal-brass">NG+ Required</span>}
-            {ach.isMissable && <span className="lr-seal lr-seal-crimson">Missable</span>}
+            {ach.requiresNgPlus ? <RecoveryBadges requiresNgPlus /> : ach.isMissable && <RecoveryBadges />}
           </div>
           <h4 className="text-base font-display font-bold text-[var(--text-primary)]">
             {cleanSpoilerText(ach.name, spoilerSafe)}
@@ -816,8 +840,12 @@ function InlineDossierCard({
 export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughViewProps) {
   const { state, isChecked, toggleChecked, setCheckedMany, updatePreferences } =
     useGuideProgress();
+  const { focusMode, playstyle } = useCompanion();
+  const [keepAwake, setKeepAwake] = useState(false);
+  const wakeLock = useWakeLock(keepAwake);
   const [showMatrix, setShowMatrix] = useState(false);
   const [openDossiers, setOpenDossiers] = useState<Record<string, true>>({});
+  const [focusOverride, setFocusOverride] = useState<string>();
   const handledNonceRef = useRef<number | null>(null);
   const dayTabBaseId = useId();
   const dayPanelId = useId();
@@ -835,7 +863,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
     });
   };
 
-  const { spoilerSafe, activeDay, hideCompleted, routeBookmark } = state.preferences;
+  const { spoilerSafe, activeDay, hideCompleted, routeBookmark, platform = 'steam' } = state.preferences;
   const latestRef = useRef({
     activeDay,
     hideCompleted,
@@ -877,6 +905,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
     }
     if (jumpRequest.anchorId) {
       const targetId = jumpRequest.anchorId;
+      setFocusOverride(targetId);
       let innerRaf = 0;
       const outerRaf = window.requestAnimationFrame(() => {
         innerRaf = window.requestAnimationFrame(() => {
@@ -890,23 +919,89 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
     }
   }, [jumpRequest]);
 
-  const blockIds = useMemo(() => dayEntry.blocks.map((b) => b.id), [dayEntry]);
-  const doneCount = blockIds.filter((id) => isChecked(id)).length;
-  const allDayDone = blockIds.length > 0 && doneCount === blockIds.length;
+  const blockIds = dayEntry.blocks.filter((block) => isScheduleTarget(block.id, playstyle)).map((b) => b.id);
+  const doneCount = blockIds.filter(isChecked).length;
+  const allDayDone = doneCount === blockIds.length;
+  const summary = useMemo(() => getPlaystyleSummary(state.checked, playstyle, platform), [state.checked, playstyle, platform]);
+  const gates = useMemo(() => getDayCutoffGates(dayEntry.day, state.checked, playstyle), [dayEntry.day, state.checked, playstyle]);
+  const nextCutoff = useMemo(() => getNextMissableCutoff(dayEntry.day, state.checked, playstyle), [dayEntry.day, state.checked, playstyle]);
+  const dayEndGate = gates.find((gate) => !gate.beforeBlockId);
+  const focusBlocks = dayEntry.blocks.filter((block) =>
+    isScheduleTarget(block.id, playstyle) || hasCutoff(block) || gates.some((gate) => gate.beforeBlockId === block.id),
+  );
+  const nextUnchecked = focusBlocks.find((block) => !isChecked(block.id));
+  const focusBlock = dayEntry.blocks.find((block) => block.id === focusOverride) ?? nextUnchecked;
+  const earlierBlocks = dayEntry.blocks.slice(0, focusBlock ? dayEntry.blocks.indexOf(focusBlock) : undefined);
+  let previousFocusBlock: ScheduleBlock | undefined;
+  for (let i = earlierBlocks.length - 1; i >= 0; i -= 1) {
+    if (focusBlocks.includes(earlierBlocks[i]!)) {
+      previousFocusBlock = earlierBlocks[i];
+      break;
+    }
+  }
+  const nextFocusBlock = focusBlock
+    ? focusBlocks.find((block) => dayEntry.blocks.indexOf(block) > earlierBlocks.length && !isChecked(block.id))
+    : undefined;
+  const earlierGates = focusMode ? gates.filter((gate) =>
+    gate.beforeBlockId && !gate.safeToAdvance && earlierBlocks.some((block) => block.id === gate.beforeBlockId),
+  ) : [];
+  const visibleBlocks = focusMode
+    ? focusBlock ? [focusBlock] : []
+    : hideCompleted
+      ? dayEntry.blocks.filter((block) => !isChecked(block.id) || hasCutoff(block) || gates.some((gate) => gate.beforeBlockId === block.id))
+      : dayEntry.blocks;
 
-  const visibleBlocks = hideCompleted
-    ? dayEntry.blocks.filter((b) => !isChecked(b.id))
-    : dayEntry.blocks;
+  const current = focusMode ? focusBlock : nextUnchecked;
+  const currentLabel = current
+    ? `${dayEntry.dayCode} · ${cleanSpoilerText(current.safeTitle ?? current.title, true)}`
+    : `${dayEntry.dayCode} · ${dayEndGate ? 'Day-end review' : 'Route complete'}`;
+  const nextCutoffLabel = nextCutoff?.deadlineLabel ?? '';
+  useEffect(() => {
+    updateCompanion({ currentLabel, nextCutoff: nextCutoffLabel });
+  }, [currentLabel, nextCutoffLabel]);
 
   const setDay = (nextDay: number) => {
-    const clamped = Math.max(0, Math.min(14, nextDay));
-    updatePreferences({ activeDay: clamped });
+    setFocusOverride(undefined);
+    updatePreferences({ activeDay: Math.max(0, Math.min(14, nextDay)) });
   };
+
+  const renderGate = (gate: (typeof gates)[number]) => (
+    <BeforeYouLeaveGate key={gate.id} gate={gate} playstyle={playstyle} spoilerSafe={spoilerSafe} isChecked={isChecked} onToggleChecked={toggleChecked} />
+  );
 
   return (
     <div className="space-y-5">
       {/* Day Selector Strip + Matrix Toggle */}
       <div className="lr-plate p-3.5 space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-3 pb-2 border-b border-[var(--border-subtle)]">
+          <PlaystyleSelector />
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              aria-pressed={focusMode}
+              onClick={() => {
+                setFocusOverride(undefined);
+                updateCompanion({ focusMode: !focusMode });
+              }}
+              className={`lr-touch-target inline-flex items-center gap-1.5 px-3 py-2 text-xs font-clock font-bold ${focusMode ? 'lr-btn-active' : 'lr-btn-ghost'}`}
+            >
+              <Focus className="w-4 h-4" aria-hidden="true" /> Focus / Current Step
+            </button>
+            <button
+              type="button"
+              disabled={wakeLock === 'unsupported'}
+              aria-pressed={keepAwake}
+              onClick={() => setKeepAwake(!keepAwake)}
+              className={`lr-touch-target inline-flex items-center gap-1.5 px-3 py-2 text-xs font-clock font-bold disabled:opacity-60 ${wakeLock === 'active' ? 'lr-btn-active' : 'lr-btn-ghost'}`}
+            >
+              <MonitorUp className="w-4 h-4" aria-hidden="true" /> Keep Screen Awake
+            </button>
+          </div>
+          <span className="lr-seal lr-seal-brass" role="status">
+            {summary.done} / {summary.total} goals · {summary.percent.toFixed(1)}%
+          </span>
+        </div>
+        {wakeLock !== 'off' && <p role="status" className="text-xs text-[var(--text-secondary)]">{WAKE_LOCK_COPY[wakeLock]}</p>}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <button
@@ -932,7 +1027,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          {!focusMode && <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               aria-expanded={showMatrix}
@@ -956,7 +1051,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
               <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Hide Completed</span>
             </button>
-          </div>
+          </div>}
         </div>
 
         {/* Horizontal Roman Clockwork Day Dial */}
@@ -967,7 +1062,8 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
         >
           {DAYS_WALKTHROUGH.map((d, idx) => {
             const isSelected = d.day === dayEntry.day;
-            const dDone = d.blocks.every((b) => isChecked(b.id));
+            const dDone = d.blocks.some((b) => isScheduleTarget(b.id, playstyle)) &&
+              d.blocks.every((b) => !isScheduleTarget(b.id, playstyle) || isChecked(b.id));
             const roman = getDayRoman(d.day);
             return (
               <button
@@ -1014,7 +1110,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
           })}
         </div>
 
-        {showMatrix && (
+        {!focusMode && showMatrix && (
           <div className="pt-2 border-t border-[var(--border-subtle)]">
             <ScheduleMatrixSvg activeDay={dayEntry.day} />
           </div>
@@ -1027,8 +1123,26 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
         aria-labelledby={`${dayTabBaseId}-${dayEntry.day}`}
         className="space-y-5"
       >
+      {focusMode && (
+        <aside id={`day-${dayEntry.day}`} aria-label="Next Missable Cutoff" className="lr-anchor callout-brass p-3 space-y-1.5 text-xs">
+          <h2 className="font-clock text-xs font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
+            Next Missable Cutoff
+          </h2>
+          {nextCutoff ? (
+            <p>
+              <strong>{nextCutoff.deadlineLabel}:</strong>{' '}
+              {cleanSpoilerText(nextCutoff.note ?? nextCutoff.title, spoilerSafe)}
+            </p>
+          ) : <p>No unchecked cutoff items ahead on this route.</p>}
+          {nextFocusBlock && (
+            <p className="text-[var(--text-secondary)]">
+              Next step: {cleanSpoilerText(spoilerSafe ? nextFocusBlock.safeTitle ?? nextFocusBlock.title : nextFocusBlock.title, spoilerSafe)}
+            </p>
+          )}
+        </aside>
+      )}
       {/* Day Hero Banner */}
-      <section
+      {!focusMode && <section
         id={`day-${dayEntry.day}`}
         className="lr-anchor lr-plate lr-boss-bar overflow-hidden"
       >
@@ -1039,7 +1153,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
               Day {getDayRoman(dayEntry.day)} · {dayEntry.dayCode} · {dayEntry.regions}
             </span>
             <span className="lr-seal lr-seal-ink">
-              {doneCount} / {dayEntry.blocks.length} completed
+              {blockIds.length > 0 ? `${doneCount} / ${blockIds.length} route steps` : 'No story targets today'}
             </span>
           </div>
         </div>
@@ -1053,14 +1167,14 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                 spoilerSafe={spoilerSafe}
               />
             </h2>
-            <button
+            {blockIds.length > 0 && <button
               type="button"
               onClick={() => setCheckedMany(blockIds, !allDayDone)}
               className="lr-touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-clock font-bold uppercase tracking-wider lr-btn-ghost"
             >
               <CheckCheck className="w-3.5 h-3.5 text-[var(--accent-brass-strong)]" aria-hidden="true" />
-              <span>{allDayDone ? 'Uncheck Day' : 'Mark Day Complete'}</span>
-            </button>
+              <span>{allDayDone ? 'Uncheck Route Steps' : 'Check Route Steps'}</span>
+            </button>}
           </div>
 
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -1073,39 +1187,49 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                 className="w-4 h-4 text-[var(--accent-crimson-strong)] shrink-0 mt-0.5"
                 aria-hidden="true"
               />
-              <span>{cleanSpoilerText(dayEntry.cutoffWarning, spoilerSafe)}</span>
+              <div className="space-y-1.5">
+                <p>{cleanSpoilerText(dayEntry.cutoffWarning, spoilerSafe)}</p>
+                <div className="flex flex-wrap gap-1"><RecoveryBadges timeWindow={dayEntry.day !== 14} /></div>
+              </div>
             </div>
           )}
         </div>
-      </section>
+      </section>}
+
+      {dayEntry.day > 0 && <InlineRouteGuides guides={ARK_EP_SHOP_GUIDES} spoilerSafe={spoilerSafe} />}
+      {earlierGates.map(renderGate)}
 
       {/* Hourly Schedule Blocks */}
       {visibleBlocks.length === 0 ? (
         <div className="lr-plate-inset p-6 text-center space-y-2">
           <p className="text-sm font-semibold text-[var(--text-primary)]">
-            Every block on {dayEntry.dayCode} is checked off.
+            {focusMode ? `No unchecked route steps on ${dayEntry.dayCode}.` : `Every block on ${dayEntry.dayCode} is checked off.`}
           </p>
-          <button
+          {!focusMode && <button
             type="button"
             onClick={() => updatePreferences({ hideCompleted: false })}
             className="lr-touch-target px-3.5 py-2 text-xs font-clock font-bold uppercase tracking-wider lr-btn-ghost"
           >
             Show Completed Blocks
-          </button>
+          </button>}
         </div>
       ) : (
-        <ol className="space-y-4 lr-hour-rail">
+        <ol className={`space-y-4 ${focusMode ? '' : 'lr-hour-rail'}`}>
           {visibleBlocks.map((block) => {
             const checked = isChecked(block.id);
             const bookmarkKey = `day-${dayEntry.day}:${block.id}`;
             const isBookmarked = routeBookmark === bookmarkKey;
             const safeBlockTitle = block.safeTitle ?? cleanSpoilerText(block.title, true);
-            const isUrgent =
-              block.kind === 'boss' || block.kind === 'cutoff' || Boolean(block.missable);
+            const gate = gates.find((entry) => entry.beforeBlockId === block.id);
+            const isUrgent = block.kind === 'boss' || hasCutoff(block) || Boolean(gate);
+            const routeChecks = Object.keys(getRouteChecks(block.id)).filter((id) =>
+              playstyle === '100%' || id.startsWith('route-'),
+            );
 
             return (
+              <Fragment key={block.id}>
+              {gate && <li>{renderGate(gate)}</li>}
               <li
-                key={block.id}
                 id={block.id}
                 data-done={checked ? 'true' : 'false'}
                 data-urgent={isUrgent ? 'true' : 'false'}
@@ -1123,10 +1247,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                       </span>
                       <span className="lr-seal">{block.region}</span>
                       <span className="lr-seal lr-seal-ink">{KIND_LABELS[block.kind]}</span>
-                      {block.missable && (
-                        <span className="lr-seal lr-seal-crimson">Missable</span>
-                      )}
-                      {block.isNgPlus && <span className="lr-seal lr-seal-brass">NG+</span>}
+                      {block.isNgPlus ? <RecoveryBadges requiresNgPlus /> : hasCutoff(block) && <RecoveryBadges timeWindow={block.kind === 'cutoff'} />}
                     </div>
 
                     <button
@@ -1168,6 +1289,8 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                     </h3>
                   </div>
 
+                  {block.bossQuickCard && <BossQuickCard card={block.bossQuickCard} spoilerSafe={spoilerSafe} />}
+
                   {/* Details */}
                   <p className="text-sm text-[var(--text-secondary)] leading-relaxed pl-7">
                     {cleanSpoilerText(block.details, spoilerSafe)}
@@ -1193,6 +1316,21 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                     spoilerSafe={spoilerSafe}
                     indentClass="sm:ml-7"
                   />
+
+                  {routeChecks.length > 0 && (
+                    <div className="sm:ml-7 lr-plate-inset p-3 space-y-1.5">
+                      <h4 className="text-xs font-clock font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
+                        {block.isNgPlus ? 'NG+ Objective' : 'Route Pickups & Checks'}
+                      </h4>
+                      <ul className="grid sm:grid-cols-2 gap-x-3">
+                        {routeChecks.map((id) => (
+                          <li key={id}>
+                            <LrCheckbox id={`${block.id}-${id}`} checked={isChecked(id)} onChange={() => toggleChecked(id)} label={<span className="text-xs text-[var(--text-primary)]">{getProgressLabel(id, spoilerSafe)}</span>} />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
 
                   {/* Inline Collapsible Enemy Intel, Quest Briefings, & Sub-Check Pills */}
                   {(() => {
@@ -1385,21 +1523,40 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                   })()}
                 </div>
               </li>
+              </Fragment>
             );
           })}
         </ol>
       )}
 
-      {/* Day Scratchpad */}
-      <ScratchpadBox
+      {dayEndGate && (!focusMode || !focusBlock) && renderGate(dayEndGate)}
+
+      {!focusMode && <ScratchpadBox
         noteKey={`day-${dayEntry.day}`}
         label={`${dayEntry.dayCode} Scratchpad`}
         placeholder={`Notes for ${dayEntry.dayCode} — timers, shops, or items to grab...`}
-      />
+      />}
       </div>
 
-      {/* Footer Day Pager */}
-      <div className="flex items-center justify-between gap-2 pt-2">
+      {focusMode ? (
+        <div className="sticky bottom-2 z-10 flex flex-wrap items-center justify-between gap-2 lr-plate p-2.5" aria-label="Focus step navigation">
+          <button type="button" disabled={!previousFocusBlock} onClick={() => setFocusOverride(previousFocusBlock?.id)} className="lr-touch-target lr-btn-ghost px-3 py-2.5 text-xs font-clock font-bold disabled:opacity-40">
+            ← Prev
+          </button>
+          {focusBlock ? (
+            <button type="button" onClick={() => {
+              if (!isChecked(focusBlock.id)) setCheckedMany([focusBlock.id], true);
+              setFocusOverride(nextFocusBlock?.id);
+            }} className="lr-touch-target lr-bevel-cta px-3.5 py-2.5 text-xs">
+              Complete Step &amp; Advance →
+            </button>
+          ) : dayEntry.day < 14 && (
+            <button type="button" disabled={!dayEndGate?.safeToAdvance} onClick={() => setDay(dayEntry.day + 1)} className="lr-touch-target lr-btn-ghost px-3.5 py-2.5 text-xs font-clock font-bold disabled:opacity-40">
+              Next Day →
+            </button>
+          )}
+        </div>
+      ) : <div className="flex items-center justify-between gap-2 pt-2">
         <button
           type="button"
           disabled={dayEntry.day <= 0}
@@ -1418,7 +1575,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
           <span>Next Day</span>
           <ChevronRight className="w-4 h-4" aria-hidden="true" />
         </button>
-      </div>
+      </div>}
     </div>
   );
 }

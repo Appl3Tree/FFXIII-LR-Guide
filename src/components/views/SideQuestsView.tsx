@@ -7,6 +7,7 @@ import type { LrRegion } from '../../types/guide';
 import { DoomsdayClockIcon, SoulSeedOrbIcon } from '../ui/GameIcons';
 import { InlineRouteGuides } from '../ui/InlineRouteGuides';
 import { LrCheckbox } from '../ui/LrCheckbox';
+import { RecoveryBadges } from '../ui/RecoveryBadges';
 
 export interface SimpleJumpRequest {
   anchorId: string;
@@ -277,8 +278,23 @@ export function SideQuestsView({ jumpRequest }: SideQuestsViewProps) {
                       <span>{sq.timeWindow}</span>
                     </span>
                     <span className="lr-seal lr-seal-ink">{sq.eradiaReward}</span>
-                    {isMissable && <span className="lr-seal lr-seal-crimson">Missable</span>}
-                    {sq.ngPlusOnly && <span className="lr-seal lr-seal-brass">NG+ Turn-In</span>}
+                    {sq.ngPlusOnly ? (
+                      <RecoveryBadges requiresNgPlus />
+                    ) : (
+                      isMissable && (
+                        <RecoveryBadges
+                          timeWindow={
+                            sq.id === 'sq-01' ||
+                            sq.id === 'sq-02' ||
+                            sq.id === 'sq-16' ||
+                            sq.id === 'sq-21' ||
+                            sq.id === 'sq-25' ||
+                            sq.id === 'sq-27' ||
+                            sq.id === 'sq-28'
+                          }
+                        />
+                      )
+                    )}
                   </div>
                   <span className="text-xs font-clock text-[var(--text-muted)]">
                     {sq.availableDays}

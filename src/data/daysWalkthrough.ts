@@ -41,6 +41,13 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           'Cycle all three starter Schemata continuously so standby ATB bars recharge rapidly.',
           'Hit Zaltys with Blizzard/Ice spells during its attacks to stagger, then unload physical strikes during Overclock.',
         ],
+        bossQuickCard: {
+          weakness: 'Ice (Blizzard / Blizzara)',
+          resistances: 'Immune Fire · Halves Physical',
+          reward: 'The Savior’s Descent + Prologue completion',
+          stagger: 'Deal Ice/magic damage while it attacks, or land physical head strikes',
+          warning: 'Fire Breath & tail sweep — Perfect Guard or switch Schemata so ATB never stalls',
+        },
         checkIds: ['ach-lr-02'],
         linkedEnemyId: 'enemy-zaltys',
       },
@@ -52,10 +59,35 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'Ark Setup, Treasure Cubes & PC DLC Claims',
         kind: 'prep',
         details:
-          'Collect every Ark treasure cube (Mist Wizard garb, Devil’s Daughter weapon, Prytwen shield, Blizzard Lv.1, Light Guard Lv.1, Escape EP ability). On PC (or console with DLC/save bonuses), claim enabled Schemata from the Rewards Barter Shop once the Schemata tutorial finishes. On NG+, grab Proof of Overcoming Limits here.',
+          'Collect every Ark treasure cube (Mist Wizard garb, Devil’s Daughter weapon, Prytwen shield, Blizzard Lv.1, Light Guard Lv.1, Escape EP ability). On PC (or console with DLC/save bonuses), claim enabled Schemata from the Rewards Barter Shop once the Schemata tutorial finishes. On NG+, grab Proof of Overcoming Limits here. From Day 1 onward, Hope also runs an Ark EP Item Shop before every morning deployment.',
         tactics: [
           'Customize one Schema and recolor any Garb right away to knock out Novice Stylist and Novice Artist effortlessly.',
-          'Save early Gil for Passion Rouge (Dead Dunes Station) or early Luxerion garbs on Day 1–2.',
+          'Reserve early Gil for Nocturne (1,250 Gil, Luxerion North Station), Passion Rouge (1,250 Gil, Dead Dunes Station), and Quiet Guardian (1,250 Gil, Yusnaan Armor Alley).',
+        ],
+        routeGuides: [
+          {
+            title: "New Shop Stock & Recommended Buys — Hope's Ark EP Item Shop (Days 1–14)",
+            badge: 'EP Shop',
+            summary:
+              'Speak with Hope inside the Ark on Days 1–14 to trade spare EP for recovery items before beaming down. Prioritize saving EP for Chronostasis early, and spend surplus EP on Ark mornings only when capped or prepping for superbosses.',
+            sections: [
+              {
+                heading: 'Days 1–5 Opening Stock (1 EP Each)',
+                steps: [
+                  'X-Potion (1 EP, Days 1–14) & Mega Remedy (1 EP, Days 1–14) — cheapest early full-heal/cleanse sources.',
+                  'Phoenix Down (1 EP, Days 1–5 ONLY — replaced on Day 6 by Phoenix Wing).',
+                  'Warrior’s Potion (1 EP, Days 1–10) & Holy Water (1 EP, Days 1–10).',
+                ],
+              },
+              {
+                heading: 'Day 6+ & Day 11+ Stock Upgrades',
+                steps: [
+                  'Day 6+: Phoenix Wing (2 EP), Regen Potion (2 EP), and Reraise Potion (3 EP — lifesaver for Hard/Superboss runs).',
+                  'Day 11+: Hero’s Potion (2 EP — Bravery, Faith, Vigilance, Haste) & Crusader’s Potion (2 EP — Protect, Shell, Veil, Regen), replacing Warrior’s Potion & Holy Water.',
+                ],
+              },
+            ],
+          },
         ],
         checkIds: ['ach-lr-24', 'ach-lr-25'],
       },
@@ -88,6 +120,31 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           'Do not leave North Station Plaza until Whither Faith is turned in.',
           'Check the Innkeeper, Outfitter, papers on the central plaza ground, scaffold guards, and Holmes on the NW side for fast clues.',
         ],
+        routeGuides: [
+          {
+            title: 'New Shop Stock & Recommended Buys — Day 1 Luxerion Opening & Must-Buy Garbs',
+            badge: 'Day 1 Shops',
+            summary:
+              'Finishing MQ 1-1 unlocks Luxerion’s Outfitters, Old Town Sorcery Shop, and monorail access to Dead Dunes & Yusnaan.',
+            sections: [
+              {
+                heading: 'Must-Buy Day 1 Garbs (1,250 Gil Each)',
+                steps: [
+                  'Nocturne (1,250 Gil, North Station Divine Protection Outfitters) — premier Day 1 starter physical garb (HP +15%, STR +40, 100% Initial ATB, Attack Lv.2).',
+                  'Passion Rouge (1,250 Gil, Dead Dunes Station Outfitter — optional quick monorail hop tonight) — locks Deprotect Lv.2 & Deshell Lv.2 for fast early staggers.',
+                  'Quiet Guardian (1,250 Gil, Yusnaan Armor Alley / Champion’s Quarter Outfitter — grab via a quick monorail detour now or on Day 4!) — mandatory Physical & Magic Resistance +15% tank garb for 100% immunity builds against Aeronite, Ereshkigal, and Bhunivelze.',
+                ],
+              },
+              {
+                heading: 'Other Day 1 Luxerion Stock',
+                steps: [
+                  'North/South Station & Clock Tower Outfitters: Providence (1,250), L’Ange Noir (1,250), Cold Rebellion (1,250).',
+                  'Old Town Sorcery Shop: Synthesize duplicate Lv.1 Deprotect, Deshell, Imperil, and Guard abilities here; the shop upgrades abilities rather than selling them. Skip Forge weapons until the Day 2 Ark cubes.',
+                ],
+              },
+            ],
+          },
+        ],
         checkIds: ['sq-01'],
         missable: true,
         linkedQuestId: 'sq-01',
@@ -101,7 +158,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         kind: 'cutoff',
         details:
           'Approach Thornton inside North Station right after turning in Whither Faith, locate Holmes by the NW hotel gate in the plaza, and walk him back to Thornton before 06:00. Also check Luxerion’s Canvas of Prayers board (accept Revenge Is Sweet, Gift of Gratitude, Inventive Seamstress).',
-        checkIds: ['sq-02', 'cop-01', 'cop-02', 'cop-03'],
+        checkIds: ['sq-02'],
         missable: true,
         linkedQuestId: 'sq-02',
       },
@@ -126,11 +183,21 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: "The Things She's Lost, Soul Seeds & Early Luxerion Errands",
         kind: 'side',
         details:
-          'Grab the Green Carbuncle Doll atop Old Town boxes (NEVER give Dolce the Red Doll!) for The Things She’s Lost (sq-03). Speak with Baird in the Arcade for Soul Seeds (sq-08), buy Starlit Spice in the Warren for Stuck in a Gem (sq-17), and accept Born from Chaos (sq-07; save the Zomok fight for later). Optional: take a quick monorail trip to Dead Dunes Station for Passion Rouge garb (Deprotect/Deshell Lv.2) and early Cactuar Gil.',
+          'Buy Nocturne (1,250 Gil, North Station Outfitter) once shops open, then grab the Green Carbuncle Doll atop Old Town boxes (NEVER give Dolce the Red Doll!) for The Things She’s Lost (sq-03). Speak with Baird in the Arcade for Soul Seeds (sq-08), buy Starlit Spice in the Warren for Stuck in a Gem (sq-17), and accept Born from Chaos (sq-07; save the Zomok fight for later). Optional Day 1 monorail hop: grab Passion Rouge (1,250 Gil, Dead Dunes Station — Deprotect/Deshell Lv.2) and Quiet Guardian (1,250 Gil, Yusnaan Armor Alley — mandatory 100% immunity tank garb, also scheduled on Day 4).',
         tactics: [
           'Collect Soul Seeds whenever you spot a Chaos Infusion — they count toward the 50/100 milestones and fund early Gil.',
           'Hold Niblet Hairballs and Tattered Leather for Luxerion Canvas quests.',
         ],
+        routeGuides: [{
+          title: 'Recommended Buys — Day 1 Outfitter Detours',
+          sections: [{
+            steps: [
+              'Nocturne (1,250 Gil, North Station Outfitter): your first local buy. Clear Whither Faith and escort Holmes before leaving the station.',
+              'Passion Rouge (1,250 Gil, Dead Dunes Station): optional detour for immediate Lv.2 Deprotect and Deshell.',
+              'Quiet Guardian (1,250 Gil, Yusnaan Armor Alley): buy on an optional rail detour or at the Day 4 Yusnaan stop. It is the core of the 100% resistance setups later.',
+            ],
+          }],
+        }],
         checkIds: ['sq-03', 'sq-08', 'sq-17'],
         missable: true,
         linkedQuestId: 'sq-03',
@@ -215,7 +282,36 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
               },
             ],
           },
+          {
+            title: 'New Shop Stock & Recommended Buys — Wildlands Outfitters, En-Potions & Early Forges',
+            badge: 'Day 2 Shops',
+            summary:
+              'Wildlands villages sell cheap 5-minute elemental buff potions and early outfitters stock; note early Forge rotation cutoffs if collecting every weapon/shield.',
+            sections: [
+              {
+                heading: 'Recommended Buys',
+                steps: [
+                  'Enfire / Enfrost / Enthunder / Enaero Potions (640 Gil at Canopus Dawson Vendor & Mom-and-Pop Stores) — last a full 5 minutes and dramatically boost early boss damage.',
+                  'Canopus Farms Expert Outfitters: Ignition, Watery Chorus, Electronica, Woodland Walker (1,250 Gil each) · Aryas: Rhapsody in Rose, Dragon’s Blood (5,000 Gil) · Jagd: Vengeance, Hunter of the Wild (5,000 Gil).',
+                ],
+              },
+              {
+                heading: 'Collector Warning — Day 5 & Day 7–9 Forge Stock Rotations',
+                steps: [
+                  'Early Forge pieces rotate out on later days: Research Camp Juno Sospita (2,600, free in Day 2 Ark!) & Hesperides (36k), Jagd Devil’s Daughter (900, free Day 0) & Double Cross/Infidel/Renegade, and Luxerion Prytwen leave after Day 5.',
+                  'Liberator (4,900, free Day 2 Ark), Salvation (72k), Wyvern Lance, and Pendragon rotate out after Days 7–9 (not required for trophies; NG+ resets all shops).',
+                ],
+              },
+            ],
+          },
         ],
+        bossQuickCard: {
+          weakness: 'Neutral (physical or magic counter-hits right after its bite)',
+          resistances: 'Halves Fire & Ice',
+          reward: 'MQ 3-1 clear (Angel of Valhalla rescue) + Green Monster Moss',
+          stagger: 'Strike right after its bite to trigger Stagger 1, then hit again while it attempts to swallow',
+          warning: 'Bite & swallow lunge — Perfect Guard the bite to open the stagger window cleanly',
+        },
         checkIds: ['sq-44', 'sq-37', 'sq-50', 'sq-40', 'sq-42', 'sq-41'],
         linkedQuestId: 'sq-44',
         linkedEnemyId: 'enemy-chocobo-eater',
@@ -292,7 +388,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         kind: 'side',
         details:
           'Grab Arise from the Day 3 Ark cube, then harvest your Gysahl Greens at Canopus Farms (replant for Canvas Chow/Sylkis). Progress A Final Cure (sq-39: craft 1 Chocobull at Cardesia 08:00–22:00, gather 4 daytime Chocoborels), Dog, Doctor, and Assistant (sq-49), Mother and Daughter (sq-58), and start A Taste of the Past (sq-48, 09:00–22:00).',
-        checkIds: ['sq-39', 'sq-49', 'sq-58', 'sq-48'],
+        checkIds: ['sq-39', 'sq-49', 'sq-58'],
         linkedQuestId: 'sq-39',
       },
       {
@@ -325,6 +421,13 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           'Perfect Guard his combos and especially Meteor Javelin (below 50% HP after Blessing of Shadows) — getting launched locks out guarding.',
           'Stagger via Perfect Guards or counter-hits right after his attacks, then unleash physical Overclock burst.',
         ],
+        bossQuickCard: {
+          weakness: 'Lightning (150%) · Deprotect & Imperil',
+          resistances: 'Halves Wind (50%)',
+          reward: 'Shadow Hunter weapon (Endless Paradox on Day 7+ Noel+) + 1 Max EP',
+          stagger: 'Perfect Guard combos or counter-hit immediately after his attacks',
+          warning: 'Meteor Javelin (<50% HP after Blessing of Shadows) — launches & locks out guarding if missed!',
+        },
         checkIds: ['ach-lr-03'],
         linkedEnemyId: 'enemy-noel',
       },
@@ -406,13 +509,35 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
               },
             ],
           },
+          {
+            title: 'New Shop Stock & Mandatory Buy — Yusnaan Outfitters & Quiet Guardian',
+            badge: 'Mandatory Buy',
+            summary:
+              'Before starting the night infiltration, stop by Yusnaan Armor Alley (Hero’s Song Outfitters) to buy Quiet Guardian if you did not already pick it up on Day 1.',
+            sections: [
+              {
+                heading: 'Mandatory 100% Immunity Tank Core',
+                steps: [
+                  'Quiet Guardian (1,250 Gil, Yusnaan Armor Alley Outfitter) — Physical & Magic Resistance +15%, 100% Initial ATB, Heavy Guard Lv.2.',
+                  '100% Physical Immunity Build: Quiet Guardian (+15%) + Ghostly Hood (+75% Phys from Snow Villiers tonight!) + Guard Glove (+10% Phys, Luxerion Pilgrim’s Passage) = 100% Physical Immunity!',
+                  '100% Magic Immunity Build: Quiet Guardian (+15%) + Preta Hood (+75% Mag from Day 6 Grendel!) + Runic Ring (+10% Mag, Luxerion Old Theater) = 100% Magic Immunity!',
+                ],
+              },
+              {
+                heading: 'Other Day 4 Yusnaan Outfitter Stock (1,250 Gil)',
+                steps: [
+                  'Hawker’s Row / Glutton’s Quarter / Augur’s Quarter: Velvet Bouncer, Primavera, and Cyber Jumpsuit (1,250 Gil each).',
+                ],
+              },
+            ],
+          },
         ],
         checkIds: ['cop-17'],
         missable: true,
         linkedQuestId: 'sq-28',
       },
       {
-        timeWindow: '19:00–00:30',
+        timeWindow: '19:00–02:45 (fireworks due 00:30)',
         region: 'Yusnaan',
         id: 'day04-03',
         title: 'MQ 2-2: Fireworks Missables (00:30 Cutoff) & Fighting Actress',
@@ -465,19 +590,27 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         linkedQuestId: 'sq-21',
       },
       {
-        timeWindow: '02:00–06:00',
+        timeWindow: '02:45–06:00',
         region: 'Yusnaan',
         id: 'day04-04',
         title: 'MQ 2-3: A Solitary Patron (Snow Villiers)',
         safeTitle: 'MQ 2-3: A Solitary Patron (Yusnaan Patron Boss)',
         kind: 'boss',
         details:
-          'Speak to Director Sarzhak wearing Midnight Mauve as default Schema (02:45–03:00 cue or time-skip) to trigger the Song of the Savior show, navigate Snow’s Palace switches and the Ice-Corridor detour for Serah’s Pendant, and defeat Snow Villiers (320k Easy / 400k Normal / 1.4M Hard on Days 1–5; scales to Snow+ 700k Normal on Day 6 and Snow++ 1.0M Normal on Day 10!). Grants +1 Max EP, Ghostly Hood, and Hope at the Edge of Despair.',
+          'Speak to Director Sarzhak wearing Midnight Mauve as default Schema (02:45–03:00 cue or time-skip) to trigger the Song of the Savior show and receive Femme Fatale. Navigate Snow’s Palace switches and the Ice-Corridor detour for Serah’s Pendant, then defeat Snow Villiers (320k Easy / 400k Normal / 1.4M Hard on Days 1–5; scales to Snow+ 700k Normal on Day 6 and Snow++ 1.0M Normal on Day 10!). Grants +1 Max EP, Ghostly Hood, and Hope at the Edge of Despair.',
         tactics: [
           'Weak to Fire (150%); resists Ice (10%). Equip Fira / Flamestrike, Frostbane Choker (looted in Switch Room #3), and Black Mage or Midnight Mauve.',
           'READ HIS STANCES: Chaos Charge = attack aggressively for double stagger; Recast = counters magic (use PHYSICAL only); Riposte = counters physical (use MAGIC only).',
           'Grab 2× Statue Fragments (cop-20) right behind your drop-in spot in Hero’s Garden before entering the palace.',
+          'Equip Snow’s guaranteed Ghostly Hood drop (+75% Phys Resist) with Quiet Guardian (+15%) + Guard Glove (+10%) whenever you want effortless 100% Physical Immunity!',
         ],
+        bossQuickCard: {
+          weakness: 'Fire (150%) · Deprotect & Deshell',
+          resistances: 'Resists Ice (10% damage taken)',
+          reward: 'Ghostly Hood (+75% Physical Resist!) + 1 Max EP',
+          stagger: 'Unload hard during Chaos Charge (2× stagger); hit Physical into Recast and Magic into Riposte',
+          warning: 'Counter stances (Recast counters Magic, Riposte counters Physical) & Chaos Geyser AoE',
+        },
         routeGuides: [
           {
             title: 'MQ 2-3: Snow’s Palace Switch Rooms & Ice-Corridor Route',
@@ -546,6 +679,13 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           'Slash desert lizards whenever you run across the dunes to work toward Lizard Lariat (30+ slashes) and Dead Dunes Canvas quests.',
           'Debuff Gurangatch with Poison/Deprotect/Deshell to stagger it rapidly.',
         ],
+        bossQuickCard: {
+          weakness: 'Debuffs (Poison / Deprotect / Deshell); all affinities turn Weak once staggered',
+          resistances: 'Resistant Physical & Magic · Halves Fire, Ice & Lightning until staggered',
+          reward: 'MQ 4-2 / Adonis’s Audition clear (Fang joins party!) + Organic Carapace / Mediguard',
+          stagger: 'Inflict Poison/Deprotect/Deshell first, then chain physical/magic strikes',
+          warning: 'Heavy shell ram while undebuffed — Guard the lunge before reapplying debuffs',
+        },
         checkIds: ['sq-64', 'sq-63', 'sq-61', 'sq-62'],
         linkedQuestId: 'sq-64',
         linkedEnemyId: 'enemy-gurangatch',
@@ -587,12 +727,38 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'MQ 4-4 Murals of the Gods, Bhakti & Pre-Gate Prep',
         kind: 'main',
         details:
-          'Grab Bronze Malistone ×5 in the Ark and check Day 6 shop upgrades (Hi-Potions, Sorcery Level Boost, Rare Merchant Vigilance garb). Collect the 3 Desert Shrine Tablets (Grave of the Colossi, Atomos’s Sands, Dry Floodlands), assemble Crux Body → Crux Tip → Crux Base into the Saint’s Crux across the 3 Temple Ruins Murals (MQ 4-4), and finish The Life of a Machine (sq-60; 3× Bhakti’s Oil). Accept What Rough Beast Slouches (sq-65), Skeletons in the Closet (sq-66), and Last One Standing (sq-59).',
+          'Grab Bronze Malistone ×5 in the Ark and browse the major Day 6 shop & Forge restock (Research Camp Ghostly Bloom, Yusnaan Kikuichimonji/Kusanagi, Jagd Magician’s Wand/Astromancer’s Scepter, Ruffian Femme Fatale, Hi-Potions, Sorcery Level Boost, Hope’s Ark Phoenix Wing & Reraise Potion, and Rare Merchant Vigilance). Collect the 3 Desert Shrine Tablets (Grave of the Colossi, Atomos’s Sands, Dry Floodlands), assemble Crux Body → Crux Tip → Crux Base into the Saint’s Crux across the 3 Temple Ruins Murals (MQ 4-4), and finish The Life of a Machine (sq-60; 3× Bhakti’s Oil). Accept What Rough Beast Slouches (sq-65), Skeletons in the Closet (sq-66), and Last One Standing (sq-59).',
         tactics: [
           'Timed Temple Ruins doors swap hourly: Red doors open on ODD hours, Blue doors open on EVEN hours.',
           'If doing Skeletons in the Closet (sq-66) with Fang before opening the Sacred Gate, make sure you ALREADY hold 25 Dead Man’s Teeth and 28 Yellowed Skulls (otherwise leave Skeleton Ω for Ultimate Lair Floor 20!).',
         ],
         routeGuides: [
+          {
+            title: 'New Shop Stock & Recommended Buys — Day 6 Forges, General Stores, Ark EP & Rare Merchant',
+            badge: 'Day 6 Restock',
+            summary:
+              'Day 6 unlocks midgame Forge weapons/shields, Hi-Potions & Mega Remedies at General Stores, Sorcery Level Boost, and Hope’s Ark Day 6 EP stock.',
+            sections: [
+              {
+                heading: 'Must-Buy Regional Forge Upgrades (Day 6+)',
+                steps: [
+                  'Wildlands Research Camp Forge: Ghostly Bloom (4,000 Gil — premier midgame ATB-speed Rose shield!), Il Nome Della Rosa (42,000 Gil), Brass Falcon (6,800 Gil), Callais Hawk (65,000 Gil).',
+                  'Yusnaan Champion’s Quarter Forge: Kikuichimonji (9,200 Gil, +530 STR) & Kusanagi (85,000 Gil, +800 STR) — strong physical Katana line (evolves to Demon Knife on Day 10).',
+                  'Wildlands Jagd Forge: Magician’s Wand (9,200 Gil, +530 MAG) & Astromancer’s Scepter (85,000 Gil, +800 MAG) — top Magic Staves (evolves to Necromancer’s Cane on Day 10); plus Deirdre’s Tears (5,200) & Iseult’s Lament (26k).',
+                  'Dead Dunes Ruffian Forge: Femme Fatale (4,000 Gil — free from MQ 2-2; Cursed Rapier line upgrades to Delilah’s Temptation 45k on Day 8+ and Carmen’s Dance 88k on Day 10+); Luxerion adds Hyperion (4k) & Asterion (45k).',
+                ],
+              },
+              {
+                heading: 'General Stores, Hope’s Ark EP Shop & Rare Merchant (Day 6+)',
+                steps: [
+                  'General Stores: Hi-Potion (480 Gil, replaces Potion) & Mega Remedy (980 Gil).',
+                  'Hope’s Ark EP Shop: Adds Phoenix Wing (2 EP), Regen Potion (2 EP), and Reraise Potion (3 EP); Phoenix Down (1 EP) rotates out after Day 5.',
+                  'Rare Merchant (Red Dragon Outfitters): Starting Day 3 after your first Outfitter visit, spawns on an hourly 25% → 50% → 75% → 100% cycle across four regions with five spots each. Day 6 adds Vigilance (15,000 Gil) alongside Shadow Trooper (15,000 Gil). Try resting in one-hour increments at Poltae Inn, or use Chronostasis while searching nearby spots.',
+                  'Collector cutoff: Ruffian’s Liberator and Femme Fatale rotate out after Day 7; pick up the free Ark Liberator and the MQ 2-2 Femme Fatale instead. Research Camp’s Liberator / Salvation and the Wyvern Lance / Pendragon listings rotate out after Day 9. Other shops can carry different stock windows.',
+                ],
+              },
+            ],
+          },
           {
             title: 'Dead Dunes 3 Tablet Shrines, Sacred Grove Mural Order & Skeleton Ω Tip',
             badge: 'MQ 4-4',
@@ -628,7 +794,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
             ],
           },
         ],
-        checkIds: ['sq-60', 'sq-66'],
+        checkIds: ['sq-60'],
         missable: true,
         linkedQuestId: 'sq-60',
       },
@@ -645,7 +811,15 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           'Weak to Wind (150%); resists Lightning (50%). Bring Aero / Aerora / Galestrike.',
           'Break Protective Circle by attacking aggressively during Séance, then stagger again once barriers shatter.',
           'Perfect Guard Breath of Rancor and Shadow Clan so Pain/Fog does not lock out your Schemata.',
+          'Grendel’s guaranteed Preta Hood drop (+75% Magic Resist) pairs with Quiet Guardian (+15%) + Runic Ring (+10%) for effortless 100% Magic Immunity!',
         ],
+        bossQuickCard: {
+          weakness: 'Wind (150%) · Aero / Aerora / Galestrike',
+          resistances: 'Halves Lightning (50%) · Protective Circle cuts Phys/Mag to 40% + status immune',
+          reward: 'Preta Hood (+75% Magic Resist!) + 1 Recovery Item Slot (Day 7+ replaces with Parandus)',
+          stagger: 'Attack aggressively during Séance to shatter Protective Circle, then stagger again',
+          warning: 'Breath of Rancor & Séance → Shadow Clan (Pain/Fog lockout — Perfect Guard!)',
+        },
         checkIds: ['ach-lr-05'],
         linkedEnemyId: 'enemy-grendel',
       },
@@ -695,7 +869,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
             ],
           },
         ],
-        checkIds: ['sq-46', 'sq-51', 'sq-57', 'ach-lr-12'],
+        checkIds: ['sq-51', 'sq-57', 'ach-lr-12'],
         linkedQuestId: 'sq-51',
       },
     ],
@@ -727,6 +901,13 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           'Ravager Mode: Build stagger with ELEMENTAL MAGIC. Watch for "Readying..." → "Gathering energy..." → "Ready!" before 3–4 top-tier spells.',
           'Ailments rarely stick through Veil; burst him during Overclock immediately after each stagger before he heals at 33% HP.',
         ],
+        bossQuickCard: {
+          weakness: 'Neutral (fixed 230,000 HP — never day-scales!)',
+          resistances: 'Veil blocks most status ailments',
+          reward: 'Chaos’s Revenge (Quick Stagger 75%!) + 1 Recovery Item Slot (+1 Max EP on NG+)',
+          stagger: 'Commando Mode: Physical hits · Ravager Mode: Elemental Magic',
+          warning: 'Opening Megaflare (Perfect Guard!) & 33% HP Body and Soul full recovery — burst in Overclock',
+        },
         checkIds: ['sq-56', 'ach-lr-06'],
         linkedEnemyId: 'enemy-caius',
       },
@@ -738,8 +919,8 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'Grail of Valhalla, Mercy of a Goddess, Chaos Eater & MQ 5-3',
         kind: 'side',
         details:
-          'Finish The Grail of Valhalla (sq-54, Sacred Knight garb) and Mercy of a Goddess (sq-53 — use Chronostasis + Chocobo Glide to deliver Cardesia’s Cure from Jagd to Poltae inside 45 in-game minutes). Clear To Live in Chaos (sq-55, Chaos Chocobo Eater → Gagnrad weapon), Land of Our Forebears (sq-47, 09:00–22:00), Omega Point (sq-45), and pick up Beloved’s Gift past Aryas Village to complete Key to Her Heart (cop-75 / MQ 5-3, Fragment of Smiles).',
-        checkIds: ['sq-54', 'sq-53', 'sq-55', 'sq-47', 'sq-45', 'cop-75'],
+          'Finish The Grail of Valhalla (sq-54, Sacred Knight garb) and Mercy of a Goddess (sq-53 — use Chronostasis + Chocobo Glide to deliver Cardesia’s Cure from Jagd to Poltae inside 45 in-game minutes). Harvest yesterday’s Tantal Greens for The Old Man and the Field (sq-46); glide around Rocky Crag for A Taste of the Past (sq-48). Clear To Live in Chaos (sq-55, Chaos Chocobo Eater → Gagnrad weapon), Land of Our Forebears (sq-47, 09:00–22:00), Omega Point (sq-45), and pick up Beloved’s Gift past Aryas Village to complete Key to Her Heart (cop-75 / MQ 5-3, Fragment of Smiles).',
+        checkIds: ['sq-54', 'sq-53', 'sq-55', 'sq-46', 'sq-47', 'sq-48', 'sq-45', 'cop-75'],
         linkedQuestId: 'sq-54',
       },
       {
@@ -781,6 +962,31 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           'Claim Army of One in the Ark and pick up key Day 8 Outfitters garbs across regions (Innocence, Loyal Servant, Intruder, Splendid Admiral, Urban Outlaw, L’Automne, Déjà Vu, Sand Fox). Visit Armand for Buried Passion Visit 2/3 (sq-15, 10:00–19:00), and slay the Chaos Infusion Zomok for Born from Chaos (sq-07 → Pendragon shield).',
         tactics: [
           'Zomok is weak to Lightning while attacking, then physical head strikes to stagger. Army of One shreds it during Overclock.',
+        ],
+        routeGuides: [
+          {
+            title: 'New Shop Stock & Recommended Buys — Day 8 Outfitters & Ruffian Forge',
+            badge: 'Day 8 Restock',
+            summary:
+              'All four continents expand their Outfitter inventories on Day 8, and Dead Dunes Ruffian Forge unlocks its mid-to-late Cursed Rapier & Spear tier.',
+            sections: [
+              {
+                heading: 'Recommended Day 8 Outfitter Buys',
+                steps: [
+                  'Splendid Admiral (5,000 Gil, Yusnaan Glutton’s / Champion’s Quarter) — locks Bravery Lv.2 for physical burst.',
+                  'Innocence (5,000 Gil, Luxerion North Station) — Transform Protect for safer schema swaps.',
+                  'Other Day 8 Garbs: Loyal Servant (Luxerion 5k), Candy Raver & Intruder (Yusnaan 5k), Urban Outlaw & L’Automne (Wildlands 5k), Divergence & Sand Fox (Dead Dunes 5k), and Déjà Vu (Dead Dunes Station, verified 8,000 Gil).',
+                ],
+              },
+              {
+                heading: 'Dead Dunes Ruffian Forge (Day 8+)',
+                steps: [
+                  'Delilah’s Temptation (45,000 Gil) — mid-tier Cursed Rapier (+50% Ailment Damage / +20% Duration; upgrades to Carmen’s Dance on Day 10).',
+                  'Seagod’s Spear (45,000 Gil) & Aquamarine Waltz / Amethyst Anthem (4,000 Gil Elemental Guard shields).',
+                ],
+              },
+            ],
+          },
         ],
         checkIds: ['sq-07'],
         linkedQuestId: 'sq-07',
@@ -835,7 +1041,32 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'Heartstealer, Carnaval Crusher & Roadworks I–III (FFXIV Gear)',
         kind: 'side',
         details:
-          'Claim Heartstealer in the Ark and buy Carnaval Crusher (NulAll Guard Lv.3) at the Rare Forge. Accept Roadworks I, II, and III (cop-81..83) at Chocolina, collect the route keys/seals across Aryas Hill, Oasis Lighthouse, Yusnaan Underground, and Grave of the Colossi, and unlock all 3 Major Routes for the Ul’dahn, Gridanian, and Lominsan FFXIV Weapon/Shield sets plus Globetrotter.',
+          'Claim Heartstealer in the Ark and hunt the Rare Merchant (Red Dragon Outfitters) for Carnaval Crusher (15,000 Gil, NulAll Guard Lv.3). Accept Roadworks I, II, and III (cop-81..83) at Chocolina, collect the route keys/seals across Aryas Hill, Oasis Lighthouse, Yusnaan Underground, and Grave of the Colossi, and unlock all 3 Major Routes for the Ul’dahn, Gridanian, and Lominsan FFXIV Weapon/Shield sets, the 3 Roadworks Outfitter garbs (Witching Hour, Hidden Justice, Danse Macabre), and Globetrotter.',
+        routeGuides: [
+          {
+            title: 'New Shop Stock & Rare Merchant Mechanics — Roadworks I–III & Red Dragon Outfitters',
+            badge: 'Day 9 Shops',
+            summary:
+              'Completing Roadworks I–III unlocks 3 regional Outfitter garbs permanently, while Day 9 also opens the final Normal-mode Rare Merchant garb.',
+            sections: [
+              {
+                heading: 'Roadworks I–III Outfitter Unlocks',
+                steps: [
+                  'Witching Hour (8,000 Gil, Luxerion South Station / Clock Tower after Roadworks I) — top Normal Magic garb (MAG +250, Icestorm Lv.3)!',
+                  'Hidden Justice (8,000 Gil, Wildlands Canopus Farms after Roadworks II).',
+                  'Danse Macabre (10,000 Gil, Yusnaan Hawker’s Row / Glutton’s Quarter after Roadworks III).',
+                ],
+              },
+              {
+                heading: 'Rare Merchant (Red Dragon Outfitters) Hourly Spawn Rule & Full Stock',
+                steps: [
+                  'Spawn Rule (Day 3+, after visiting ≥1 Outfitter): Rolls every in-game hour on a 25% → 50% → 75% → 100% probability cycle (guaranteed every 4 hours) across 4 regions × 5 spots (5% per spot / 25% per region — e.g., Luxerion South Station/Seedhunter plaza, Yusnaan Hawker’s Row, Wildlands Poltae Inn, Dead Dunes Station). Fast trick: rest 1 hour at a time at Poltae Inn or freeze time with Chronostasis while checking plazas.',
+                  'Stock: Shadow Trooper (15,000 Gil), Vigilance (Day 6+, 15,000 Gil), Carnaval Crusher (Day 9+, 15,000 Gil — NulAll Guard Lv.3!), Roadworks garbs (Witching Hour 8k, Hidden Justice 8k, Danse Macabre 10k), Lightning’s Shades (3,200 Gil), and Hard Mode Astral Lord (500,000 Gil).',
+                ],
+              },
+            ],
+          },
+        ],
         checkIds: ['cop-81', 'cop-82', 'cop-83', 'ach-lr-18'],
         linkedQuestId: 'cop-83',
       },
@@ -864,7 +1095,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         tactics: [
           'Start Death Game (sq-36) after clearing Death Safari, or save your Death Game farming loops for Day 10 when Tier 3 Heavy Slash Lv.3 drops begin!',
         ],
-        checkIds: ['sq-27', 'sq-33', 'sq-34', 'sq-31', 'sq-26', 'cop-74', 'ach-lr-15'],
+        checkIds: ['sq-27', 'sq-33', 'sq-34', 'sq-31', 'sq-26', 'cop-74', 'ach-lr-15', 'uq-desmond'],
         missable: true,
         linkedQuestId: 'sq-27',
         linkedEnemyId: 'enemy-desmond',
@@ -892,7 +1123,27 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'Decoy, Top Forge Gear & MQ 5-1: Father and Son Complete',
         kind: 'main',
         details:
-          'Claim Decoy in the Ark and browse Day 10 Forges for top Normal Mode weapons and shields (e.g., Bone/Heavy/Katana/Staff upgrades and high-guard shields). Return to Sazh’s Crash Site with all 5 Soul Fragments to finish Main Quest 5-1 (+1 Max EP, +1 Recovery Item Slot, and A Father, a Son, and a Chocobo). All 5 Main Quests are now safely completed!',
+          'Claim Decoy in the Ark and shop the Day 10 top Normal Mode Forge tier (Research Camp Noblesse Veronique, Yusnaan Demon Knife, Jagd Necromancer’s Cane / Hades’ Pride, Ruffian Carmen’s Dance). Return to Sazh’s Crash Site with all 5 Soul Fragments to finish Main Quest 5-1 (+1 Max EP, +1 Recovery Item Slot, and A Father, a Son, and a Chocobo). All 5 Main Quests are now safely completed!',
+        routeGuides: [
+          {
+            title: 'New Shop Stock & Recommended Buys — Day 10 Top Normal Forges',
+            badge: 'Day 10 Forges',
+            summary:
+              'Day 10 opens the strongest Normal-mode pre-Cathedral weapons and shields across all five regional Forges — gear up here before Aeronite and the Ultimate Lair.',
+            sections: [
+              {
+                heading: 'Premier Must-Buys by Regional Forge',
+                steps: [
+                  'Wildlands Research Camp Forge: Noblesse Veronique (180,000 Gil — premier Normal ATB-speed shield; budget option: Il Nome Della Rosa 42k) & Vulture (126,000 Gil).',
+                  'Yusnaan Champion’s Quarter Forge: Demon Knife (220,000 Gil, +1,050 STR) & Blasphemy (165,000 Gil).',
+                  'Wildlands Jagd Forge: Necromancer’s Cane (220,000 Gil, +1,050 MAG), Hades’ Pride (360,000 Gil), and Kore Soteira (155,000 Gil).',
+                  'Dead Dunes Ruffian Forge: Carmen’s Dance (88,000 Gil — Status Ailment Damage +100% / Duration +25%, top Poison weapon for Ereshkigal!) & Demon Claw (88,000 Gil; also free in Temple Ruins Golden Chamber).',
+                  'Luxerion Old Town Forge: Pygmalion (88,000 Gil), Stigma (360,000 Gil), Guard of Avalon (165,000 Gil), and Megalesia (165,000 Gil).',
+                ],
+              },
+            ],
+          },
+        ],
         checkIds: ['ach-lr-09'],
       },
       {
@@ -906,6 +1157,27 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           'Enter Biggs’s Death Game (sq-36) in the Warehouse District. Because the sealed zone is one giant Chaos Infusion full of Anubys/Gorgonopsids, you can farm Heavy Slash Lv.3 drops and up to 100 Soul Seeds (aborting/retrying freely before hitting 30 points) to earn an Elixir (Unearthly Apothecary & Seed Collector), then earn 30 points to finish Death Game for the Dragoon garb.',
         tactics: [
           'Remember: Soul Seeds and your sold count reset on NG+, so claim the 100-seed Elixir now in Playthrough 1!',
+          'WARNING: Finishing Death Game (30 points) permanently closes this infinite Chaos Infusion farm for the rest of the playthrough!',
+        ],
+        routeGuides: [
+          {
+            title: 'Soul Seed Trader Milestones & Death Game Cutoff Warning',
+            badge: '100 Seeds',
+            summary:
+              'Abort or let the timer expire before reaching 30 Death Game points to repeat the Chaos Infusion loop indefinitely until you hit 100 Soul Seeds and Lv.3 Heavy Slash copies.',
+            sections: [
+              {
+                heading: 'Exact Seedhunter Rewards',
+                steps: [
+                  '40 Soul Seeds sold → Ether (1st bonus EP recovery item).',
+                  '50 Soul Seeds collected → Seed Collector achievement (ach-lr-16).',
+                  '60 Soul Seeds sold → Ether (2nd bonus EP recovery item).',
+                  '100 Soul Seeds sold on NG1 (80 on NG+) → Elixir + Unearthly Apothecary achievement (ach-lr-31)! (100 on NG+ also awards Turbo Ether.)',
+                  'Cutoff: Turning in 30 Death Game points completes sq-36 for the Dragoon garb and permanently seals the Warehouse Chaos zone for this run.',
+                ],
+              },
+            ],
+          },
         ],
         checkIds: ['sq-36', 'ach-lr-16', 'ach-lr-31'],
         linkedQuestId: 'sq-36',
@@ -944,7 +1216,22 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: "Martial Monk, Buried Passion 3/3 & The Angel's Tears 4/4",
         kind: 'side',
         details:
-          'Grab Martial Monk in the Ark and buy X-Potions (new Day 11 General Store stock). Between 10:00 and 19:00, talk to Armand, climb the Warehouse District crates for the Quill Pen, and finish Buried Passion (sq-15 — unlocks To Save the Sinless tomorrow!). Between 16:00 and 21:00, pay Luka 1,200 Gil for Visit 4/4 to finish The Angel’s Tears (sq-11) and receive a full refund + 2,400 Gil.',
+          'Grab Martial Monk in the Ark, check Hope’s Ark EP Shop for Day 11+ Hero’s Potion & Crusader’s Potion (2 EP each), and replace Hi-Potions with X-Potions (640 Gil, new Day 11 General Store stock). Between 10:00 and 19:00, talk to Armand, climb the Warehouse District crates for the Quill Pen, and finish Buried Passion (sq-15 — unlocks To Save the Sinless tomorrow!). Between 16:00 and 21:00, pay Luka 1,200 Gil for Visit 4/4 to finish The Angel’s Tears (sq-11) and receive a full refund + 2,400 Gil.',
+        routeGuides: [
+          {
+            title: "New Shop Stock & Recommended Buys — Day 11 X-Potions & Hope's Ark EP Tier 3",
+            badge: 'Day 11 Stock',
+            sections: [
+              {
+                heading: 'Superboss Recovery & Buff Restock',
+                steps: [
+                  'General Stores (all regions): Replace every Hi-Potion with X-Potions (640 Gil each).',
+                  'Hope’s Ark EP Shop (Day 11+): Grab Hero’s Potion (2 EP — Bravery, Faith, Vigilance, Haste) or Crusader’s Potion (2 EP — Protect, Shell, Veil, Regen) for the superbosses; Warrior’s Potion and Holy Water rotate out.',
+                ],
+              },
+            ],
+          },
+        ],
         checkIds: ['sq-15', 'sq-11'],
         linkedQuestId: 'sq-15',
       },
@@ -1011,9 +1298,17 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           'MUST chain 4 consecutive Staggers (~3 minutes per stagger limit) or it casts Fed Up and flees at full HP.',
           'Bring a magic stagger Schema (Aero+/Thundara+/Ruin + White Strap vs Fogga), a debuffer (Debrave/Defaith/Deprotect/Imperil — needs 2 casts), and a physical burst Schema (Soldier of Peace Artemis’s Arrows or Heavy Slash + Bravery/En-element).',
           'Guard both hits of Megaton Break (physical impact + magical Quake). In Staggers 2–3, PERFECT GUARD Hellflare right as the breath fires (normal guard/resistances fail!).',
+          'Tank Tip: Quiet Guardian (+15%) + Preta Hood (+75% Mag) + Runic Ring (+10%) gives 100% Magic Immunity against Tier-4 spells, or swap to Ghostly Hood (+75% Phys) + Guard Glove (+10%) for 100% Physical Immunity.',
           'At Stagger 4 (500% vulnerability), apply Deprotect + Imperil, pop Bravery + Overclock, and melt its entire HP bar.',
         ],
-        checkIds: ['sq-65', 'ach-lr-34', 'ach-lr-38'],
+        bossQuickCard: {
+          weakness: 'Neutral; 500% vulnerability on Stagger 4',
+          resistances: 'Resistant Phys/Mag until Staggers 1–4 · Debuffs require 2 casts to stick',
+          reward: 'Falcon Charm (ATB Recovery +70) + Monster Flesh (sq-65) + Desert Dragonslayer',
+          stagger: 'Chain 4 consecutive Staggers (~3 min each) or it casts Fed Up and flees at full HP!',
+          warning: 'Megaton Break (2 hits: Phys + Mag) & Staggers 2–3 Hellflare (MUST Perfect Guard — ignores resists!)',
+        },
+        checkIds: ['sq-65', 'ach-lr-34', 'ach-lr-38', 'uq-aeronite'],
         linkedQuestId: 'sq-65',
         linkedEnemyId: 'enemy-aeronite',
       },
@@ -1085,9 +1380,17 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           'Starts with 2 barriers (Walled Heart + Spirit Barrier); debuffs need 2 casts until Stagger 3.',
           'Stagger 1 applies Foggy (disables its magic — it spams floor-wide Grand Impulse; stay airborne with spells/Light Slash to dodge while building massive stagger).',
           'Stagger 2 removes Fog (Unshelled); Stagger 3 breaks all barriers (Unprotected, 60s) — immediately apply POISON (~0.5% max HP/sec!), Deprotect, and Imperil, then burst in Overclock.',
+          'Tank Tip: Quiet Guardian (+15%) + Preta Hood (+75% Mag) + Runic Ring (+10%) nullifies normal magic hits (or Ghostly Hood + Guard Glove for 100% Physical Immunity); pair Carmen’s Dance (88k Ruffian) with Poison on Stagger 3!',
           'ALWAYS keep Defaith active when Meteor countdown ("Meteor unleashed" → "Invoking Meteor...") or post-50% Awakening Super Nova fires — both ignore normal resistances!',
         ],
-        checkIds: ['ach-lr-32', 'ach-lr-33'],
+        bossQuickCard: {
+          weakness: 'Poison on Stagger 3 (~0.5% max HP/sec!) · Deprotect & Imperil',
+          resistances: '2 barriers (Walled Heart + Spirit Barrier) until Stagger 3 · Debuffs need 2 casts',
+          reward: 'Ultimatus garb + Diamond Matinee Necklace (+10k HP) + 10 Max ATB',
+          stagger: 'S1 Foggy (stay airborne vs Grand Impulse) → S2 Unshelled → S3 Unprotected (Poison + Overclock!)',
+          warning: 'Meteor → Exa Meteor & <50% Awakening Super Nova (ignore resists — ALWAYS keep Defaith up!)',
+        },
+        checkIds: ['ach-lr-32', 'ach-lr-33', 'uq-ereshkigal'],
         linkedEnemyId: 'enemy-ereshkigal',
       },
       {
@@ -1099,7 +1402,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         kind: 'cutoff',
         details:
           'Turn in Skeletons in the Closet (sq-66) if you cleared Skeleton Ω on Floor 20, buy any missing Normal Mode garbs (30+ Garbs for Expert Stylist) and Head Accessories (30+ unique for NG+ Expert Craftsman), synthesize final abilities, and top off recovery items before 06:00.',
-        checkIds: ['ach-lr-30'],
+        checkIds: ['sq-66', 'ach-lr-30'],
         missable: true,
       },
     ],
@@ -1126,7 +1429,25 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'Final Ark Cube, Mog’s Prep Room & Final Day Outfitter Stock',
         kind: 'prep',
         details:
-          'Open the Final Day Ark cube (Silver Malistone ×5) and speak with Mog. Browse the Final Day Outfitter stock before entering the halls: Champagne Gold (100,000 Gil), Nightmare (200,000 Gil), and Hard-only Lilitu (200,000 Gil), plus Innocence, Candy Raver, Sand Fox, and Urban Outlaw if missed earlier.',
+          'Open the Final Day Ark cube (Silver Malistone ×5) and speak with Mog. Browse the Final Day Outfitter and Final Day Forge stock before entering the halls: Champagne Gold (100,000 Gil), Nightmare (200,000 Gil), Hard-only Lilitu (200,000 Gil), and top Normal Forge weapons/shields including Masamune & Asteria’s Staff (450,000 Gil).',
+        routeGuides: [
+          {
+            title: 'New Shop Stock & Recommended Buys — Final Day Outfitter & Forge',
+            badge: 'Final Day',
+            summary:
+              'Available only in Mog’s sanctuary prep room before crossing the Door of Creation — stock up before attempting the Four Trials and Final Boss.',
+            sections: [
+              {
+                heading: 'Final Day Outfitter & Forge Highlights',
+                steps: [
+                  'Outfitter: Champagne Gold (100,000 Gil), Nightmare (200,000 Gil), Hard-only Lilitu (200,000 Gil), plus catch-up Day 8 garbs (Innocence, Candy Raver, Sand Fox, Urban Outlaw).',
+                  'Final Day Forge Weapons: Masamune (450,000 Gil, +1,700 STR) & Asteria’s Staff (450,000 Gil, +1,700 MAG) — top raw stats alongside the free Ultima Weapon; also stocks Stigma, Morgenstern & Hades’ Pride (360k).',
+                  'Final Day Forge Shields: Guard of Avalon, Megalesia & Blasphemy (165,000 Gil each); Hard Mode adds Ultimate-tier Heaven’s Cloud, Philosopher’s Rod, Immortal Order, Szczerbiec & Izanami.',
+                ],
+              },
+            ],
+          },
+        ],
       },
       {
         timeWindow: 'No Clock',
@@ -1170,6 +1491,13 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           'Form 3: Guard long scythe strings and keep HP topped for Hypernova (locks menu briefly); exploit Dazed stagger with Heavy Slash/Overclock.',
           'Form 4 (and NG+ Phase 2): Takes 1% damage until staggered (2,000 stagger pts)! Use Heartless Angel’s long idle cast as a massive Overclock stagger window (guard once camera zooms to Lightning), then unleash Deprotect + Deshell + Imperil into 500% vulnerability!',
         ],
+        bossQuickCard: {
+          weakness: 'F1–3: Deprotect & Imperil · F4: 500% vulnerability once Staggered',
+          resistances: 'F2: Spirit wheel absorbs active element · F4: 99% damage reduction until Staggered',
+          reward: 'Double Deity (5%; 15% on NG+ Bhunivelze+) + Clear Save NG+ & Forge Upgrading',
+          stagger: 'F2: Kill Monads + stagger during Genethliac Hymn · F4: 2,000-pt Stagger during Heartless Angel',
+          warning: 'F1 Doom · F2 Dancing Mad (stagger → Falling Star) · F3 Hypernova (locks menu) · F4 Heartless Angel (1 HP) & Elementaga',
+        },
         checkIds: ['ach-lr-07'],
         linkedEnemyId: 'enemy-bhunivelze',
       },

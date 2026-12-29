@@ -21,6 +21,7 @@ import {
   SoulSeedOrbIcon,
 } from '../ui/GameIcons';
 import { LrCheckbox } from '../ui/LrCheckbox';
+import { RecoveryBadges } from '../ui/RecoveryBadges';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import type { SimpleJumpRequest } from './SideQuestsView';
@@ -279,6 +280,7 @@ export function LastOnesLairView({
                       >
                         {lo.lairFloor !== null ? `Lair Floor ${lo.lairFloor}` : 'Final Day Only'}
                       </span>
+                      {lo.finalDayOnly && <RecoveryBadges />}
                       <span className="lr-seal">{lo.region}</span>
                     </div>
                     <span className="lr-seal lr-seal-ink">
