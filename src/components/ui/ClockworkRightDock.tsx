@@ -6,7 +6,6 @@ import {
   Eye,
   EyeOff,
   Flame,
-  Moon,
   ScrollText,
   Shield,
   SquareCheck,
@@ -246,19 +245,10 @@ export function ClockworkRightDock({
             type="button"
             aria-pressed={theme === 'light'}
             onClick={() => updatePreferences({ theme: theme === 'dark' ? 'light' : 'dark' })}
-            className="lr-touch-target inline-flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] font-clock font-bold uppercase tracking-wide lr-btn-ghost"
-            title={
-              theme === 'dark'
-                ? 'Switch to Luxerion Parchment Light'
-                : 'Switch to Obsidian Belfry Dark'
-            }
+            className="lr-touch-target inline-flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] font-clock font-bold uppercase tracking-wide lr-btn-ghost aria-pressed:border-[var(--accent-brass-strong)]"
           >
-            {theme === 'dark' ? (
-              <Moon className="w-3.5 h-3.5 text-[var(--accent-brass-strong)] shrink-0" aria-hidden="true" />
-            ) : (
-              <Sun className="w-3.5 h-3.5 text-[var(--accent-brass-strong)] shrink-0" aria-hidden="true" />
-            )}
-            <span>{theme === 'dark' ? 'Dark' : 'Light'}</span>
+            <Sun className="w-3.5 h-3.5 text-[var(--accent-brass-strong)] shrink-0" aria-hidden="true" />
+            <span>Light theme</span>
           </button>
         </div>
 
