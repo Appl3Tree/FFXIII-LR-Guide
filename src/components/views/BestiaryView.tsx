@@ -1,9 +1,10 @@
-import { ChevronDown, ChevronUp, Crosshair, Search, Swords, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, Search, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { BESTIARY_SCALING_NOTES, LR_BESTIARY } from '../../data/bestiary';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollElementIntoView } from '../../lib/spoiler';
 import type { LrAffinityElement, LrBestiaryCategory, LrRegion } from '../../types/guide';
+import { ChronostasisBoltIcon, LibraEyeIcon } from '../ui/GameIcons';
 import { SpoilerText } from '../ui/SpoilerText';
 import type { SimpleJumpRequest } from './SideQuestsView';
 
@@ -132,8 +133,9 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
       <section className="lr-plate lr-boss-bar p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <span className="font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
-              Combat Reference · Open by Default
+            <span className="inline-flex items-center gap-1.5 font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
+              <LibraEyeIcon className="w-4 h-4 shrink-0" />
+              <span>Combat Reference · Open by Default</span>
             </span>
             <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)] mt-0.5">
               Complete Bestiary ({LR_BESTIARY.length} Foes)
@@ -145,7 +147,7 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
             onClick={() => setShowScaling((prev) => !prev)}
             className="lr-touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-clock font-bold uppercase tracking-wider lr-btn-ghost"
           >
-            <Swords className="w-3.5 h-3.5 text-[var(--accent-brass-strong)]" aria-hidden="true" />
+            <LibraEyeIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0" />
             <span>{showScaling ? 'Hide Day/Difficulty Scaling' : 'Day & Difficulty HP Scaling'}</span>
             {showScaling ? (
               <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -379,10 +381,7 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
 
                   {/* Verbatim Stagger Condition */}
                   <div className="callout-brass px-3 py-2 text-xs sm:text-sm text-[var(--text-primary)] flex items-start gap-2">
-                    <Crosshair
-                      className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
+                    <ChronostasisBoltIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0 mt-0.5" />
                     <div>
                       <strong className="font-clock uppercase tracking-wider text-xs text-[var(--accent-brass-strong)] mr-1.5">
                         Stagger:

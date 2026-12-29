@@ -1,11 +1,8 @@
 import {
   AlertTriangle,
-  BookOpen,
   ChevronDown,
   ChevronUp,
-  Flame,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -18,6 +15,11 @@ import {
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollElementIntoView } from '../../lib/spoiler';
 import { UltimateLairSvg } from '../svg/UltimateLairSvg';
+import {
+  LastOneSkullCrystalIcon,
+  LibraEyeIcon,
+  SoulSeedOrbIcon,
+} from '../ui/GameIcons';
 import { LrCheckbox } from '../ui/LrCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
@@ -116,8 +118,9 @@ export function LastOnesLairView({
       <section className="lr-plate lr-boss-bar p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <span className="font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-crimson-strong)]">
-              Extinction Tracker &amp; Day 13 Extra Dungeon
+            <span className="inline-flex items-center gap-1.5 font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-crimson-strong)]">
+              <LastOneSkullCrystalIcon className="w-4 h-4 shrink-0" />
+              <span>Extinction Tracker &amp; Day 13 Extra Dungeon</span>
             </span>
             <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)] mt-0.5">
               All 31 Ω Last Ones &amp; 33-Floor Ultimate Lair
@@ -157,7 +160,7 @@ export function LastOnesLairView({
             onClick={() => setShowSchematic((prev) => !prev)}
             className="lr-touch-target inline-flex items-center gap-2 px-3.5 py-2 text-xs font-clock font-bold uppercase tracking-wider lr-btn-ghost"
           >
-            <Flame className="w-3.5 h-3.5 text-[var(--accent-crimson-strong)]" aria-hidden="true" />
+            <LastOneSkullCrystalIcon className="w-4 h-4 shrink-0 text-[var(--accent-crimson-strong)]" />
             <span>
               {showSchematic
                 ? 'Hide 33-Floor Lair Descent Schematic'
@@ -338,7 +341,7 @@ export function LastOnesLairView({
                       onClick={() => onJumpToBestiary(bestiaryId)}
                       className="lr-touch-target inline-flex items-center gap-1.5 text-xs font-clock font-bold uppercase tracking-wider text-[var(--accent-brass-strong)] hover:underline"
                     >
-                      <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                      <LibraEyeIcon className="w-4 h-4 shrink-0" />
                       <span>View Bestiary Affinities &amp; Stagger</span>
                     </button>
                   </div>
@@ -464,7 +467,7 @@ export function LastOnesLairView({
         {/* Unique 1-Spawn Monsters */}
         <div className="lr-plate p-4 space-y-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[var(--accent-brass-strong)]" aria-hidden="true" />
+            <SoulSeedOrbIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0" />
             <h3 className="text-base font-display font-bold text-[var(--text-primary)]">
               Unique 1-Spawn Encounters (No Ω Form)
             </h3>
@@ -525,7 +528,7 @@ export function LastOnesLairView({
                         onClick={() => onJumpToBestiary(bestiaryId)}
                         className="lr-touch-target inline-flex items-center gap-1 pt-0.5 font-clock font-bold uppercase tracking-wider text-[var(--accent-brass-strong)] hover:underline"
                       >
-                        <BookOpen className="w-3 h-3" aria-hidden="true" />
+                        <LibraEyeIcon className="w-3.5 h-3.5 shrink-0" />
                         <span>Open Bestiary Entry</span>
                       </button>
                     )}

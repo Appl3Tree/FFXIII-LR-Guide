@@ -1,9 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="2" fill="#0a090e"/>
-  <rect x="2" y="2" width="60" height="60" rx="1" fill="none" stroke="#8e6f33" stroke-width="1"/>
-  <circle cx="32" cy="32" r="25" fill="none" stroke="#c9a252" stroke-width="2"/>
-  <circle cx="32" cy="32" r="20" fill="none" stroke="#b91c3c" stroke-width="1" stroke-dasharray="2.5 2.5"/>
-  <line x1="32" y1="32" x2="32" y2="13" stroke="#f5efe2" stroke-width="2.2" stroke-linecap="square"/>
-  <line x1="32" y1="32" x2="45" y2="26" stroke="#c9a252" stroke-width="2" stroke-linecap="square"/>
-  <circle cx="32" cy="32" r="3" fill="#b91c3c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="4" fill="#09080d"/>
+  <!-- Notched gothic antique-brass bezel lugs -->
+  <path d="M32 2 L35 7 L29 7 Z M32 62 L35 57 L29 57 Z M2 32 L7 29 L7 35 Z M62 32 L57 29 L57 35 Z" fill="#c9a252"/>
+  <circle cx="32" cy="32" r="24.5" fill="#13101a" stroke="#c9a252" stroke-width="2.1"/>
+  <!-- Exact 13-hour tick ring -->
+  <circle cx="32" cy="32" r="19.8" pathLength="13" stroke="#8e6f33" stroke-width="1.8" stroke-dasharray="0.24 0.76" transform="rotate(-90 32 32)"/>
+  <!-- Crimson XIII zenith ruby -->
+  <path d="M32 7.5 L35 12 L32 14.8 L29 12 Z" fill="#e11d48"/>
+  <!-- Crossed Etro Shield & Crimson Blitz silhouette -->
+  <path d="M32 18 L41 23 L39 39 L32 47 L25 39 L23 23 Z" fill="#1b1726" stroke="#8e6f33" stroke-width="1"/>
+  <path d="M44 16 L24 44" stroke="#cfc5b4" stroke-width="2" stroke-linecap="square"/>
+  <path d="M21 40 L29 45" stroke="#c9a252" stroke-width="1.8" stroke-linecap="square"/>
+  <!-- Fractured crimson lightning slash -->
+  <path d="M49 11 L34 27 L40 28.5 L19 53 L30 35 L24 33.5 Z" fill="#e11d48" fill-opacity="0.34" stroke="#fb7185" stroke-width="1.35" stroke-linejoin="miter"/>
+  <!-- Sweeping gilded clock hands -->
+  <path d="M32 36 L30.5 31 L32 16.5 L33.5 31 Z" fill="#e6c57a"/>
+  <path d="M32 32 L53 20.5" stroke="#e6c57a" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="32" cy="32" r="3.4" fill="#e11d48" stroke="#e6c57a" stroke-width="1.2"/>
 </svg>

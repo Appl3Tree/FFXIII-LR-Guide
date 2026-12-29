@@ -1,9 +1,10 @@
-import { AlertTriangle, Clock, Search, X } from 'lucide-react';
+import { AlertTriangle, Search, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { SIDE_QUESTS } from '../../data/sideQuests';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollElementIntoView } from '../../lib/spoiler';
 import type { LrRegion } from '../../types/guide';
+import { DoomsdayClockIcon, SoulSeedOrbIcon } from '../ui/GameIcons';
 import { InlineRouteGuides } from '../ui/InlineRouteGuides';
 import { LrCheckbox } from '../ui/LrCheckbox';
 
@@ -119,8 +120,9 @@ export function SideQuestsView({ jumpRequest }: SideQuestsViewProps) {
       <section className="lr-plate lr-boss-bar p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <span className="font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
-              Eradia &amp; Extra Day Tracker
+            <span className="inline-flex items-center gap-1.5 font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
+              <SoulSeedOrbIcon className="w-4 h-4 shrink-0" />
+              <span>Eradia &amp; Extra Day Tracker</span>
             </span>
             <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)] mt-0.5">
               All 66 Side Quests
@@ -271,7 +273,7 @@ export function SideQuestsView({ jumpRequest }: SideQuestsViewProps) {
                     </span>
                     <span className="lr-seal">{sq.region}</span>
                     <span className="lr-seal lr-seal-time">
-                      <Clock className="w-3 h-3" aria-hidden="true" />
+                      <DoomsdayClockIcon className="w-3.5 h-3.5 shrink-0" />
                       <span>{sq.timeWindow}</span>
                     </span>
                     <span className="lr-seal lr-seal-ink">{sq.eradiaReward}</span>

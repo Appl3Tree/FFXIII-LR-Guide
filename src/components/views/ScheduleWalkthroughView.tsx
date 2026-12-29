@@ -6,14 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronUp,
-  Clock,
-  Crosshair,
   EyeOff,
-  Flame,
-  Map as MapIcon,
-  ScrollText,
-  Swords,
-  Trophy,
 } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { LR_ACHIEVEMENTS } from '../../data/achievements';
@@ -41,6 +34,14 @@ import type {
 } from '../../types/guide';
 import { DayHorizonBanner } from '../svg/DayHorizonBanner';
 import { ScheduleMatrixSvg } from '../svg/ScheduleMatrixSvg';
+import {
+  CanvasParchmentIcon,
+  ChronostasisBoltIcon,
+  DoomsdayClockIcon,
+  HardModeCrownIcon,
+  LastOneSkullCrystalIcon,
+  LibraEyeIcon,
+} from '../ui/GameIcons';
 import { InlineRouteGuides } from '../ui/InlineRouteGuides';
 import { LrCheckbox } from '../ui/LrCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
@@ -321,10 +322,7 @@ function InlineEnemyIntelCard({
 
       {/* Stagger Condition */}
       <div className="callout-brass px-3 py-2 text-xs text-[var(--text-primary)] flex items-start gap-2">
-        <Crosshair
-          className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0 mt-0.5"
-          aria-hidden="true"
-        />
+        <ChronostasisBoltIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0 mt-0.5" />
         <div>
           <strong className="font-clock uppercase tracking-wider text-[11px] text-[var(--accent-brass-strong)] mr-1.5">
             Stagger:
@@ -409,7 +407,7 @@ function InlineSideQuestCard({
             </span>
             <span className="lr-seal">{sq.region}</span>
             <span className="lr-seal lr-seal-time">
-              <Clock className="w-3 h-3" aria-hidden="true" />
+              <DoomsdayClockIcon className="w-3.5 h-3.5 shrink-0" />
               <span>{sq.timeWindow}</span>
             </span>
             <span className="lr-seal lr-seal-ink">{sq.eradiaReward}</span>
@@ -588,7 +586,7 @@ function InlineLastOneCard({
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className={`lr-seal ${lo.finalDayOnly ? 'lr-seal-crimson' : 'lr-seal-brass'}`}>
-              <Flame className="w-3 h-3" aria-hidden="true" />
+              <LastOneSkullCrystalIcon className="w-3.5 h-3.5 shrink-0" />
               <span>{lo.lairFloor !== null ? `Lair Floor ${lo.lairFloor}` : 'Final Day Only'}</span>
             </span>
             <span className="lr-seal">{lo.region}</span>
@@ -640,10 +638,7 @@ function InlineLastOneCard({
         <>
           <AffinityChipStrip affinities={linkedBestiary.affinities} />
           <div className="callout-brass px-3 py-2 text-xs text-[var(--text-primary)] flex items-start gap-2">
-            <Crosshair
-              className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
+            <ChronostasisBoltIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0 mt-0.5" />
             <div>
               <strong className="font-clock uppercase tracking-wider text-[11px] text-[var(--accent-brass-strong)] mr-1.5">
                 Stagger:
@@ -744,7 +739,7 @@ function InlineAchievementCard({
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className={`lr-seal ${GRADE_BADGE[ach.grade]}`}>
-              <Trophy className="w-3 h-3" aria-hidden="true" />
+              <HardModeCrownIcon className="w-3.5 h-3.5 shrink-0" />
               <span>{ach.grade}</span>
             </span>
             {ach.xboxGamerscore && (
@@ -946,7 +941,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                 showMatrix ? 'lr-btn-active' : 'lr-btn-ghost'
               }`}
             >
-              <MapIcon className="w-3.5 h-3.5" aria-hidden="true" />
+              <ChronostasisBoltIcon className="w-4 h-4 shrink-0" />
               <span>{showMatrix ? 'Hide Route Matrix' : 'Day 0–14 Matrix'}</span>
             </button>
 
@@ -1123,7 +1118,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="lr-seal lr-seal-time">
-                        <Clock className="w-3 h-3" aria-hidden="true" />
+                        <DoomsdayClockIcon className="w-3.5 h-3.5 shrink-0" />
                         <span>{block.timeWindow}</span>
                       </span>
                       <span className="lr-seal">{block.region}</span>
@@ -1269,11 +1264,10 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                                 enemyOpen ? 'lr-btn-active' : 'lr-btn-ghost'
                               }`}
                             >
-                              <Swords
-                                className={`w-3.5 h-3.5 shrink-0 ${
+                              <LibraEyeIcon
+                                className={`w-4 h-4 shrink-0 ${
                                   enemyOpen ? '' : 'text-[var(--accent-crimson-strong)]'
                                 }`}
-                                aria-hidden="true"
                               />
                               <span>
                                 Enemy Intel: {enemyDisplayName} · HP {enemyNormalHp}
@@ -1296,11 +1290,10 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                                 questOpen ? 'lr-btn-active' : 'lr-btn-ghost'
                               }`}
                             >
-                              <ScrollText
-                                className={`w-3.5 h-3.5 shrink-0 ${
+                              <CanvasParchmentIcon
+                                className={`w-4 h-4 shrink-0 ${
                                   questOpen ? '' : 'text-[var(--accent-brass-strong)]'
                                 }`}
-                                aria-hidden="true"
                               />
                               <span>{questToggleLabel}</span>
                               {questOpen ? (

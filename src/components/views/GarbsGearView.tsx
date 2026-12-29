@@ -1,4 +1,4 @@
-import { BookOpen, Search, Shield, Sparkles, Store, Wrench, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { LR_FORGE_UPGRADE_RULES } from '../../data/forgeRules';
 import {
@@ -23,6 +23,12 @@ import type {
   LrShopEntry,
   LrWeaponEntry,
 } from '../../types/guide';
+import {
+  ArkChestIcon,
+  ChronostasisBoltIcon,
+  LibraEyeIcon,
+  SchemaGarbIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import type { SimpleJumpRequest } from './SideQuestsView';
 import { handleTabListKeyDown } from './tabListNav';
@@ -303,7 +309,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
             onClick={() => onJumpToBestiary(d.enemyId)}
             className="lr-touch-target inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-clock font-bold lr-btn-ghost"
           >
-            <BookOpen className="w-3 h-3 text-[var(--accent-brass-strong)]" aria-hidden="true" />
+            <LibraEyeIcon className="w-3.5 h-3.5 text-[var(--accent-brass-strong)] shrink-0" />
             <span>{cleanSpoilerText(d.enemyName, spoilerSafe)}</span>
             {d.condition && (
               <span className="text-[var(--text-muted)] font-normal">
@@ -322,8 +328,9 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
       <section className="lr-plate lr-boss-bar p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <span className="font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
-              Complete Schemata Armory
+            <span className="inline-flex items-center gap-1.5 font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
+              <SchemaGarbIcon className="w-4 h-4 shrink-0" />
+              <span>Complete Schemata Armory</span>
             </span>
             <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)] mt-0.5">
               Garbs, Weapons, Shields, Accessories &amp; Shops
@@ -672,10 +679,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                   <li key={sh.id} id={sh.id} className="lr-anchor lr-plate-subtle p-4 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <h3 className="text-base font-bold text-[var(--text-primary)] flex items-center gap-1.5">
-                        <Store
-                          className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0"
-                          aria-hidden="true"
-                        />
+                        <ArkChestIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0" />
                         <span>{sh.name}</span>
                       </h3>
                       <span className="lr-seal">
@@ -703,7 +707,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
               {/* NG+ Forge Upgrading & PC DLC Rules */}
               <section className="lr-plate p-4 sm:p-5 space-y-4">
                 <div className="flex items-center gap-2">
-                  <Wrench className="w-4 h-4 text-[var(--accent-brass-strong)]" aria-hidden="true" />
+                  <ArkChestIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0" />
                   <h3 className="text-lg font-display font-bold text-[var(--text-primary)]">
                     NG+ Forge Upgrading &amp; PC DLC Claim Guide
                   </h3>
@@ -781,10 +785,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                 <li key={abl.id} id={abl.id} className="lr-anchor lr-plate-subtle p-4 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <h3 className="text-base font-bold text-[var(--text-primary)] flex items-center gap-1.5">
-                      <Sparkles
-                        className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0"
-                        aria-hidden="true"
-                      />
+                      <ChronostasisBoltIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0" />
                       <span>{cleanSpoilerText(abl.name, spoilerSafe)}</span>
                     </h3>
                     <span
@@ -828,10 +829,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                           onClick={() => onJumpToBestiary(enemyId)}
                           className="lr-touch-target inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-clock font-bold lr-btn-ghost"
                         >
-                          <BookOpen
-                            className="w-3 h-3 text-[var(--accent-brass-strong)]"
-                            aria-hidden="true"
-                          />
+                          <LibraEyeIcon className="w-3.5 h-3.5 text-[var(--accent-brass-strong)] shrink-0" />
                           <span>{formatBestiaryIdLabel(enemyId, spoilerSafe)}</span>
                         </button>
                       ))}
@@ -850,7 +848,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                 onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
                 className="lr-touch-target lr-bevel-cta px-5 py-2.5 text-xs"
               >
-                <Shield className="w-4 h-4" aria-hidden="true" />
+                <SchemaGarbIcon className="w-4 h-4 shrink-0" />
                 <span>Show More ({activeTotal - visibleCount} remaining)</span>
               </button>
             </div>

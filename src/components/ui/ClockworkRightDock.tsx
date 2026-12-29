@@ -1,40 +1,70 @@
-import {
-  BookOpen,
-  CalendarClock,
-  Compass,
-  Download,
-  Eye,
-  EyeOff,
-  Flame,
-  ScrollText,
-  Shield,
-  SquareCheck,
-  Sun,
-  Trophy,
-  X,
-} from 'lucide-react';
-import { useId, useMemo } from 'react';
+import { Eye, EyeOff, X } from 'lucide-react';
+import { type ComponentType, useId, useMemo } from 'react';
 import { getProgressSummary } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
-import { SECTION_ROMAN_NUMERALS } from '../../lib/clockwork';
+import { getDayRoman, SECTION_ROMAN_NUMERALS } from '../../lib/clockwork';
 import type { ActiveView } from '../../types/guide';
+import {
+  ArkChestIcon,
+  CanvasParchmentIcon,
+  ChronostasisBoltIcon,
+  ClockHandPointerIcon,
+  DoomsdayClockIcon,
+  EclipseThemeIcon,
+  type GameIconProps,
+  HardModeCrownIcon,
+  LastOneSkullCrystalIcon,
+  LibraEyeIcon,
+  SchemaGarbIcon,
+  SoulSeedOrbIcon,
+} from './GameIcons';
 
 interface NavEntry {
   id: ActiveView;
   label: string;
   sublabel: string;
-  icon: typeof Compass;
+  icon: ComponentType<GameIconProps>;
 }
 
 const NAV_ITEMS: readonly NavEntry[] = [
-  { id: 'hub', label: 'Doomsday Hub', sublabel: 'Overview & Cutoffs', icon: Compass },
-  { id: 'schedule', label: 'Day 0–14 Schedule', sublabel: 'Hourly Route', icon: CalendarClock },
-  { id: 'sidequests', label: 'Side Quests', sublabel: '66 Quests · Eradia', icon: SquareCheck },
-  { id: 'canvas', label: 'Canvas of Prayers', sublabel: '83 Chocolina Tasks', icon: ScrollText },
-  { id: 'lastones', label: 'Last Ones & Lair', sublabel: '31 Ω · 33 Floors', icon: Flame },
-  { id: 'bestiary', label: 'Bestiary', sublabel: '56 Foes · Stagger', icon: BookOpen },
-  { id: 'gear', label: 'Garbs, Gear & Shops', sublabel: '92 Garbs · Forge', icon: Shield },
-  { id: 'trophies', label: 'NG+ & Achievements', sublabel: '42 / 43 · Easy OK', icon: Trophy },
+  { id: 'hub', label: 'Doomsday Hub', sublabel: 'Overview & Cutoffs', icon: DoomsdayClockIcon },
+  {
+    id: 'schedule',
+    label: 'Day 0–14 Schedule',
+    sublabel: 'Hourly Chronostasis',
+    icon: ChronostasisBoltIcon,
+  },
+  {
+    id: 'sidequests',
+    label: 'Side Quests',
+    sublabel: '66 Quests · Eradia',
+    icon: SoulSeedOrbIcon,
+  },
+  {
+    id: 'canvas',
+    label: 'Canvas of Prayers',
+    sublabel: '83 Chocolina Tasks',
+    icon: CanvasParchmentIcon,
+  },
+  {
+    id: 'lastones',
+    label: 'Last Ones & Lair',
+    sublabel: '31 Ω · 33 Floors',
+    icon: LastOneSkullCrystalIcon,
+  },
+  { id: 'bestiary', label: 'Bestiary', sublabel: '56 Foes · Libra', icon: LibraEyeIcon },
+  {
+    id: 'gear',
+    label: 'Garbs, Gear & Shops',
+    sublabel: '92 Garbs · Schemata',
+    icon: SchemaGarbIcon,
+  },
+  {
+    id: 'trophies',
+    label: 'NG+ & Achievements',
+    sublabel: '42 / 43 · Easy OK',
+    icon: HardModeCrownIcon,
+  },
 ];
 
 interface ClockworkRightDockProps {
@@ -45,6 +75,11 @@ interface ClockworkRightDockProps {
   onCloseDrawer?: () => void;
 }
 
+/**
+ * Ornate Brass-Framed LR Main/Schemata Navigation Menu with EP-Ring Doomsday
+ * Chronometer, black-velvet horizontal bevel rows, and sweeping gilded
+ * clock-hand active pointer.
+ */
 export function ClockworkRightDock({
   activeView,
   onSelectView,
@@ -54,9 +89,12 @@ export function ClockworkRightDock({
 }: ClockworkRightDockProps) {
   const { state, updatePreferences } = useGuideProgress();
   const summary = useMemo(() => getProgressSummary(state.checked), [state.checked]);
-  const { spoilerSafe, theme } = state.preferences;
+  const { spoilerSafe, theme, activeDay } = state.preferences;
   const hourglassGradId = useId();
   const fillWidth = Math.max(0, Math.min(260, (summary.overallPercent / 100) * 260));
+  const ringCircumference = 2 * Math.PI * 17;
+  const ringDashOffset = ringCircumference * (1 - Math.max(0, Math.min(1, summary.overallPercent / 100)));
+  const isLightTheme = theme === 'light';
 
   const handleNav = (view: ActiveView) => {
     onSelectView(view);
@@ -65,16 +103,19 @@ export function ClockworkRightDock({
 
   return (
     <div className="flex flex-col h-full lr-dock-spine">
+      {/* Signature LR 3-Schema Accent Bar (Crimson · Burnished Brass · Sapphire) */}
+      <div className="lr-schema-tri-rule shrink-0" aria-hidden="true" />
+
       {/* Drawer header (mobile only) */}
       {isDrawer && (
         <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-brass)] bg-[var(--bg-elevated)]">
-          <span className="font-display text-sm font-bold uppercase tracking-[0.12em] text-[var(--accent-brass-strong)]">
-            Celestial Index
+          <span className="font-display text-sm font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
+            Main Menu · Ark Index
           </span>
           <button
             type="button"
             onClick={onCloseDrawer}
-            aria-label="Close Celestial Index"
+            aria-label="Close Main Menu"
             className="lr-touch-target inline-flex items-center justify-center w-9 h-9 lr-btn-ghost"
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -82,71 +123,138 @@ export function ClockworkRightDock({
         </div>
       )}
 
-      {/* Doomsday Hourglass 13-Day Progress Gauge */}
+      {/* EP-Ring Dial & Doomsday Hourglass 13-Day Progress Gauge */}
       <div className="p-3.5 bg-[var(--bg-elevated)]">
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="font-clock text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--accent-brass-strong)]">
-            Doomsday Hourglass
-          </span>
-          <span className="font-clock text-sm font-bold text-[var(--text-primary)]">
-            {summary.overallPercent.toFixed(1)}%
-          </span>
-        </div>
-
-        <div
-          role="progressbar"
-          aria-label="Overall 100% guide completion"
-          aria-valuenow={summary.overallDone}
-          aria-valuemin={0}
-          aria-valuemax={summary.overallTotal}
-          className="mt-2 lr-hourglass-track"
-        >
+        <div className="flex items-center gap-2.5">
+          {/* LR-inspired Circular EP-Ring / Active Day Medallion */}
           <svg
-            viewBox="0 0 260 12"
-            preserveAspectRatio="none"
+            width="44"
+            height="44"
+            viewBox="0 0 44 44"
+            fill="none"
             aria-hidden="true"
-            className="block w-full h-3"
+            className="shrink-0"
           >
-            <defs>
-              <linearGradient id={hourglassGradId} x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="var(--accent-brass)" />
-                <stop offset="62%" stopColor="var(--accent-brass-strong)" />
-                <stop offset="100%" stopColor="var(--accent-crimson)" />
-              </linearGradient>
-            </defs>
-            <rect x="0" y="0" width="260" height="12" fill="var(--bg-inset)" />
-            <rect x="0" y="0" width={fillWidth} height="12" fill={`url(#${hourglassGradId})`} />
-            {/* 13-Day Segment Ticks */}
-            {Array.from({ length: 12 }, (_, idx) => {
-              const x = ((idx + 1) / 13) * 260;
-              return (
-                <line
-                  key={idx}
-                  x1={x}
-                  y1="0"
-                  x2={x}
-                  y2="12"
-                  stroke={idx === 11 ? 'var(--accent-crimson)' : 'var(--bg-surface)'}
-                  strokeWidth={idx === 11 ? '1.3' : '0.9'}
-                  opacity="0.72"
-                />
-              );
-            })}
+            <circle
+              cx="22"
+              cy="22"
+              r="20.5"
+              fill="var(--bg-inset)"
+              stroke="var(--border-brass)"
+              strokeWidth="1.2"
+            />
+            <circle
+              cx="22"
+              cy="22"
+              r="17"
+              stroke="var(--border-subtle)"
+              strokeWidth="2.8"
+            />
+            <circle
+              cx="22"
+              cy="22"
+              r="17"
+              stroke="var(--accent-brass-strong)"
+              strokeWidth="2.8"
+              strokeDasharray={ringCircumference}
+              strokeDashoffset={ringDashOffset}
+              transform="rotate(-90 22 22)"
+            />
+            {/* Cardinal brass bezel lugs */}
+            <path
+              d="M22 0.8 L23.4 3.2 H20.6 Z M22 43.2 L23.4 40.8 H20.6 Z M0.8 22 L3.2 20.6 V23.4 Z M43.2 22 L40.8 20.6 V23.4 Z"
+              fill="var(--accent-brass)"
+            />
+            <text
+              x="22"
+              y="20.5"
+              textAnchor="middle"
+              fontSize="7"
+              fontWeight="700"
+              fontFamily="'JetBrains Mono', monospace"
+              fill="var(--text-muted)"
+            >
+              DAY
+            </text>
+            <text
+              x="22"
+              y="30.5"
+              textAnchor="middle"
+              fontSize="11.5"
+              fontWeight="700"
+              fontFamily="'Cormorant Garamond', Georgia, serif"
+              fill="var(--accent-crimson-strong)"
+            >
+              {getDayRoman(activeDay)}
+            </text>
           </svg>
-        </div>
 
-        <div className="mt-1.5 flex items-center justify-between text-[10px] font-clock text-[var(--text-muted)]">
-          <span>XIII-Day Core</span>
-          <span className="font-bold text-[var(--text-secondary)]">
-            {summary.overallDone}/{summary.overallTotal}
-          </span>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-clock text-[10px] font-bold uppercase tracking-[0.11em] text-[var(--accent-brass-strong)] truncate">
+                Doomsday Gauge
+              </span>
+              <span className="font-clock text-sm font-bold text-[var(--text-primary)]">
+                {summary.overallPercent.toFixed(1)}%
+              </span>
+            </div>
+
+            <div
+              role="progressbar"
+              aria-label="Overall 100% guide completion"
+              aria-valuenow={summary.overallDone}
+              aria-valuemin={0}
+              aria-valuemax={summary.overallTotal}
+              className="mt-1.5 lr-hourglass-track"
+            >
+              <svg
+                viewBox="0 0 260 12"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                className="block w-full h-2.5"
+              >
+                <defs>
+                  <linearGradient id={hourglassGradId} x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="var(--accent-brass)" />
+                    <stop offset="62%" stopColor="var(--accent-brass-strong)" />
+                    <stop offset="100%" stopColor="var(--accent-crimson)" />
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="260" height="12" fill="var(--bg-inset)" />
+                <rect x="0" y="0" width={fillWidth} height="12" fill={`url(#${hourglassGradId})`} />
+                {/* 13-Day Segment Ticks */}
+                {Array.from({ length: 12 }, (_, idx) => {
+                  const x = ((idx + 1) / 13) * 260;
+                  return (
+                    <line
+                      key={idx}
+                      x1={x}
+                      y1="0"
+                      x2={x}
+                      y2="12"
+                      stroke={idx === 11 ? 'var(--accent-crimson)' : 'var(--bg-surface)'}
+                      strokeWidth={idx === 11 ? '1.4' : '0.9'}
+                      opacity="0.72"
+                    />
+                  );
+                })}
+              </svg>
+            </div>
+
+            <div className="mt-1 flex items-center justify-between text-[10px] font-clock text-[var(--text-muted)]">
+              <span>XIII-Day Core</span>
+              <span className="font-bold text-[var(--text-secondary)]">
+                {summary.overallDone}/{summary.overallTotal}
+              </span>
+            </div>
+          </div>
         </div>
 
         {/* Live 3-Cell Engraved Counters */}
         <dl className="mt-2.5 grid grid-cols-3 gap-1.5 text-center">
           <div className="lr-plate-inset px-1 py-1.5">
             <dt className="text-[9px] font-clock uppercase tracking-wide text-[var(--text-muted)]">
-              Quests
+              Eradia
             </dt>
             <dd className="text-[11px] font-clock font-bold text-[var(--text-primary)] mt-0.5">
               {summary.sideQuestsDone}/{summary.sideQuestsTotal}
@@ -171,9 +279,17 @@ export function ClockworkRightDock({
         </dl>
       </div>
 
-      <div className="lr-divider px-3" aria-hidden="true" />
+      {/* LR Menu Section Header Bar */}
+      <div className="px-3.5 pt-2 pb-1 flex items-center justify-between border-y border-[var(--menu-hairline)] bg-[var(--bg-inset)]">
+        <span className="font-clock text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+          Main Menu
+        </span>
+        <span className="font-display text-[11px] font-bold tracking-[0.08em] text-[var(--accent-brass-strong)]">
+          Schemata Index
+        </span>
+      </div>
 
-      {/* Vertical Section Navigation */}
+      {/* Ornate Brass-Framed Velvet Navigation Menu with Sweeping Gilded Clock-Hand Pointer */}
       <nav aria-label="Guide sections" className="flex-1 overflow-y-auto py-1.5 px-2">
         <ul className="space-y-1">
           {NAV_ITEMS.map((item, idx) => {
@@ -186,27 +302,35 @@ export function ClockworkRightDock({
                   type="button"
                   onClick={() => handleNav(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`lr-touch-target w-full flex items-center gap-2 px-2.5 py-2 text-left transition-colors border-l-2 rounded-[2px] ${
+                  className={`lr-menu-item lr-touch-target w-full flex items-center gap-1.5 px-2 py-2 text-left ${
                     isActive
-                      ? 'border-[var(--accent-crimson)] bg-[var(--accent-brass-soft)] text-[var(--text-primary)]'
-                      : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] hover:border-[var(--border-brass)]'
+                      ? 'text-[var(--text-primary)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
+                  {/* Sweeping Gilded Clock-Hand Active Pointer (or Roman numeral index) */}
                   <span
                     aria-hidden="true"
-                    className={`font-display text-xs font-bold w-5 text-center shrink-0 ${
-                      isActive ? 'text-[var(--accent-crimson-strong)]' : 'text-[var(--accent-brass-strong)]'
-                    }`}
+                    className="w-6 flex items-center justify-center shrink-0"
                   >
-                    {roman}
+                    {isActive ? (
+                      <ClockHandPointerIcon className="lr-menu-pointer w-6 h-3.5" />
+                    ) : (
+                      <span className="font-display text-xs font-bold text-[var(--accent-brass-strong)] opacity-85">
+                        {roman}
+                      </span>
+                    )}
                   </span>
+
                   <Icon
-                    className={`w-3.5 h-3.5 shrink-0 ${
-                      isActive ? 'text-[var(--accent-brass-strong)]' : 'text-[var(--text-muted)]'
+                    className={`w-[18px] h-[18px] shrink-0 ${
+                      isActive
+                        ? 'text-[var(--accent-brass-strong)]'
+                        : 'text-[var(--text-secondary)]'
                     }`}
-                    aria-hidden="true"
                   />
-                  <span className="min-w-0 flex-1">
+
+                  <span className="min-w-0 flex-1 pl-0.5">
                     <span className="block text-[13px] font-semibold leading-tight truncate">
                       {item.label}
                     </span>
@@ -223,7 +347,7 @@ export function ClockworkRightDock({
 
       <div className="lr-divider px-3" aria-hidden="true" />
 
-      {/* Pinned Controls: Spoilers / Theme / Backup */}
+      {/* Pinned Controls: Spoilers / Eclipse-Alabaster Theme / Ark Vault Backup */}
       <div className="p-3 bg-[var(--bg-elevated)] space-y-2">
         <div className="grid grid-cols-2 gap-1.5">
           <button
@@ -234,21 +358,29 @@ export function ClockworkRightDock({
             title={spoilerSafe ? 'Spoiler-safe mode active' : 'Full spoilers shown'}
           >
             {spoilerSafe ? (
-              <EyeOff className="w-3.5 h-3.5 text-[var(--accent-brass-strong)] shrink-0" aria-hidden="true" />
+              <EyeOff
+                className="w-3.5 h-3.5 text-[var(--accent-brass-strong)] shrink-0"
+                aria-hidden="true"
+              />
             ) : (
-              <Eye className="w-3.5 h-3.5 text-[var(--accent-crimson-strong)] shrink-0" aria-hidden="true" />
+              <Eye
+                className="w-3.5 h-3.5 text-[var(--accent-crimson-strong)] shrink-0"
+                aria-hidden="true"
+              />
             )}
             <span>{spoilerSafe ? 'Safe' : 'Spoilers'}</span>
           </button>
 
           <button
             type="button"
-            aria-pressed={theme === 'light'}
-            onClick={() => updatePreferences({ theme: theme === 'dark' ? 'light' : 'dark' })}
+            aria-pressed={isLightTheme}
+            aria-label={isLightTheme ? 'Switch to Eclipse Night dark theme' : 'Switch to Alabaster Day light theme'}
+            onClick={() => updatePreferences({ theme: isLightTheme ? 'dark' : 'light' })}
             className="lr-touch-target inline-flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] font-clock font-bold uppercase tracking-wide lr-btn-ghost aria-pressed:border-[var(--accent-brass-strong)]"
+            title={isLightTheme ? 'Alabaster Day (Light) active — switch to Eclipse Night' : 'Eclipse Night (Dark) active — switch to Alabaster Day'}
           >
-            <Sun className="w-3.5 h-3.5 text-[var(--accent-brass-strong)] shrink-0" aria-hidden="true" />
-            <span>Light theme</span>
+            <EclipseThemeIcon isLight={isLightTheme} className="w-3.5 h-3.5 shrink-0" />
+            <span>{isLightTheme ? 'Alabaster' : 'Eclipse'}</span>
           </button>
         </div>
 
@@ -260,8 +392,8 @@ export function ClockworkRightDock({
           }}
           className="lr-touch-target w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-[11px] font-clock font-bold uppercase tracking-wider lr-btn-ghost"
         >
-          <Download className="w-3.5 h-3.5 text-[var(--accent-brass-strong)]" aria-hidden="true" />
-          <span>Backup &amp; Restore</span>
+          <ArkChestIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0" />
+          <span>Ark Vault Backup</span>
         </button>
       </div>
     </div>

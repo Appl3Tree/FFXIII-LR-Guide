@@ -1,9 +1,10 @@
-import { AlertTriangle, Search, Sparkles, X } from 'lucide-react';
+import { AlertTriangle, Search, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { CANVAS_OF_PRAYERS } from '../../data/canvasOfPrayers';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollElementIntoView } from '../../lib/spoiler';
 import type { LrRegion } from '../../types/guide';
+import { CanvasParchmentIcon, ChronostasisBoltIcon } from '../ui/GameIcons';
 import { LrCheckbox } from '../ui/LrCheckbox';
 import type { SimpleJumpRequest } from './SideQuestsView';
 
@@ -122,8 +123,9 @@ export function CanvasView({ jumpRequest }: CanvasViewProps) {
       <section className="lr-plate lr-boss-bar p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <span className="font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
-              Chocolina Noticeboard Tasks
+            <span className="inline-flex items-center gap-1.5 font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
+              <CanvasParchmentIcon className="w-4 h-4 shrink-0" />
+              <span>Chocolina Noticeboard Tasks</span>
             </span>
             <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)] mt-0.5">
               All 83 Canvas of Prayers
@@ -147,7 +149,7 @@ export function CanvasView({ jumpRequest }: CanvasViewProps) {
         <div className="grid md:grid-cols-2 gap-3">
           <div className="callout-brass p-3 space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-clock font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
-              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              <ChronostasisBoltIcon className="w-4 h-4 shrink-0" />
               <span>4 One-Time Ether Quests (EP Recovery)</span>
             </div>
             <div className="flex flex-wrap gap-1.5">

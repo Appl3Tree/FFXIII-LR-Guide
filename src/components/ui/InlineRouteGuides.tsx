@@ -1,6 +1,7 @@
-import { ChevronDown, Compass } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { cleanSpoilerText } from '../../lib/spoiler';
 import type { WalkthroughRouteGuide } from '../../types/guide';
+import { DoomsdayClockIcon } from './GameIcons';
 
 interface InlineRouteGuidesProps {
   guides?: WalkthroughRouteGuide[];
@@ -30,10 +31,7 @@ export function InlineRouteGuides({
           >
             <summary className="lr-touch-target cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-clock font-bold uppercase tracking-wider text-[var(--accent-brass-strong)] hover:bg-[var(--accent-brass-soft)] transition-colors">
               <span className="inline-flex items-center gap-2 min-w-0">
-                <Compass
-                  className="w-3.5 h-3.5 shrink-0 text-[var(--accent-brass-strong)]"
-                  aria-hidden="true"
-                />
+                <DoomsdayClockIcon className="w-4 h-4 shrink-0 text-[var(--accent-brass-strong)]" />
                 <span className="text-[var(--text-primary)] normal-case font-sans text-xs sm:text-sm font-semibold tracking-normal">
                   {safeTitle}
                 </span>

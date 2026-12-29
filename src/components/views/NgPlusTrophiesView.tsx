@@ -1,4 +1,4 @@
-import { Check, Search, Sparkles, Trophy, Wrench, X } from 'lucide-react';
+import { Check, Search, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { LR_ACHIEVEMENTS, LR_ACHIEVEMENT_OVERVIEW } from '../../data/achievements';
 import { CHRONOSTASIS_AND_DIFFICULTY_GUIDE } from '../../data/dayMeta';
@@ -7,6 +7,11 @@ import { PS3_PLATINUM_ID } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollElementIntoView } from '../../lib/spoiler';
 import type { GuidePlatform, LrAchievementEntry } from '../../types/guide';
+import {
+  ArkChestIcon,
+  ChronostasisBoltIcon,
+  HardModeCrownIcon,
+} from '../ui/GameIcons';
 import { LrCheckbox } from '../ui/LrCheckbox';
 import { SpoilerText } from '../ui/SpoilerText';
 import type { SimpleJumpRequest } from './SideQuestsView';
@@ -136,8 +141,11 @@ export function NgPlusTrophiesView({ jumpRequest }: NgPlusTrophiesViewProps) {
       <section className="lr-plate lr-boss-bar p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
-            <span className="font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
-              {platform === 'ps3' ? 'Trophy & NG+ Planner' : 'Achievement & NG+ Planner'}
+            <span className="inline-flex items-center gap-1.5 font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
+              <HardModeCrownIcon className="w-4 h-4 shrink-0" />
+              <span>
+                {platform === 'ps3' ? 'Trophy & NG+ Planner' : 'Achievement & NG+ Planner'}
+              </span>
             </span>
             <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)]">
               {platform === 'ps3'
@@ -208,10 +216,7 @@ export function NgPlusTrophiesView({ jumpRequest }: NgPlusTrophiesViewProps) {
         </div>
 
         <div className="callout-brass p-3.5 text-xs text-[var(--text-primary)] flex items-start gap-2">
-          <Sparkles
-            className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0 mt-0.5"
-            aria-hidden="true"
-          />
+          <ChronostasisBoltIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0 mt-0.5" />
           <p className="leading-relaxed">{LR_ACHIEVEMENT_OVERVIEW.summary}</p>
         </div>
       </section>
@@ -355,7 +360,7 @@ export function NgPlusTrophiesView({ jumpRequest }: NgPlusTrophiesViewProps) {
       {/* 6 NG+ Forge & Craftsman Speed-Cleanup Reference */}
       <section className="lr-plate p-4 sm:p-5 space-y-4">
         <div className="flex items-center gap-2">
-          <Wrench className="w-4 h-4 text-[var(--accent-brass-strong)]" aria-hidden="true" />
+          <ArkChestIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0" />
           <h3 className="text-lg font-display font-bold text-[var(--text-primary)]">
             Fastest Easy-Mode NG+ Cleanup (The 6 NG+ Achievements)
           </h3>
@@ -388,7 +393,7 @@ export function NgPlusTrophiesView({ jumpRequest }: NgPlusTrophiesViewProps) {
       {/* NG+ Carry-Over & Reset Reference */}
       <section className="lr-plate p-4 sm:p-5 space-y-4">
         <div className="flex items-center gap-2">
-          <Trophy className="w-4 h-4 text-[var(--accent-brass-strong)]" aria-hidden="true" />
+          <HardModeCrownIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0" />
           <h3 className="text-lg font-display font-bold text-[var(--text-primary)]">
             New Game+ Carry-Over &amp; Clear-Save Unlocks
           </h3>

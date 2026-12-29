@@ -1,13 +1,5 @@
-import {
-  AlertTriangle,
-  ArrowRight,
-  Bookmark,
-  Check,
-  Clock,
-  ShieldAlert,
-  Sparkles,
-} from 'lucide-react';
-import { useId, useMemo, useRef, useState } from 'react';
+import { AlertTriangle, ArrowRight, Bookmark, Check } from 'lucide-react';
+import { type ComponentType, useId, useMemo, useRef, useState } from 'react';
 import {
   BESTIARY_TOTAL_COUNT,
   CHRONOSTASIS_AND_DIFFICULTY_GUIDE,
@@ -20,6 +12,17 @@ import { cleanSpoilerText } from '../../lib/spoiler';
 import { parseRouteBookmark } from '../../lib/storage';
 import type { ActiveView, GuidePlatform } from '../../types/guide';
 import { DayHorizonBanner } from '../svg/DayHorizonBanner';
+import { GameEmblem } from '../ui/GameEmblem';
+import {
+  CanvasParchmentIcon,
+  ChronostasisBoltIcon,
+  DoomsdayClockIcon,
+  type GameIconProps,
+  HardModeCrownIcon,
+  LastOneSkullCrystalIcon,
+  LibraEyeIcon,
+  SoulSeedOrbIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { handleTabListKeyDown } from './tabListNav';
@@ -212,36 +215,42 @@ export function ClockworkHubView({
     value: string;
     sub: string;
     view: ActiveView;
+    icon: ComponentType<GameIconProps>;
   }[] = [
     {
       label: 'Schedule',
       value: `${summary.scheduleDone}/${summary.scheduleTotal}`,
       sub: 'Day 0–14 blocks',
       view: 'schedule',
+      icon: ChronostasisBoltIcon,
     },
     {
       label: 'Side Quests',
       value: `${summary.sideQuestsDone}/${summary.sideQuestsTotal}`,
       sub: '64 NG1 · 65 NG+',
       view: 'sidequests',
+      icon: SoulSeedOrbIcon,
     },
     {
       label: 'Canvas',
       value: `${summary.canvasDone}/${summary.canvasTotal}`,
       sub: '4 Ether · 3 Roads',
       view: 'canvas',
+      icon: CanvasParchmentIcon,
     },
     {
       label: 'Last Ones',
       value: `${summary.lastOnesDone}/${summary.lastOnesTotal}`,
       sub: '28 Lair · 3 Final',
       view: 'lastones',
+      icon: LastOneSkullCrystalIcon,
     },
     {
       label: 'Bestiary',
       value: `${BESTIARY_TOTAL_COUNT} Foes`,
       sub: 'Stagger & Drops',
       view: 'bestiary',
+      icon: LibraEyeIcon,
     },
     {
       label: platform === 'ps3' ? 'Trophies' : 'Achievements',
@@ -251,12 +260,23 @@ export function ClockworkHubView({
           : `${summary.achievementsDone}/${summary.achievementsTotal}`,
       sub: '0 Hard Required',
       view: 'trophies',
+      icon: HardModeCrownIcon,
     },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Asymmetric Hero + Edition Plate */}
+      {/* Open, Borderless Ark Horizon Main-Menu Title Lockup */}
+      <GameEmblem
+        activeDay={dayEntry.day}
+        dayCode={dayEntry.dayCode}
+        overallPercent={summary.overallPercent}
+        scheduleDone={summary.scheduleDone}
+        scheduleTotal={summary.scheduleTotal}
+        onContinueDay={() => onJumpToSchedule(dayEntry.day)}
+      />
+
+      {/* Active Day Route + Edition Plate */}
       <section className="grid xl:grid-cols-[minmax(0,1.6fr)_minmax(260px,1fr)] gap-4">
         {/* Active Day Hero */}
         <div className="lr-plate lr-boss-bar flex flex-col overflow-hidden">
@@ -382,7 +402,7 @@ export function ClockworkHubView({
 
           <div className="callout-brass p-3 text-xs text-[var(--text-secondary)] space-y-1">
             <div className="font-clock font-bold uppercase tracking-wider text-[var(--accent-brass-strong)] flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              <ChronostasisBoltIcon className="w-4 h-4 shrink-0" />
               <span>Easy Mode 100% Rule</span>
             </div>
             <p>
@@ -396,24 +416,30 @@ export function ClockworkHubView({
       {/* 6-Cell Completion Bar */}
       <section aria-label="Category completion summary">
         <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5">
-          {completionCells.map((cell) => (
-            <button
-              key={cell.label}
-              type="button"
-              onClick={() => onNavigateView(cell.view)}
-              className="lr-plate-subtle border-[var(--border-control)] p-3 text-left hover:border-[var(--accent-brass)] transition-colors group"
-            >
-              <div className="text-[10px] font-clock font-bold uppercase tracking-[0.08em] text-[var(--text-muted)] group-hover:text-[var(--accent-brass-strong)]">
-                {cell.label}
-              </div>
-              <div className="text-lg font-clock font-bold text-[var(--text-primary)] mt-1">
-                {cell.value}
-              </div>
-              <div className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
-                {cell.sub}
-              </div>
-            </button>
-          ))}
+          {completionCells.map((cell) => {
+            const CellIcon = cell.icon;
+            return (
+              <button
+                key={cell.label}
+                type="button"
+                onClick={() => onNavigateView(cell.view)}
+                className="lr-plate-subtle border-[var(--border-control)] p-3 text-left hover:border-[var(--accent-brass)] transition-colors group"
+              >
+                <div className="flex items-center justify-between gap-1.5">
+                  <span className="text-[10px] font-clock font-bold uppercase tracking-[0.08em] text-[var(--text-muted)] group-hover:text-[var(--accent-brass-strong)] truncate">
+                    {cell.label}
+                  </span>
+                  <CellIcon className="w-4 h-4 shrink-0 text-[var(--accent-brass-strong)]" />
+                </div>
+                <div className="text-lg font-clock font-bold text-[var(--text-primary)] mt-1">
+                  {cell.value}
+                </div>
+                <div className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
+                  {cell.sub}
+                </div>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -492,7 +518,7 @@ export function ClockworkHubView({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-crimson-strong)]">
-              <ShieldAlert className="w-4 h-4" aria-hidden="true" />
+              <LastOneSkullCrystalIcon className="w-4 h-4 shrink-0" />
               <span>Critical Cutoff Watch</span>
             </div>
             <h3 className="text-xl font-display font-bold text-[var(--text-primary)]">
@@ -569,7 +595,7 @@ export function ClockworkHubView({
       <section className="lr-plate p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[var(--accent-brass-strong)]" aria-hidden="true" />
+            <DoomsdayClockIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0" />
             <h3 className="text-lg font-display font-bold text-[var(--text-primary)]">
               Chronostasis, EP &amp; Difficulty Primer
             </h3>

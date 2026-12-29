@@ -137,6 +137,79 @@ function ViewLoadingFallback({ label }: { label: string }) {
   );
 }
 
+interface OrbitalClockNavProps {
+  activeView: ActiveView;
+  activeDay: number;
+  spoilerSafe: boolean;
+  compact?: boolean;
+  onJumpDay: (day: number) => void;
+}
+
+function OrbitalClockNav({
+  activeView,
+  activeDay,
+  spoilerSafe,
+  compact = false,
+  onJumpDay,
+}: OrbitalClockNavProps) {
+  return (
+    <nav
+      aria-label={compact ? 'Compact Doomsday 13-Day Orbital Clock Bar' : 'Doomsday 13-Day Orbital Clock Bar'}
+      className={
+        compact
+          ? 'max-w-[1480px] mx-auto px-2 sm:px-4 py-1 flex items-center justify-between gap-0.5'
+          : 'hidden xl:flex items-center gap-0.5 px-2 pt-1.5 pb-1 lr-orbital-clock-bar mx-auto shrink-0'
+      }
+    >
+      <span
+        aria-hidden="true"
+        className={`font-clock text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)] pr-1.5 border-r border-[var(--border-subtle)] shrink-0 ${
+          compact ? 'hidden sm:inline-block' : 'mr-1'
+        }`}
+      >
+        XIII
+      </span>
+      {DAY_META.map((d) => {
+        const isSelected = activeView === 'schedule' && activeDay === d.day;
+        const isFocusDay = activeDay === d.day;
+        const roman = getDayRoman(d.day);
+        const isThirteenth = d.day === 13;
+        return (
+          <button
+            key={d.day}
+            type="button"
+            onClick={() => onJumpDay(d.day)}
+            aria-label={`Jump to Day ${d.day}`}
+            aria-current={isSelected ? 'true' : undefined}
+            title={`${d.dayCode} (${roman}): ${spoilerSafe ? d.safeTitle : d.realTitle}`}
+            className={`lr-orbital-tick shrink-0 ${
+              compact ? 'flex-1 sm:flex-initial min-w-0 sm:min-w-[26px] px-0.5 sm:px-1.5 py-1 text-[10px] sm:text-[11px]' : 'min-w-[26px] px-1.5 py-0.5 text-[11px]'
+            } font-display font-bold tracking-[0.02em] sm:tracking-[0.04em] ${
+              isSelected
+                ? 'bg-[var(--accent-brass)] text-[var(--accent-brass-ink)]'
+                : isFocusDay
+                  ? 'bg-[var(--accent-brass-soft)] text-[var(--accent-brass-strong)] border border-[var(--border-brass)]'
+                  : isThirteenth
+                    ? 'text-[var(--accent-crimson-strong)] hover:bg-[var(--accent-crimson-soft)]'
+                    : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            {roman}
+            {d.hasCutoff && (
+              <span
+                aria-hidden="true"
+                className={`absolute top-0.5 right-0.5 rotate-45 bg-[var(--accent-crimson)] ${
+                  compact ? 'w-1 h-1' : 'w-1.5 h-1.5'
+                }`}
+              />
+            )}
+          </button>
+        );
+      })}
+    </nav>
+  );
+}
+
 export default function App() {
   const { state, user, firebaseEnabled, syncStatus, conflict, updatePreferences } =
     useGuideProgress();
@@ -452,9 +525,9 @@ export default function App() {
           Skip to main guide content
         </a>
 
-        {/* Sticky Cathedral Clockwork Header Ribbon */}
+        {/* Sticky LR Ark Doomsday Clockwork Header Chrome */}
         <header className="sticky top-0 z-30 lr-header-chrome">
-          <div className="max-w-[1480px] mx-auto px-3 sm:px-4 min-h-[62px] flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 sm:gap-x-3 gap-y-1 py-1 sm:py-0">
+          <div className="max-w-[1480px] mx-auto px-3 sm:px-4 min-h-[58px] xl:min-h-[64px] flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 sm:gap-x-3 gap-y-1 py-1 sm:py-0">
             {/* Engraved Hub Back-Link (top bar on <sm mobile, inline left on sm+) */}
             <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto border-b sm:border-b-0 border-[var(--border-subtle)] pb-1 sm:pb-0 shrink-0">
               <a
@@ -470,77 +543,49 @@ export default function App() {
                 className="hidden sm:inline-block w-px h-7 bg-[var(--border-brass)] opacity-60 shrink-0"
               />
 
-              <span className="sm:hidden lr-seal lr-seal-brass">
-                Day {getDayRoman(activeDay)} · D{activeDay}
+              <span className="sm:hidden lr-day-readout-pill">
+                <span className="text-[var(--accent-brass-strong)]">
+                  Day {getDayRoman(activeDay)}
+                </span>
+                <span aria-hidden="true" className="opacity-50">·</span>
+                <span>D{activeDay}</span>
               </span>
             </div>
 
-            {/* Crest + Single Semantic H1 (visible across every viewport 390px..1440px+) */}
-            <h1 className="m-0 leading-none min-w-0 shrink">
-              <button
-                type="button"
-                onClick={() => handleNavigateView('hub')}
-                className="inline-flex items-center gap-2 sm:gap-2.5 text-left group py-1 max-w-full"
-              >
-                <DoomsdayClockCrest activeDay={activeDay} size={36} className="shrink-0" />
-                <span className="min-w-0">
-                  <span className="block font-display text-base sm:text-[17px] font-bold tracking-[0.03em] sm:tracking-[0.04em] text-[var(--text-primary)] group-hover:text-[var(--accent-brass-strong)] leading-tight truncate">
-                    LIGHTNING RETURNS
-                  </span>
-                  <span className="block font-clock text-[10px] font-semibold uppercase tracking-[0.11em] text-[var(--accent-brass-strong)] leading-tight truncate">
-                    FFXIII · 100% Guide
-                  </span>
-                </span>
-              </button>
-            </h1>
-
-            {/* 13-Day Roman Clockwork Ribbon 0, I–XIV (xl+) */}
-            <nav
-              aria-label="13-Day Clock Ribbon"
-              className="hidden xl:flex items-center gap-0.5 px-1.5 pt-1.5 pb-1 lr-clock-ribbon mx-auto shrink-0"
-            >
-              {DAY_META.map((d) => {
-                const isSelected = activeView === 'schedule' && activeDay === d.day;
-                const isFocusDay = activeDay === d.day;
-                const roman = getDayRoman(d.day);
+            {/* Brand Crest (Hub renders monumental H1 in GameEmblem; sub-views own H1 here) */}
+            <div className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0 shrink py-1">
+              <DoomsdayClockCrest activeDay={activeDay} size={36} className="shrink-0" />
+              {(() => {
+                const BrandTag = activeView === 'hub' ? 'div' : 'h1';
                 return (
-                  <button
-                    key={d.day}
-                    type="button"
-                    onClick={() => handleJumpToSchedule(d.day)}
-                    aria-label={`Jump to Day ${d.day}`}
-                    aria-current={isSelected ? 'true' : undefined}
-                    title={`${d.dayCode} (${roman}): ${spoilerSafe ? d.safeTitle : d.realTitle}`}
-                    className={`relative min-w-[26px] px-1.5 py-0.5 text-[11px] font-display font-bold tracking-[0.04em] rounded-[2px] transition-colors ${
-                      isSelected
-                        ? 'bg-[var(--accent-brass)] text-[var(--accent-brass-ink)]'
-                        : isFocusDay
-                          ? 'bg-[var(--accent-brass-soft)] text-[var(--accent-brass-strong)] border border-[var(--border-brass)]'
-                          : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
-                    }`}
-                  >
-                    {roman}
-                    {d.hasCutoff && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rotate-45 bg-[var(--accent-crimson)]"
-                      />
-                    )}
-                  </button>
+                  <BrandTag className="m-0 leading-none min-w-0">
+                    <button
+                      type="button"
+                      onClick={() => handleNavigateView('hub')}
+                      className="min-w-0 text-left group max-w-full"
+                    >
+                      <span className="block font-display text-base sm:text-[17px] font-bold tracking-[0.04em] text-[var(--text-primary)] group-hover:text-[var(--accent-brass-strong)] leading-tight truncate">
+                        LIGHTNING RETURNS
+                      </span>
+                      <span className="block font-clock text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--accent-brass-strong)] leading-tight truncate">
+                        FFXIII · {activeView === 'hub' ? '100% Guide' : VIEW_LABELS[activeView]}
+                      </span>
+                    </button>
+                  </BrandTag>
                 );
-              })}
-            </nav>
+              })()}
+            </div>
 
-            {/* Right Controls: Compact Day Pill (<xl), Search, Save & Sync, Drawer (<lg) */}
+            {/* Compact Top Doomsday 13-Day Roman-Numeral (0 · I–XIII · XIV) Orbital Clock Bar (xl+) */}
+            <OrbitalClockNav
+              activeView={activeView}
+              activeDay={activeDay}
+              spoilerSafe={spoilerSafe}
+              onJumpDay={handleJumpToSchedule}
+            />
+
+            {/* Right Controls: Search, Save & Sync, Drawer (<lg) */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => handleJumpToSchedule(activeDay)}
-                className="hidden sm:inline-flex xl:hidden items-center lr-touch-target px-2.5 py-1.5 text-[11px] font-clock font-bold uppercase tracking-wider lr-btn-ghost text-[var(--accent-brass-strong)]"
-                title="Open active day schedule"
-              >
-                Day {getDayRoman(activeDay)}
-              </button>
 
               <button
                 type="button"
@@ -590,14 +635,25 @@ export default function App() {
                 type="button"
                 aria-expanded={drawerOpen}
                 aria-controls="celestial-drawer"
-                aria-label="Open Celestial Index menu"
+                aria-label="Open Schemata & Celestial Index menu"
                 onClick={() => setDrawerOpen(true)}
                 className="lg:hidden lr-touch-target inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-clock font-bold uppercase tracking-wider lr-btn-active"
               >
                 <PanelRightOpen className="w-4 h-4" aria-hidden="true" />
-                <span className="hidden sm:inline">Index</span>
+                <span className="hidden sm:inline">Menu</span>
               </button>
             </div>
+          </div>
+
+          {/* Compact Scrollable Doomsday 13-Day Roman-Numeral Orbital Strip (<xl viewports) */}
+          <div className="xl:hidden border-t border-[var(--menu-hairline)] bg-[var(--bg-inset)]">
+            <OrbitalClockNav
+              activeView={activeView}
+              activeDay={activeDay}
+              spoilerSafe={spoilerSafe}
+              compact
+              onJumpDay={handleJumpToSchedule}
+            />
           </div>
         </header>
 
