@@ -33,8 +33,8 @@ export interface UniqueOneSpawnEntry {
  * Complete catalog of all 31 Omega (Ω) Last One species.
  * Floors 1–28 appear in the Ultimate Lair (Day 13 Extra Day);
  * Arcangeli Ω, Chimera Ω, and Sugriva Ω are exclusive to the Final Day (Day 14).
- * Normal & Omega HP reflect base Normal Difficulty values (Days 1–6 baseline; Final Day
- * exclusives reflect base Final Day stats before Day 14 scaling).
+ * Normal & Omega HP reflect Normal Difficulty values (Days 1–6 baseline for standard field
+ * species; Final Day exclusives show live Day 14 ×5.0 HP alongside Day 13 ×3.0 & unscaled base).
  */
 export const LAST_ONES: LastOneEntry[] = [
   {
@@ -410,10 +410,10 @@ export const LAST_ONES: LastOneEntry[] = [
     extinctionCount: 30,
     lairFloor: null,
     finalDayOnly: true,
-    normalHp: '20,000 (base Final Day)',
-    omegaHp: '45,000 (base Final Day)',
+    normalHp: '100,000 (D14 ×5.0; D13 ×3.0: 60,000; base: 20,000)',
+    omegaHp: '225,000 (D14 ×5.0; D13 ×3.0: 135,000; base: 45,000)',
     omegaDrop: 'Forsaken Tie (Arm); Elementa, Gold Malistone (Hard: Scarletite / Soul Smeltwater)',
-    notes: 'Final Day exclusive — appears in the Final Day sanctuary halls. Halves all elements and Physical; stagger with elemental spells while casting. Required for NG+ Last One Standing.',
+    notes: 'Farm Arcangeli to Rare with Fang; Arcangeli Ω cannot appear while she is present. After she leaves and you clear Judgment, return to its first encounter room to finish the hunt. Cast while it is casting to build stagger and bring Preta Hood and Defaith against Wings of Judgment.',
     spoilerSafeName: 'Arcangeli Ω (Final Day Exclusive)',
   },
   {
@@ -425,10 +425,10 @@ export const LAST_ONES: LastOneEntry[] = [
     extinctionCount: 15,
     lairFloor: null,
     finalDayOnly: true,
-    normalHp: '180,000 (base Final Day)',
-    omegaHp: '900,000 (base Final Day)',
+    normalHp: '900,000 (D14 ×5.0; D13 ×3.0: 540,000; base: 180,000)',
+    omegaHp: '4,500,000 (D14 ×5.0; D13 ×3.0: 2,700,000; base: 900,000)',
     omegaDrop: 'Thunderstorm Droplet (Head); Firaga, Platinum Malistone (Hard: Orichalc / Demonic Forgefire)',
-    notes: 'Final Day exclusive — spawns only in the Four Trials chamber (exact extinction count is 15, not 30!). Absorbs Lightning and Wind; stagger with Ice/physical while casting. Required for NG+ Last One Standing.',
+    notes: 'Only the scripted Temple of Light fight and the third wave of Salvation appear before the Four Trials are clear. Return to Salvation’s final encounter room afterward to reach 15 kills and find Chimera Ω. Use Ice and physical strikes until the heads that absorb Lightning and Wind are severed.',
     spoilerSafeName: 'Chimera Ω (Final Day Trials Exclusive)',
   },
   {
@@ -440,10 +440,10 @@ export const LAST_ONES: LastOneEntry[] = [
     extinctionCount: 30,
     lairFloor: null,
     finalDayOnly: true,
-    normalHp: '35,000 (Neela/Wendigo: 20,000)',
-    omegaHp: '105,000 (base Final Day)',
+    normalHp: '175,000 (D14 ×5.0; D13 ×3.0: 105,000; base: 35,000)',
+    omegaHp: '525,000 (D14 ×5.0; D13 ×3.0: 315,000; base: 105,000)',
     omegaDrop: 'Coldflame Droplet (Head); Ruinga, Gold Malistone (Hard: Scarletite / Holy Forgefire)',
-    notes: 'Final Day exclusive — Neela, Wendigo, and Sugriva share ONE combined 30-kill pool producing only Sugriva Ω. Stagger with Fire/Ice or attacks while charging. Required for NG+ Last One Standing.',
+    notes: 'Neela, Wendigo, and Sugriva share 30 kills. Farm to Rare with Fang, then hunt in Atonement’s first encounter room after she leaves and the trial is clear. Only Sugriva has an Ω. Use Fire or Ice on Sugriva, Ice on Neela, and Fire on Wendigo.',
     spoilerSafeName: 'Sugriva Ω (Final Day Exclusive)',
   },
 ];
@@ -512,8 +512,8 @@ export const NON_EXTINGUISHABLE_SPECIES: NonExtinguishableSpeciesEntry[] = [
     id: 'ne-set',
     species: 'Set',
     region: 'Final Day',
-    normalHp: '36,000 (base Final Day)',
-    notes: 'Final Day sanctuary counterpart to Anubys; drops Heavy Slash, Blitz, and Executioner’s Axe.',
+    normalHp: '180,000 (Day 14 ×5.0; Day 13 ×3.0: 108,000; base: 36,000)',
+    notes: 'Final Day sanctuary counterpart to Anubys (infinite EP farm at 0.50 EP each); drops Heavy Slash, Blitz, and Executioner’s Axe.',
   },
   {
     id: 'ne-flanitor',

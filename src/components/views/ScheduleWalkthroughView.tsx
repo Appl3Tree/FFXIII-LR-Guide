@@ -260,11 +260,7 @@ function InlineEnemyIntelCard({
   const hasTelegraphs = Boolean(enemy.bossTelegraphs && enemy.bossTelegraphs.length > 0);
 
   return (
-    <div
-      className={`mt-2.5 lr-plate p-3.5 space-y-3 ${
-        enemy.isBoss || enemy.isSuperboss ? 'lr-boss-bar' : ''
-      }`}
-    >
+    <div className="mt-2.5 lr-plate p-3.5 space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -601,7 +597,7 @@ function InlineLastOneCard({
   const linkedBestiary = lo.bestiaryId ? ENEMY_BY_ID.get(lo.bestiaryId) : undefined;
 
   return (
-    <div className="mt-2.5 lr-plate lr-boss-bar p-3.5 space-y-2.5">
+    <div className="mt-2.5 lr-plate p-3.5 space-y-2.5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -690,14 +686,14 @@ function InlineUniqueSpawnCard({
   const safeName = uq.spoilerSafeName ?? cleanSpoilerText(uq.name, true);
 
   return (
-    <div className="mt-2.5 lr-plate lr-boss-bar p-3.5 space-y-2.5">
+    <div className="mt-2.5 lr-plate p-3.5 space-y-2.5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="lr-seal lr-seal-brass">Unique Encounter</span>
             <span className="lr-seal">{uq.region}</span>
             {uq.requiredForLastOneStanding && (
-              <span className="lr-seal lr-seal-crimson">Required: Last One Standing</span>
+              <span className="lr-seal lr-seal-brass">Required: Last One Standing</span>
             )}
           </div>
           <h4 className="text-base font-display font-bold text-[var(--text-primary)]">
@@ -1226,9 +1222,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                 id={block.id}
                 data-done={checked ? 'true' : 'false'}
                 data-urgent={isUrgent ? 'true' : 'false'}
-                className={`lr-anchor lr-hour-node lr-plate-subtle ${
-                  block.kind === 'boss' || block.kind === 'cutoff' ? 'lr-boss-bar' : ''
-                } ${checked ? 'opacity-80' : ''}`}
+                className={`lr-anchor lr-hour-node lr-plate-subtle ${checked ? 'opacity-80' : ''}`}
               >
                 <div className="p-4 space-y-3">
                   {/* Top engraved chronometer & seal bar */}

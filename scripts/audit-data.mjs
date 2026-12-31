@@ -216,6 +216,19 @@ check(
   'Tomb Raider garb MUST be flagged as included on PC (dlc-pc-included)',
 );
 
+const hardModeGarbs = garbs.filter((g) => g.availability === 'hard-mode');
+const hardModeChecklist = forgeRules.HARD_MODE_SHOP_GARBS;
+check(hardModeChecklist.length === 13, 'Hard Mode shop checklist must contain 13 garbs');
+checkIdParity('Hard Mode shop checklist', hardModeGarbs.map((g) => g.id), hardModeChecklist.map((row) => row.garbId));
+for (const row of hardModeChecklist) {
+  const garb = hardModeGarbs.find((g) => g.id === row.garbId);
+  check(garb?.name === row.garb && garb.region === row.region && garb.price === row.price,
+    `${row.garbId}: Hard Mode shop checklist does not match the Gear catalog`);
+}
+const trophyGarb = forgeRules.PALLAS_ATHENA_REWARD;
+check(garbs.some((garb) => garb.id === trophyGarb.garbId && garb.name === trophyGarb.garb && garb.availability !== 'hard-mode'),
+  'Pallas Athena must use the existing trophy reward garb ID, separate from Hard Mode shop garbs');
+
 // 7. Weapons, Shields, Accessories, Items & Shops unique IDs + non-empty catalogs
 const weaponIds = checkUniqueIds('Weapons', gear.LR_WEAPONS);
 const shieldIds = checkUniqueIds('Shields', gear.LR_SHIELDS);

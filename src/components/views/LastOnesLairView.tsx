@@ -116,7 +116,7 @@ export function LastOnesLairView({
   return (
     <div className="space-y-6">
       {/* Header & Collapsible Ultimate Lair Schematic */}
-      <section className="lr-plate lr-boss-bar p-4 sm:p-5 space-y-4">
+      <section className="lr-plate p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <span className="inline-flex items-center gap-1.5 font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-crimson-strong)]">
@@ -509,7 +509,7 @@ export function LastOnesLairView({
                       </span>
                     </div>
                     {uq.requiredForLastOneStanding && (
-                      <span className="lr-seal lr-seal-crimson">
+                      <span className="lr-seal lr-seal-brass">
                         Req. for Last One Standing
                       </span>
                     )}

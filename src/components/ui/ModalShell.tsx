@@ -109,7 +109,7 @@ export function ModalShell({
         aria-labelledby={titleId}
         aria-describedby={subtitle ? subtitleId : undefined}
         tabIndex={-1}
-        className={`w-full ${maxWidthClass} lr-plate lr-boss-bar my-auto max-h-[90vh] flex flex-col shadow-2xl`}
+        className={`w-full ${maxWidthClass} lr-plate my-auto max-h-[90vh] flex flex-col shadow-2xl`}
       >
         <div className="flex items-start justify-between gap-3 px-4 py-3.5 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
           <div className="min-w-0">

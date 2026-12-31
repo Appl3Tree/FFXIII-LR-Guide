@@ -148,6 +148,22 @@ const ponrText = walkthrough.CHRONOSTASIS_AND_DIFFICULTY_GUIDE.pointOfNoReturn.j
 cues('PONR Guide', ponrText, /06:00/, /Door of Creation/i, /Four Trials/i, /Ultima Weapon/i, /Arcangeli/i, /Chimera/i, /Sugriva/i);
 cues('Day 13 cutoffWarning', dayByNum.get(13)?.cutoffWarning ?? '', /06:00/, /POINT OF NO RETURN/i);
 cues('Day 14 cutoffWarning & blocks', dayText(14), /Door of Creation/i, /Four Trials/i, /Ultima Weapon/i, /Ultima Shield/i, /Arcangeli/i, /Chimera/i, /Sugriva/i);
+const finalBlocks = dayByNum.get(14)?.blocks ?? [];
+const trialsIndex = finalBlocks.findIndex((block) => block.checkIds?.includes('ach-lr-14'));
+const finaleIndex = finalBlocks.findIndex((block) => block.checkIds?.includes('ach-lr-07'));
+for (const lastOne of lastOnes.LAST_ONES.filter((lo) => lo.finalDayOnly)) {
+  const huntIndex = finalBlocks.findIndex((block) => block.checkIds?.includes(lastOne.id));
+  check(trialsIndex >= 0 && huntIndex >= trialsIndex && huntIndex < finaleIndex,
+    `${lastOne.omegaName} must be scheduled with or after the trials and before the finale`);
+}
+const luxerionClearIndex = walkthrough.DAYS_WALKTHROUGH.findIndex((day) =>
+  day.blocks.some((block) => block.checkIds?.includes('ach-lr-03')),
+);
+const treasuredBallIndex = walkthrough.DAYS_WALKTHROUGH.findIndex((day) =>
+  day.blocks.some((block) => block.checkIds?.includes('sq-10')),
+);
+check(luxerionClearIndex >= 0 && treasuredBallIndex > luxerionClearIndex,
+  'Treasured Ball must be scheduled in a daytime stop after the overnight MQ 1-5 clear');
 
 // 8. Additional critical missable/mechanical guards:
 //    - Day-scaled bosses cutoffs (Snow+ Day 6, Noel+ Day 7, Parandus Day 7 480k)

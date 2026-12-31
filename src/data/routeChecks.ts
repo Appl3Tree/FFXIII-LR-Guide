@@ -20,6 +20,10 @@ const CHECKS_BY_BLOCK: Readonly<Record<string, Readonly<Record<string, string>>>
   'day02-02': {
     'pick-canopus-feeds': 'Starter feeds — Sarala’s Gysahl Greens, innkeeper’s Fuzzy Sheep Milk, Hunter Chief’s Chocobull',
   },
+  'day02-03': {
+    'acc-guard-glove': 'Guard Glove sphere — Pilgrim’s Passage, in the alley east of South Station by Gem',
+    'acc-runic-ring': 'Runic Ring sphere — Old Theater, on the ledge northeast of the hotel',
+  },
   'day02-04': {
     'acc-zirconia-brooch': 'Zirconia Brooch sphere — Forsaken Graveyard',
     'acc-stormbane-choker': 'Stormbane Choker sphere — Forsaken Graveyard',
@@ -37,8 +41,6 @@ const CHECKS_BY_BLOCK: Readonly<Record<string, Readonly<Record<string, string>>>
   'day04-01': {
     'garb-05': 'Black Mage — Day 4 Ark cube',
     'garb-06': 'White Mage — Day 4 Ark cube',
-    'acc-guard-glove': 'Guard Glove sphere — Pilgrim’s Passage, Luxerion',
-    'acc-runic-ring': 'Runic Ring sphere — Old Theater, Luxerion',
   },
   'day04-02': {
     'pick-industrial-id-card': 'ID Card — Warehouse District, past the two Skeletons',
@@ -63,7 +65,7 @@ const CHECKS_BY_BLOCK: Readonly<Record<string, Readonly<Record<string, string>>>
     'acc-frostbane-choker': 'Frostbane Choker sphere — palace Switch Room #3',
     'pick-prophecy-aspiration': 'Prophecy of Aspiration — east of the Ice Door',
     'pick-serahs-pendant': 'Serah’s Pendant — unlock the ice-corridor cell and defeat its two guards',
-    'acc-ghostly-hood': 'Ghostly Hood — claim after the Yusnaan patron battle',
+    'acc-ghostly-hood': 'Ghostly Hood — red drop on the floor after the Yusnaan patron battle',
   },
   'day05-01': {
     'pick-ark-esunada': 'Esunada — Day 5 Ark cube',
@@ -73,6 +75,9 @@ const CHECKS_BY_BLOCK: Readonly<Record<string, Readonly<Record<string, string>>>
     'shd-infidel': 'Infidel — Jagd Forge, Days 1–5 (2,600 Gil)',
     'shd-renegade': 'Renegade — Jagd Forge, Days 1–5 (36,000 Gil)',
   },
+  'day05-03': {
+    'acc-white-strap': 'White Strap sphere — Temple Ruins Chamber of Plenilune: Lower Level (east timed-door room north of Earth Eater)',
+  },
   'day06-01': {
     'pick-ark-bronze-malistones': '5 Bronze Malistones — Day 6 Ark cube',
     'pick-tablet-colossi': 'Shrine Tablet — Grave of the Colossi',
@@ -81,9 +86,7 @@ const CHECKS_BY_BLOCK: Readonly<Record<string, Readonly<Record<string, string>>>
     'acc-pretty-orb': 'Pretty Orb sphere — Atomos’s Sands shrine antechamber',
     'acc-pain-dampener': 'Pain Dampener sphere — Dry Floodlands shrine main chamber',
     'pick-cruxes-sacred-grove': 'Pilgrim’s Cruxes — side rooms off Sacred Grove',
-    'acc-collector-catalog': 'Collector Catalog sphere — past the Gurangatch near the Gallery of Creation',
-    'wpn-demon-claw': 'Demon Claw — drop from the Golden Chamber’s upper west wall',
-    'acc-white-strap': 'White Strap sphere — Temple Ruins, third floor',
+    'acc-collector-catalog': 'Collector Catalog sphere — upper Golden Chamber entrance past the Walk of Peace Gurangatch',
   },
   'day06-02': {
     'acc-preta-hood': 'Preta Hood — claim after the Dead Dunes shrine battle',
@@ -126,13 +129,14 @@ const CHECKS_BY_BLOCK: Readonly<Record<string, Readonly<Record<string, string>>>
   },
   'day10-01': {
     'pick-ark-decoy': 'Decoy — Day 10 Ark cube',
+    'wpn-demon-claw': 'Demon Claw spear — Ruffian Forge, Day 10+ (88,000 Gil)',
   },
   'day10-02': {
     'route-seed-elixir': 'Claim the Seedhunter’s Elixir (100 Soul Seeds sold in NG1 / 80 in NG+)',
   },
   'day11-01': {
     'garb-09': 'Martial Monk — Day 11 Ark cube',
-    'pick-quill-pen': 'Quill Pen — climb the Warehouse District crates in Luxerion',
+    'pick-quill-pen': 'Quill Pen — smash the breakable boxes in the stall beside the Old Town Marketplace Sorcery Shop',
   },
   'day12-01': {
     'pick-ark-quake': 'Quake — Day 12 Ark cube',
@@ -160,9 +164,9 @@ const CHECKS_BY_BLOCK: Readonly<Record<string, Readonly<Record<string, string>>>
     'pick-ark-silver-malistones': '5 Silver Malistones — Final Day Ark cube',
   },
   'day14-02': {
-    'acc-warriors-plume': 'Warrior’s Plume sphere — Final Day Sanctuary',
-    'pick-holy-revelations': 'Holy Revelations adornment sphere — Final Day Sanctuary',
-    'acc-samurais-comb': 'Samurai’s Comb sphere — Final Day Sanctuary',
+    'acc-warriors-plume': 'Warrior’s Plume sphere — Temple of Light, north at split #1',
+    'pick-holy-revelations': 'Holy Revelations (Key Item / Notes) sphere — Temple of Light, south at split #1 (past east branch)',
+    'acc-samurais-comb': 'Samurai’s Comb sphere — Temple of Light, south at split #2 before the scripted Chimera',
   },
   'day14-05': {
     'ngplus-hard-finale': 'Defeat Bhunivelze+ on Hard (Clear-Save NG+ with the Extra Day unlocked)',

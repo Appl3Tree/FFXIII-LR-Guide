@@ -327,7 +327,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
   return (
     <div className="space-y-5">
       {/* Header Plate */}
-      <section className="lr-plate lr-boss-bar p-4 sm:p-5 space-y-3">
+      <section className="lr-plate p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <span className="inline-flex items-center gap-1.5 font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
@@ -518,7 +518,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                     </div>
                     <div className="flex flex-wrap items-center gap-1">
                       {g.tags.includes('missable') && <RecoveryBadges />}
-                      <span className={`lr-seal ${!g.pcIncluded ? 'lr-seal-crimson' : ''}`}>
+                      <span className={`lr-seal ${!g.pcIncluded ? 'lr-seal-brass' : ''}`}>
                         {AVAILABILITY_LABELS[g.availability]}
                       </span>
                     </div>

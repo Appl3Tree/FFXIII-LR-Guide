@@ -33,6 +33,38 @@ export interface LrForgeUpgradeRules {
   };
 }
 
+export interface HardModeShopGarbEntry {
+  garbId: string;
+  vendor: string;
+  region: string;
+  garb: string;
+  price: string;
+  note?: string;
+}
+
+export const HARD_MODE_SHOP_GARBS: readonly HardModeShopGarbEntry[] = [
+  { garbId: 'garb-63', vendor: 'Rare Forge / Red Dragon Outfitters', region: 'Global', garb: 'Astral Lord', price: '500,000 Gil', note: 'Locks Tornado, Surge, Flare & Chill Lv.3' },
+  { garbId: 'garb-24', vendor: 'Fine Outfitters (Cathedral Plaza)', region: 'Final Day', garb: 'Lilitu', price: '200,000 Gil', note: 'Only before the 4 Sentries' },
+  { garbId: 'garb-16', vendor: 'Divine Protection Outfitters (North Station)', region: 'Luxerion', garb: 'Stone and Sand', price: '200,000 Gil', note: 'Locks Guard Lv.★' },
+  { garbId: 'garb-21', vendor: 'Outfitters Rouge (Clock Tower / 2nd Ave)', region: 'Luxerion', garb: 'Duelist', price: '100,000 Gil' },
+  { garbId: 'garb-27', vendor: 'Outfitters Marionette (Hawker’s Row)', region: 'Yusnaan', garb: 'Crimson Bloom', price: '200,000 Gil' },
+  { garbId: 'garb-28', vendor: 'Outfitters Marionette (Hawker’s Row)', region: 'Yusnaan', garb: 'Violet Twilight', price: '200,000 Gil' },
+  { garbId: 'garb-36', vendor: 'Hero’s Song Outfitters (Armor Alley)', region: 'Yusnaan', garb: 'Black Rose', price: '200,000 Gil' },
+  { garbId: 'garb-37', vendor: 'Hero’s Song Outfitters (Armor Alley)', region: 'Yusnaan', garb: 'Icy White', price: '200,000 Gil' },
+  { garbId: 'garb-32', vendor: 'Arty Outfitters (Augur’s Quarter)', region: 'Yusnaan', garb: 'Dark Orchid', price: '100,000 Gil' },
+  { garbId: 'garb-54', vendor: 'One Star Outfitters (Station)', region: 'Dead Dunes', garb: 'Sun and Bloom', price: '100,000 Gil' },
+  { garbId: 'garb-59', vendor: 'Bandit’s Best Outfitters (Ruffian)', region: 'Dead Dunes', garb: 'La Fouldre', price: '100,000 Gil' },
+  { garbId: 'garb-50', vendor: 'Mognay’s Fine Fancies (Moogle Village)', region: 'Wildlands', garb: "School's Out", price: '200,000 Gil', note: 'After Peace and Quiet, Kupo (19:00–07:00)' },
+  { garbId: 'garb-47', vendor: 'Bellweather Outfitters (Aryas Village)', region: 'Wildlands', garb: 'Helter Skelter', price: '100,000 Gil' },
+];
+
+export const PALLAS_ATHENA_REWARD = {
+  garbId: 'garb-90',
+  garb: 'Pallas Athena',
+  source: 'Rewards Barter Shop — Trophy Rewards submenu',
+  requirement: 'Unlock Eternal Light (PS3 Platinum) or all 42 Steam / Xbox / Windows Store Achievements',
+} as const;
+
 export const LR_FORGE_UPGRADE_RULES: LrForgeUpgradeRules = {
   unlockRequirement:
     'Weapon and Shield upgrading/downgrading at Forges unlocks exclusively from Playthrough 2 (New Game+) onward using a Game Clear save after defeating the Final Day Boss. Works on Easy, Normal, or Hard — ZERO achievements require Hard Mode.',

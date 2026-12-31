@@ -2,7 +2,11 @@ import { Check, Search, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { LR_ACHIEVEMENTS, LR_ACHIEVEMENT_OVERVIEW } from '../../data/achievements';
 import { CHRONOSTASIS_AND_DIFFICULTY_GUIDE } from '../../data/dayMeta';
-import { LR_FORGE_UPGRADE_RULES } from '../../data/forgeRules';
+import {
+  HARD_MODE_SHOP_GARBS,
+  LR_FORGE_UPGRADE_RULES,
+  PALLAS_ATHENA_REWARD,
+} from '../../data/forgeRules';
 import { PS3_PLATINUM_ID } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollElementIntoView } from '../../lib/spoiler';
@@ -139,7 +143,7 @@ export function NgPlusTrophiesView({ jumpRequest }: NgPlusTrophiesViewProps) {
   return (
     <div className="space-y-6">
       {/* Header & Platform Selector */}
-      <section className="lr-plate lr-boss-bar p-4 sm:p-5 space-y-4">
+      <section className="lr-plate p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <span className="inline-flex items-center gap-1.5 font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
@@ -434,6 +438,76 @@ export function NgPlusTrophiesView({ jumpRequest }: NgPlusTrophiesViewProps) {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      {/* Hard Mode Exclusive 13 Shop Garbs & Pallas Athena */}
+      <section className="lr-plate p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <HardModeCrownIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0" />
+            <h3 className="text-lg font-display font-bold text-[var(--text-primary)]">
+              13 Hard Mode Exclusive Shop Garbs &amp; {PALLAS_ATHENA_REWARD.garb}
+            </h3>
+          </div>
+          <span className="lr-seal lr-seal-brass">No trophy requires Hard Mode</span>
+        </div>
+
+        <p className="text-xs text-[var(--text-secondary)]">
+          Start Hard Mode from a Game Clear save to buy these garbs. Pallas Athena is a separate trophy reward, available on any difficulty.
+        </p>
+
+        <div className="overflow-x-auto lr-plate-inset">
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-[var(--border-subtle)] text-[11px] font-clock uppercase tracking-wider text-[var(--accent-brass-strong)]">
+              <tr>
+                <th className="py-2 px-3">Garb</th>
+                <th className="py-2 px-3">Region</th>
+                <th className="py-2 px-3">Vendor</th>
+                <th className="py-2 px-3">Price</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)] text-[var(--text-primary)]">
+              {HARD_MODE_SHOP_GARBS.map((item) => (
+                <tr key={item.garbId}>
+                  <td className="py-2 px-3 font-semibold">
+                    <LrCheckbox
+                      id={`chk-ngplus-${item.garbId}`}
+                      checked={isChecked(item.garbId)}
+                      onChange={() => toggleChecked(item.garbId)}
+                      label={
+                        <span>
+                          {item.garb}
+                          {item.note && (
+                            <span className="block font-normal text-[11px] text-[var(--text-secondary)]">
+                              {item.note}
+                            </span>
+                          )}
+                        </span>
+                      }
+                    />
+                  </td>
+                  <td className="py-2 px-3 text-[var(--text-secondary)]">{item.region}</td>
+                  <td className="py-2 px-3">{item.vendor}</td>
+                  <td className="py-2 px-3 font-clock text-[var(--accent-brass-strong)]">{item.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="callout-brass px-3 py-2 text-xs text-[var(--text-primary)]">
+          <LrCheckbox
+            id={`chk-ngplus-${PALLAS_ATHENA_REWARD.garbId}`}
+            checked={isChecked(PALLAS_ATHENA_REWARD.garbId)}
+            onChange={() => toggleChecked(PALLAS_ATHENA_REWARD.garbId)}
+            label={
+              <span>
+                <strong>{PALLAS_ATHENA_REWARD.garb}</strong> ({PALLAS_ATHENA_REWARD.source}):{' '}
+                {PALLAS_ATHENA_REWARD.requirement}.
+              </span>
+            }
+          />
         </div>
       </section>
     </div>

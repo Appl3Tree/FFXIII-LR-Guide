@@ -130,7 +130,7 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
   return (
     <div className="space-y-5">
       {/* Header & Collapsible HP Scaling Reference */}
-      <section className="lr-plate lr-boss-bar p-4 sm:p-5 space-y-3.5">
+      <section className="lr-plate p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <span className="inline-flex items-center gap-1.5 font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
@@ -310,9 +310,7 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
               <li
                 key={enemy.id}
                 id={enemy.id}
-                className={`lr-anchor lr-plate-subtle ${
-                  enemy.isBoss || enemy.isSuperboss ? 'lr-boss-bar' : ''
-                }`}
+                className="lr-anchor lr-plate-subtle"
               >
                 <div className="p-4 space-y-3">
                   {/* Top Header */}
@@ -321,18 +319,14 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
                           className={`lr-seal ${
-                            enemy.isSuperboss
-                              ? 'lr-seal-crimson'
-                              : enemy.isBoss
-                                ? 'lr-seal-brass'
-                                : ''
+                            enemy.isSuperboss || enemy.isBoss ? 'lr-seal-brass' : ''
                           }`}
                         >
                           {enemy.category}
                         </span>
                         <span className="lr-seal">{enemy.region}</span>
                         {enemy.isNgPlusHard && (
-                          <span className="lr-seal lr-seal-crimson">NG+ / Hard Variant</span>
+                          <span className="lr-seal lr-seal-brass">NG+ / Hard Variant</span>
                         )}
                       </div>
 
@@ -345,7 +339,7 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
                       </h3>
                     </div>
 
-                    <div className="text-right font-clock text-xs space-y-0.5">
+                    <div className="sm:text-right sm:max-w-md font-clock text-xs space-y-0.5">
                       <div className="font-bold text-[var(--text-primary)]">
                         HP: {enemy.baseHp}
                       </div>

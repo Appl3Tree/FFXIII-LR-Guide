@@ -118,7 +118,7 @@ export function SideQuestsView({ jumpRequest }: SideQuestsViewProps) {
   return (
     <div className="space-y-5">
       {/* Header Plate */}
-      <section className="lr-plate lr-boss-bar p-4 sm:p-5 space-y-4">
+      <section className="lr-plate p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <span className="inline-flex items-center gap-1.5 font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">

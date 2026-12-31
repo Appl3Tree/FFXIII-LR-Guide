@@ -66,10 +66,10 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         ],
         routeGuides: [
           {
-            title: "New Shop Stock & Recommended Buys — Hope's Ark EP Item Shop (Days 1–14)",
+            title: 'Ark EP Item Shop — Hope, then Mog on the Final Day',
             badge: 'EP Shop',
             summary:
-              'Speak with Hope inside the Ark on Days 1–14 to trade spare EP for recovery items before beaming down. Prioritize saving EP for Chronostasis early, and spend surplus EP on Ark mornings only when capped or prepping for superbosses.',
+              'Speak with Hope in the Ark to trade EP for recovery items before beaming down. Mog takes over on the Final Day. Save EP for Chronostasis early; spend surplus when capped or preparing for a superboss.',
             sections: [
               {
                 heading: 'Days 1–5 Opening Stock (1 EP Each)',
@@ -119,6 +119,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         tactics: [
           'Do not leave North Station Plaza until Whither Faith is turned in.',
           'Check the Innkeeper, Outfitter, papers on the central plaza ground, scaffold guards, and Holmes on the NW side for fast clues.',
+          'While questioning the guards, climb the east scaffolding and jump north onto the ledge for Fighter’s Emblem (+15% STR).',
         ],
         routeGuides: [
           {
@@ -157,7 +158,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'Where Are You, Holmes? (Day 1 Exclusive)',
         kind: 'cutoff',
         details:
-          'Approach Thornton inside North Station right after turning in Whither Faith, locate Holmes by the NW hotel gate in the plaza, and walk him back to Thornton before 06:00. Also check Luxerion’s Canvas of Prayers board (accept Revenge Is Sweet, Gift of Gratitude, Inventive Seamstress).',
+          'After turning in Whither Faith, speak to Thornton outside in North Station Plaza, north of the scattered papers by the station ramp. Find Holmes near the gate northwest of the inn, walk slowly back to Thornton, and finish before 06:00. Check the Canvas of Prayers board for Revenge Is Sweet, Gift of Gratitude, and Inventive Seamstress.',
         checkIds: ['sq-02'],
         missable: true,
         linkedQuestId: 'sq-02',
@@ -183,10 +184,10 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: "The Things She's Lost, Soul Seeds & Early Luxerion Errands",
         kind: 'side',
         details:
-          'Buy Nocturne (1,250 Gil, North Station Outfitter) once shops open, then grab the Green Carbuncle Doll atop Old Town boxes (NEVER give Dolce the Red Doll!) for The Things She’s Lost (sq-03). Speak with Baird in the Arcade for Soul Seeds (sq-08), buy Starlit Spice in the Warren for Stuck in a Gem (sq-17), and accept Born from Chaos (sq-07; save the Zomok fight for later). Optional Day 1 monorail hop: grab Passion Rouge (1,250 Gil, Dead Dunes Station — Deprotect/Deshell Lv.2) and Quiet Guardian (1,250 Gil, Yusnaan Armor Alley — mandatory 100% immunity tank garb, also scheduled on Day 4).',
+          'Buy Nocturne (1,250 Gil, North Station Outfitter), then grab the Green Carbuncle Doll atop Old Town boxes for The Things She’s Lost (sq-03). Never give Dolce the red doll. In the Marketplace, you can also smash the boxes in the stall beside the Sorcery Shop to pick up the Quill Pen early for Buried Passion. Speak with Baird in the Arcade for Soul Seeds (sq-08) and accept Born from Chaos (sq-07); save the Zomok fight for later.',
         tactics: [
           'Collect Soul Seeds whenever you spot a Chaos Infusion — they count toward the 50/100 milestones and fund early Gil.',
-          'Hold Niblet Hairballs and Tattered Leather for Luxerion Canvas quests.',
+          'Save 2 Niblet Hairballs for tomorrow’s Stuck in a Gem, in addition to the Hairballs and Tattered Leather needed for the Canvas.',
         ],
         routeGuides: [{
           title: 'Recommended Buys — Day 1 Outfitter Detours',
@@ -198,7 +199,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
             ],
           }],
         }],
-        checkIds: ['sq-03', 'sq-08', 'sq-17'],
+        checkIds: ['sq-03', 'sq-08'],
         missable: true,
         linkedQuestId: 'sq-03',
       },
@@ -237,6 +238,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         details:
           'Visit Canopus Farms, defeat the weakened Chocobo Eater in the City of Ruins (MQ 3-1), and feed the Angel of Valhalla to 120 points to unlock Lv. 1 Riding (Saving an Angel, sq-44; free starter feeds in Canopus Farms + Mystical Meal from sq-50 clear it fast). Immediately start A Father’s Request (sq-37) and plant Gysahl Greens (6h grow time), clear The Right Stuff (sq-50), Fuzzy Search (sq-40, 06:00–18:00), Chocobo Cheer (sq-42 — unlocks wild Yeul’s Flowers), and Round ’Em Up (sq-41, 3h after Fuzzy Search).',
         tactics: [
+          'Hop over the north fence of Canopus Farms to open the Imp’s Crest (+15% MAG) sphere before heading northeast to the City of Ruins.',
           'Harvest Dayring Blossoms and Chocoborels while running daytime errands for Wildlands Canvas quests.',
           'Use Chronostasis when chasing sheep or running between Canopus, Jagd, and Aryas to keep plenty of daylight.',
         ],
@@ -324,7 +326,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: "The Angel's Tears (Visit 1/4) & Daytime Code Clues",
         kind: 'side',
         details:
-          'Return to Luxerion between 16:00 and 21:00 to buy Luka’s first bottle (10 Gil) for The Angel’s Tears (sq-11 — Visit 1 of 4). Read all 3 daytime wall cipher numbers for MQ 1-3 (Commercial District reversed-L dead end, Back Alleys / The Centrum stairs — NOT North Station! — and South Station west wall beside the Canvas board/phone booth), then grab Talbot’s rooftop ball for Treasured Ball (sq-10, 10:00–20:00) once MQ 1-4 opens.',
+          'Return to Luxerion between 16:00 and 21:00 for Luka’s first bottle (10 Gil, sq-11). Read the three daytime wall ciphers, collect Guard Glove and Runic Ring on the way through town, and start Stuck in a Gem (sq-17) with Gem in the alley east of South Station. Bring two spare Niblet Hairballs to the midnight stop.',
         routeGuides: [
           {
             title: 'MQ 1-3: Find the Code — Exact 4-Digit Wall Cipher Locations',
@@ -339,14 +341,26 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
                   'Commercial District (Wharf of the Faithful / Warehouse District entry): Walk under the lower green gate marker into a dead end shaped like a reversed "L" and inspect the glowing digit on the wall.',
                   'Back Alleys (The Centrum): Go southwest from #1 into the Avenue, turn left through the arcade pass to the Back Alleys, climb the stairs, turn right between the houses, and inspect the glowing digit on the stairs at the end of the passage.',
                   'South Station: Inspect the west wall right beside the Canvas of Prayers notice board and public phone booth.',
-                  'The Warren — Wall of Wealth (00:00–06:00): Enter behind the Rusted Gate northwest of Old Town after midnight and inspect the wall near Lumina and the Oracle Drive.',
-                  'Turn-In (00:00–06:00): Answer the phone booth at the Forsaken Graveyard gate and speak the 4-digit code to enter Sinner’s Corner (MQ 1-4). (Refusing or failing triggers a cultist fight to bypass collecting digits.)',
+                  'The Warren — Wall of Wealth (00:00–06:00): Enter through the Rusted Gate on the east side of Old Town’s Marketplace at midnight. Inspect the wall near Lumina and the Oracle Drive.',
+                  'Turn-In (00:00–06:00): Answer the phone booth at the Forsaken Graveyard gate and enter the four digits to open the route to Sinner’s Corner (MQ 1-4).',
                 ],
               },
             ],
           },
+          {
+            title: 'Luxerion field spheres before the graveyard',
+            summary: 'These spheres are accessible after MQ 1-2. Pick them up on Day 2 while the Warren gate is still closed.',
+            sections: [{
+              steps: [
+                'Gallery Steps: Jump onto the low platform near the steps for Magician’s Token (+15% MAG).',
+                '2nd Avenue: Check the dead end behind the restaurant near South Station for Guard Lv.2.',
+                'Pilgrim’s Passage: From the Clock Tower, go east, then south, and loop west toward South Station. Take the little south spur where Gem waits (15:00–03:00) and open the Guard Glove sphere (+10% physical resistance).',
+                'Old Theater: From the hotel, go northeast and jump up to the elevated sphere for Runic Ring (+10% magic resistance).',
+                'Old Town Marketplace: Check behind the counter of an empty stall for Sparkstrike Lv.2. If you missed the Quill Pen on Day 1, smash the boxes in the stall beside the Sorcery Shop now.',
+              ],
+            }],
+          },
         ],
-        checkIds: ['sq-10'],
         missable: true,
         linkedQuestId: 'sq-11',
       },
@@ -358,10 +372,34 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'MQ 1-3 Find the Code & MQ 1-4 Midnight Graveyard Rites',
         kind: 'main',
         details:
-          'Enter The Warren through the Rusted Gate NW of Old Town at 00:00 to inspect the 4th cipher digit on the Wall of Wealth near Lumina and the Oracle Drive, answer the Forsaken Graveyard gate phone booth (00:00–06:00) to enter Sinner’s Corner, and push through the Graveyard to the northwest ritual site to complete MQ 1-4 and obtain the Crest of Etro.',
-        tactics: [
-          'Pick up the Graveyard treasure spheres while avoiding or staggering Dreadnoughts with Ice spells.',
+          'Enter The Warren at midnight for the last wall cipher and exchange the Hairballs with Rubrio for Starlit Spice while you’re there. Deliver it to Ronan on your way through the Marketplace. Enter the four digits at the graveyard phone booth before 06:00, cross Sinner’s Corner to the ceremony, and take the Crest of Etro by the monument.',
+        routeGuides: [
+          {
+            title: 'MQ 1-3 / 1-4 — Rusted Gate → Sinner’s Corner → Monument',
+            sections: [{
+              ordered: true,
+              steps: [
+                'From Old Town Marketplace, enter the Rusted Gate at 00:00–06:00. Turn left immediately in Mangled Hill for Thundara Lv.2, then continue down the ramps and into the east alley at the Wall of Wealth to read the final digit.',
+                'Return to the phone booth outside Forsaken Graveyard. Answer the call and enter all four digits. Take the open gate into Sinner’s Corner.',
+                'Follow the path through Sinner’s Corner. Open the Stormbane Choker sphere (+50% Wind resistance), then the Zirconia Brooch sphere (+10% HP) further along. Avoid the Dreadnought and Zomok if you need to conserve items for the boss.',
+                'Continue northwest to the ritual monument. After the scene, check to Lightning’s right at the base of the monument for the Crest of Etro. Exit back through the graveyard. Keep the crest for the locked gate in The Warren on Day 3.',
+              ],
+            }],
+          },
+          {
+            title: 'Stuck in a Gem — midnight exchange and delivery',
+            summary: 'Start with Gem in Pilgrim’s Passage before 03:00. Keep two Niblet Hairballs on hand.',
+            sections: [{
+              ordered: true,
+              steps: [
+                'In The Warren (00:00–06:00), head to the bottom of the zigzag ramps at the Wall of Joy. Give the seated man in the straw hat, Rubrio, 2× Niblet Hairball to receive Starlit Spice. No gil is needed.',
+                'Save outside the gate, then find Ronan, the cat-eared boy at the Old Town Marketplace stalls. Approach from North Station, draw the cats away up the slope to the higher part of Old Town, then drop down next to Ronan and hand him the spice. Do not return to Gem.',
+                'If a cat steals the spice, reload or go back to Rubrio for a replacement. A theft does not fail the quest.',
+              ],
+            }],
+          },
         ],
+        checkIds: ['sq-17'],
       },
     ],
   },
@@ -415,7 +453,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'MQ 1-5: Hunter in Light and Shadow (Luxerion Hunter Boss)',
         kind: 'boss',
         details:
-          'Return to Luxerion’s Warren after midnight with the Crest of Etro, chase the Shadow Hunter across the rooftops, and defeat Noel Kreiss (320,000 HP Normal on Days 1–6). Grants +1 Max EP, Shadow Hunter weapon on the ground, and The Hope of a Promise.',
+          'Return to The Warren after midnight with the Crest of Etro, cross the Trench rooftops, and defeat Noel Kreiss (320,000 HP Normal on Days 1–6). Pick up the red sparkle for Shadow Hunter before retracing the route out. This clears MQ 1-5, grants +1 Max EP, and unlocks Treasured Ball and the next-day phone chase.',
         tactics: [
           'Weak to Lightning (150%); resists Wind (50%). Bring Thunder/Thundara + Deprotect/Imperil.',
           'Perfect Guard his combos and especially Meteor Javelin (below 50% HP after Blessing of Shadows) — getting launched locks out guarding.',
@@ -428,6 +466,29 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           stagger: 'Perfect Guard combos or counter-hit immediately after his attacks',
           warning: 'Meteor Javelin (<50% HP after Blessing of Shadows) — launches & locks out guarding if missed!',
         },
+        routeGuides: [
+          {
+            title: 'MQ 1-5 — Wall of Joy gate and the Trench rooftops',
+            sections: [{
+              ordered: true,
+              steps: [
+                'Enter The Warren from 00:00–06:00. Walk to the hooded guard and locked gate at the north end of the Wall of Joy. Show the Crest of Etro to get into the Trench. If you missed the crest, return to the monument or fight the guard to recover one.',
+                'After the scene, follow the rooftops and jump over the gaps. At the second ledge marked by a blinking red light, drop to the street; the west dead end by the bus contains Thorn of Protection.',
+                'Climb back to the rooftops, cross the next gap, and drop by the truck to check the dead end behind it for Battleaxe of the Believer. The Fanatics here can also drop Sickle of the Faithful and Deprotect/Deshell; fight them before you finish the chapter if collecting their weapon.',
+                'Climb back up and follow the last stretch to the boss marker. Save before approaching. After the fight, pick up the weapon from the red sparkle on the floor (Shadow Hunter, or Endless Paradox on Day 7+).',
+              ],
+            }],
+          },
+          {
+            title: '3-Schema boss loadout — Noel',
+            summary: 'Open with the debuffs, switch to Lightning spells, then use physical attacks to build the second Stagger. Keep the guard schema’s ATB for Meteor Javelin.',
+            sections: [
+              { heading: 'Stagger · Electronica', steps: ['Devil’s Daughter + Prytwen; Imp’s Crest (Canopus Farms) + Runic Ring.', 'Thunder+ (locked), Thundara, Imperil, Light Guard.'] },
+              { heading: 'Guard & debuff · Passion Rouge', steps: ['Crimson Blitz + Night Lotus; Stormbane Choker + Guard Glove.', 'Deprotect and Deshell (locked), Guard Lv.2, Blizzard.'] },
+              { heading: 'Burst · Nocturne', steps: ['Liberator + Juno Sospita; Fighter’s Emblem + Thorn of Protection.', 'Attack (locked), Sparkstrike, Light Slash, Blitz (or Beat Down if it has dropped). An Enthunder Potion from Canopus Farms boosts the physical follow-up.'] },
+            ],
+          },
+        ],
         checkIds: ['ach-lr-03'],
         linkedEnemyId: 'enemy-noel',
       },
@@ -455,7 +516,10 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'Daytime Luxerion Sweep, 24h Phone Chase & Multi-Day Visits',
         kind: 'side',
         details:
-          'Grab White Mage & Black Mage in the Ark. Answer the ringing North Station Plaza phone booth to start The Girl Who Cried Wolf (sq-16; available all day immediately after MQ 1-5 — you must answer each subsequent call within 24 in-game hours of the previous call) and complete Stops 1–4 before leaving for Yusnaan! Clear Suspicious Spheres (sq-06, 08:00–17:00), Like Clockwork (sq-04, 08:00–18:00), Faster Than Lightning (sq-09, 10:00–15:00 — save before racing!), Buried Passion Visit 1/3 (sq-15, 10:00–19:00), and Dying Wish (sq-05, Emporium 11:00–17:00). Start The Avid Reader (sq-13 — talk to Ranulph, then Mitka in the Commercial District 05:00–01:00) & Voices from the Grave (sq-20), and complete The Angel’s Tears Visit 2/4 (sq-11, 16:00–21:00, 50 Gil).',
+          'Grab White Mage & Black Mage in the Ark. Start The Girl Who Cried Wolf (sq-16) at the ringing North Station Plaza booth the day after MQ 1-5 and answer stops 1–4 before leaving for Yusnaan. After 10:00, see Talbot on 1st Avenue for Treasured Ball (sq-10), unlocked by last night’s MQ 1-5 clear. Clear Suspicious Spheres (sq-06, 08:00–17:00), Like Clockwork (sq-04, 08:00–18:00), Faster Than Lightning (sq-09, 10:00–15:00; save first), Buried Passion visit 1/3 (sq-15, 10:00–19:00), and Dying Wish (sq-05, Emporium 11:00–17:00). Start The Avid Reader (sq-13: Ranulph, then Mitka 05:00–01:00) and Voices from the Grave (sq-20; 00:00–04:00, done on Day 8), and see Luka for The Angel’s Tears visit 2/4 (sq-11, 16:00–21:00, 50 Gil).',
+        tactics: [
+          'Treasured Ball (10:00–20:00): From Talbot, head north up the steps and jump the low stone railing onto the raised platform. Pick up the glowing Rubber Ball and take it back to him.',
+        ],
         routeGuides: [
           {
             title: 'The Girl Who Cried Wolf (sq-16) — Exact 5-Stop Phone Booth Order',
@@ -477,7 +541,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
             ],
           },
         ],
-        checkIds: ['sq-16', 'sq-06', 'sq-04', 'sq-09', 'sq-05'],
+        checkIds: ['sq-16', 'sq-06', 'sq-04', 'sq-09', 'sq-10', 'sq-05'],
         missable: true,
         linkedQuestId: 'sq-16',
       },
@@ -597,7 +661,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'MQ 2-3: A Solitary Patron (Yusnaan Patron Boss)',
         kind: 'boss',
         details:
-          'Speak to Director Sarzhak wearing Midnight Mauve as default Schema (02:45–03:00 cue or time-skip) to trigger the Song of the Savior show and receive Femme Fatale. Navigate Snow’s Palace switches and the Ice-Corridor detour for Serah’s Pendant, then defeat Snow Villiers (320k Easy / 400k Normal / 1.4M Hard on Days 1–5; scales to Snow+ 700k Normal on Day 6 and Snow++ 1.0M Normal on Day 10!). Grants +1 Max EP, Ghostly Hood, and Hope at the Edge of Despair.',
+          'Speak to Director Sarzhak wearing Midnight Mauve as default Schema (02:45–03:00 cue or time-skip) to trigger the Song of the Savior show and receive Femme Fatale. Navigate the palace switches and ice corridor, then defeat Snow Villiers (320k Easy / 400k Normal / 1.4M Hard on Days 1–5; Snow+ on Day 6 and Snow++ on Day 10). After the fight and scene, pick up Ghostly Hood from the red sparkle on the floor of the Patron’s chamber before leaving. The accessory drops from every version of this boss.',
         tactics: [
           'Weak to Fire (150%); resists Ice (10%). Equip Fira / Flamestrike, Frostbane Choker (looted in Switch Room #3), and Black Mage or Midnight Mauve.',
           'READ HIS STANCES: Chaos Charge = attack aggressively for double stagger; Recast = counters magic (use PHYSICAL only); Riposte = counters physical (use MAGIC only).',
@@ -629,8 +693,18 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
                   'Friendly Guard & Ice Door: Hop over the crates past the guard shop (restock Potions/Phoenix Downs if needed), climb upstairs to hit the sealed Ice Door, and grab Prophecy of Aspiration to the east.',
                   'Ice-Corridor Detour (Serah’s Pendant): Head west past the Ice Door and north up the ladder past the cage into the switch room → climb the center ladder and follow the upper perimeter to press the switch → drop down, defeat 2× Anubys guarding the door, claim Serah’s Pendant inside the cell, and drop down the nearby shaft.',
                   'Boss Door: Head east/south over the crates and back up the ladder past the guard shop to the Ice Door — save, equip Fire + Frostbane Choker, and open the door for Snow Villiers.',
+                  'After victory, collect Ghostly Hood from the red sparkle on the floor. Combine it with Quiet Guardian and the Day 2 Guard Glove for 100% resistance to ordinary physical damage. Reserve this schema for defense; the basic hood reduces STR and MAG by 100%.',
                 ],
               },
+            ],
+          },
+          {
+            title: '3-Schema boss loadout — Snow',
+            summary: 'Use Fire during Chaos Charge and Riposte, physical strikes during Recast, and switch to Quiet Guardian to guard the attacks between openings.',
+            sections: [
+              { heading: 'Fire stagger · Black Mage', steps: ['Devil’s Daughter + Prytwen; Magician’s Token + Runic Ring.', 'Rapid Fire and Quick Freeze (locked; skip Freeze here), Fira or Fire, and Deshell.'] },
+              { heading: 'Physical · Vengeance', steps: ['Shadow Hunter + Juno Sospita; Fighter’s Emblem + Thorn of Protection.', 'Beat Down (locked), Flamestrike Lv.2 from the palace, Light Slash, Blitz. Use the Beat Down finale to trigger the spear’s Jump on the ground.'] },
+              { heading: 'Guard · Quiet Guardian', steps: ['Liberator + Night Lotus; Frostbane Choker + Guard Glove.', 'Heavy Guard (locked), Deprotect, Imperil, Defaith. Do not equip Ghostly Hood yet; it is the victory pickup.'] },
             ],
           },
         ],
@@ -662,6 +736,9 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         kind: 'cutoff',
         details:
           'Grab Esunada from the Ark. Report to Diviner II in Yusnaan before 17:59 and turn in 3 Desert Flames (do NOT sell them to the Augur’s Quarter merchant; wait to kill Niblet Ω until after clearing Luxerion’s Trapped Canvas quest!). Clear Family Food (sq-30), Play It for Me (sq-32, 11:00–19:00), Songless Diva (sq-23, 11:00–19:00), Friends Forever (sq-29, 11:00–03:00), Stolen Things (sq-24, 12:00–03:00), and start A Testing Proposition (sq-26) plus grab Unfired Firework (cop-19) & Rebuilding (cop-20).',
+        tactics: [
+          'Optional: At Banquet of the Lord, take the stairs to the restaurant balcony and spend 6 EP on the Locket Pendant sphere. Its extra physical combo finale helps Beat Down / Jump, but it cuts maximum HP by 66%.',
+        ],
         checkIds: ['sq-30', 'sq-32', 'sq-23', 'sq-29', 'sq-24', 'cop-19', 'cop-20'],
         missable: true,
         linkedQuestId: 'sq-28',
@@ -698,10 +775,40 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'MQ 4-3: Where the Clavis Lies (Temple Ruins Timed Doors)',
         kind: 'main',
         details:
-          'Enter the Temple Ruins near Giant’s Hand with Fang and navigate down to the Sacred Gate. Remember that Temple Ruins timed doors swap every in-game hour (Red doors open on ODD hours, Blue doors open on EVEN hours).',
+          'Enter the Temple Ruins at Giant’s Hand with Fang, pick up White Strap in the lower Chamber of Plenilune, then activate the Sacred Gate waystone and inspect the sealed gate to finish MQ 4-3. Timed gates swap which passages are open on the hour; a blue clock above a gate means it is open now, red means closed.',
         tactics: [
-          'Slash Skeletons on the field to start stockpiling Yellowed Skulls (28 needed for Pride and Greed I–III) and collect 25 Dead Man’s Teeth.',
+          'Slash Skeleton statues for Yellowed Skulls (28 for Pride and Greed I–III) and collect 25 Dead Man’s Teeth from the fights. Keep time moving until the gate you need opens; use Chronostasis once it does.',
         ],
+        routeGuides: [{
+          title: 'MQ 4-3 — Giant’s Hand to Sacred Gate, including timed-door loot',
+          sections: [
+            {
+              heading: 'Path of Ashes → Chamber of Dusk → Path of Ruin',
+              ordered: true,
+              steps: [
+                'From the east side of Giant’s Sandbox, descend to the beach and enter the ruins at Giant’s Hand. Speak to the bandit by the bars, follow Path of Ashes, and activate the Chamber of Dusk Cactuar waystone.',
+                'Go south for Guard’s Cravat (+20% physical resistance) before descending the ladder or floor opening. On the lower level read the stone markers to add timed gates to the map. Take either the open south door or the east door that loops south; both meet at the east corridor to Path of Ruin.',
+              ],
+            },
+            {
+              heading: 'Plenilune — the clock affects side rooms, not the route to the switch',
+              ordered: true,
+              steps: [
+                'Upper Level: At an even hour, enter the southwest side rooms for Deprotect Lv.2 and Slow Lv.2. Check the northwest room next to the down shaft for Nacre Cameo. If one side gate is red, use the opposite-hour opening rather than holding Chronostasis. Return to the northern shaft and drop or climb down.',
+                'Lower Level: From the shaft take the central hallway south. On an odd hour, take the east timed door and turn north for White Strap (100% Fog resistance); the south end of this side passage has Warding Talisman beyond Earth Eater. On an even hour you can approach Warding Talisman from the other end without fighting Earth Eater, and the west timed side rooms lead back north to Deshell Lv.2.',
+                'Earth Eater is optional. If fighting it for the detour, block its bites, work on the first Stagger before casting Imperil or Poison, then use physical hits to extend the opening.',
+              ],
+            },
+            {
+              heading: 'Path of Vicissitude → Chamber of Flame → Sentry Row',
+              ordered: true,
+              steps: [
+                'Continue south in the main hall and turn west at the end. Examine the upright device marked with red glyphs to open the matching door. This is a switch, not an hourly gate.',
+                'Pass through Path of Vicissitude into Chamber of Flame and follow Fang through Sentry Row. Go north and then east into Chamber of Floods, activate the Cactuar waystone, and examine the Sacred Gate on the north side. No Pilgrim’s Crux is needed on this first route. The Crux shortcuts and Golden Chamber treasures come during MQ 4-4.',
+              ],
+            },
+          ],
+        }],
       },
     ],
   },
@@ -729,7 +836,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         details:
           'Grab Bronze Malistone ×5 in the Ark and browse the major Day 6 shop & Forge restock (Research Camp Ghostly Bloom, Yusnaan Kikuichimonji/Kusanagi, Jagd Magician’s Wand/Astromancer’s Scepter, Ruffian Femme Fatale, Hi-Potions, Sorcery Level Boost, Hope’s Ark Phoenix Wing & Reraise Potion, and Rare Merchant Vigilance). Collect the 3 Desert Shrine Tablets (Grave of the Colossi, Atomos’s Sands, Dry Floodlands), assemble Crux Body → Crux Tip → Crux Base into the Saint’s Crux across the 3 Temple Ruins Murals (MQ 4-4), and finish The Life of a Machine (sq-60; 3× Bhakti’s Oil). Accept What Rough Beast Slouches (sq-65), Skeletons in the Closet (sq-66), and Last One Standing (sq-59).',
         tactics: [
-          'Timed Temple Ruins doors swap hourly: Red doors open on ODD hours, Blue doors open on EVEN hours.',
+          'Timed Temple Ruins doors swap hourly: a blue clock means open now, red means closed. Check nearby stone slabs for map markers. Use Chronostasis after the passage you need opens.',
           'If doing Skeletons in the Closet (sq-66) with Fang before opening the Sacred Gate, make sure you ALREADY hold 25 Dead Man’s Teeth and 28 Yellowed Skulls (otherwise leave Skeleton Ω for Ultimate Lair Floor 20!).',
         ],
         routeGuides: [
@@ -753,7 +860,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
                 steps: [
                   'General Stores: Hi-Potion (480 Gil, replaces Potion) & Mega Remedy (980 Gil).',
                   'Hope’s Ark EP Shop: Adds Phoenix Wing (2 EP), Regen Potion (2 EP), and Reraise Potion (3 EP); Phoenix Down (1 EP) rotates out after Day 5.',
-                  'Rare Merchant (Red Dragon Outfitters): Starting Day 3 after your first Outfitter visit, spawns on an hourly 25% → 50% → 75% → 100% cycle across four regions with five spots each. Day 6 adds Vigilance (15,000 Gil) alongside Shadow Trooper (15,000 Gil). Try resting in one-hour increments at Poltae Inn, or use Chronostasis while searching nearby spots.',
+                  'Rare Merchant (Red Dragon Outfitters): Day 6 adds Vigilance (15,000 Gil) alongside Shadow Trooper (15,000 Gil). Try resting one hour at a time at Poltae Inn; the full list of search spots is at Day 9’s Roadworks stop.',
                   'Collector cutoff: Ruffian’s Liberator and Femme Fatale rotate out after Day 7; pick up the free Ark Liberator and the MQ 2-2 Femme Fatale instead. Research Camp’s Liberator / Salvation and the Wyvern Lance / Pendragon listings rotate out after Day 9. Other shops can carry different stock windows.',
                 ],
               },
@@ -779,7 +886,8 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
                 ordered: true,
                 steps: [
                   'Twilight Gallery → Crux Body: From Sacred Grove (where Bhakti stands north for sq-60), head south down the long hall (grab side-room Pilgrim’s Cruxes), hit the red device at the end to unlock the door you passed, then go north into Twilight Gallery and insert Tablet #1.',
-                  'Gallery of Creation → Crux Tip: Continue west through the red-marked door past the Gurangatch (Collector Catalog behind it), climb into the Golden Chamber (follow the upper west wall → drop for Demon Claw → dead-tree room south then east past the Earth Eater area → north to the Cactuar waystone → two rooms south to hit the eastern corridor switch → through the Pilgrim’s Crux door & teleport stone), then head east down Path of the Dead and take the RIGHT split to insert Tablet #2.',
+                  'Gallery of Creation → Crux Tip: From Twilight Gallery, return south to Sacred Grove and take the door the red device opened. In Walk of Peace defeat the west-side Gurangatch. Open Collector Catalog just inside the upper Golden Chamber before dropping down. In the Golden Chamber use the east ladder and upper perimeter to circle behind the bars, then climb down into the side room with Demon Claw (the Arm Accessory, not the spear). Continue to the dead-tree room, then south and east, then north to the Golden Chamber waystone (Thorn of Speed is in the chamber to its east).',
+                  'Golden Chamber → South Gate: Use the eastern red-glyph switch to reach Scorched Earth. On the Lower Level, step north through the timed door (odd hour) to spend 6 EP on the Dawn Gauntlets sphere (-20% EP cost — great for endgame bosses!). On the Upper Level find Nolan (What Rough Beast Slouches), the Golden Scarab, Sparrow Comb, and the passage to the South Gate shortcut. Spend one Pilgrim’s Crux to open the South Gate and activate its waystone, then follow Path of the Dead east and take the right branch to insert Tablet #2 for Crux Tip.',
                   'Gallery of Forgetfulness → Crux Base → Saint’s Crux: Warp back to Sacred Gate via the Cactuar waystone, enter the unlocked side door directly beside the sealed Sacred Gate, and insert Tablet #3 to automatically fuse Crux Body + Crux Tip + Crux Base into the Saint’s Crux.',
                 ],
               },
@@ -820,6 +928,15 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           stagger: 'Attack aggressively during Séance to shatter Protective Circle, then stagger again',
           warning: 'Breath of Rancor & Séance → Shadow Clan (Pain/Fog lockout — Perfect Guard!)',
         },
+        routeGuides: [{
+          title: '3-Schema boss loadout — Grendel / Parandus',
+          summary: 'Use Wind during Séance to break Protective Circle, then land debuffs and swap to physical burst. Preta Hood is on the floor after this fight, so use Runic Ring and guard for now.',
+          sections: [
+            { heading: 'Wind stagger · Woodland Walker', steps: ['Magician’s Wand + Ghostly Bloom (Day 6 Forges); Magician’s Token + White Strap from Plenilune.', 'Aero+ (locked), Aerora, Galestrike, Imperil. Use Imperil after the circle falls.'] },
+            { heading: 'Burst · Vengeance', steps: ['Shadow Hunter + Juno Sospita; Fighter’s Emblem + Thorn of Protection.', 'Beat Down (locked), Attack, Light Slash, Deprotect. Beat Down’s Jump finale is strongest once the barrier drops.'] },
+            { heading: 'Guard · Quiet Guardian', steps: ['Femme Fatale + Night Lotus; Spiritual Veil + Runic Ring.', 'Heavy Guard (locked), Defaith, Deshell, Mediguard. Guard Breath of Rancor and Shadow Clan through the full sequence.'] },
+          ],
+        }],
         checkIds: ['ach-lr-05'],
         linkedEnemyId: 'enemy-grendel',
       },
@@ -895,7 +1012,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'Poltae Arrival & MQ 3-3: Where Chaos Sleeps (Wildlands Temple Boss)',
         kind: 'boss',
         details:
-          'Grab Amazon Warrior in the Ark. Glide from Jagd Village across Rocky Crag to Poltae, speak with the Waiting Man (Killing Time, sq-56) and Professor Lathom (The Grail of Valhalla, sq-54), then enter the Temple of the Goddess (HP drains continuously inside; Chronostasis freezes disappearing platforms!). Defeat Caius Ballad (fixed 230,000 HP — never day-scales). Grants +1 Recovery Slot (+1 Max EP on NG+), Chaos’s Revenge weapon, and An Appetite for Chaos.',
+          'Grab Amazon Warrior in the Ark. Glide from Jagd Village across Rocky Crag to Poltae, start Killing Time and The Grail of Valhalla, and glide across the chasm to enter the Temple of the Goddess. HP drains inside. Follow the platforms back up from the Lower Level to Caius Ballad (fixed 230,000 HP on Normal). Pick up Chaos’s Revenge from the red sparkle on the floor after victory.',
         tactics: [
           'Commando Mode: Perfect Guard Megaflare opener and build stagger with PHYSICAL attacks.',
           'Ravager Mode: Build stagger with ELEMENTAL MAGIC. Watch for "Readying..." → "Gathering energy..." → "Ready!" before 3–4 top-tier spells.',
@@ -906,8 +1023,52 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           resistances: 'Veil blocks most status ailments',
           reward: 'Chaos’s Revenge (Quick Stagger 75%!) + 1 Recovery Item Slot (+1 Max EP on NG+)',
           stagger: 'Commando Mode: Physical hits · Ravager Mode: Elemental Magic',
-          warning: 'Opening Megaflare (Perfect Guard!) & 33% HP Body and Soul full recovery — burst in Overclock',
+          warning: 'Opening Megaflare (Perfect Guard!) & 33% HP Body and Soul — burst in Overclock',
         },
+        routeGuides: [
+          {
+            title: 'MQ 3-3 — Poltae and Temple of the Goddess floor route',
+            summary: 'Clear the chasm with Chocobo Glide (250 healing points). Inside, save before long jumps, use Chronostasis to keep summoned platforms from disappearing, and bring healing or Mediguard for the HP drain. Avoid Ectopudding pairs in connecting halls or bring Ice and fire resistance.',
+            sections: [
+              {
+                heading: 'Poltae → Closed Hall → War’s Cage (Lower Level)',
+                ordered: true,
+                steps: [
+                  'Speak to Professor Lathom for the Grail quest, then climb to the Waiting Man by the inn. Glide across the broken rooftops to complete Killing Time. Before climbing the ladder on the far side, check the dead end to its right for Beggar’s Beads. Climb up and cross the Bridge of Faith into the temple.',
+                  'Go up the stairs in the Closed Hall to trigger the fall. At the bottom, look behind the rubble in the northeast corner for Ruinga Lv.2, then climb the southwest rubble into the Hall of Avarice.',
+                  'Cross the first summoned platforms. Drop left to examine the north-wall plaque for the Goddess Glyphs, then climb back up to the Seeress. Ask her to summon the next platforms, cross west, and turn left for Firaga Lv.2 before taking the north passage.',
+                ],
+              },
+              {
+                heading: 'War’s Cage (Middle Level) → Hall of Rebirth',
+                ordered: true,
+                steps: [
+                  'Climb the southwest rubble and speak to the Seeress. Cross three platforms, climb into the small room ahead, and speak to her again. Drop between the second and third platforms of this set to reach Blizzaga Lv.2. Use the gold pole and climb back to the same Seeress to resummon them, then cross all the way to the corridor.',
+                  'Open Prophecy of Rebirth along the corridor. Fight or bypass the Aster Protoflorian in the next hall, climb the rubble behind it, and speak to the Seeress by the stone. Cross the short platform set to the west corridor and trigger the next scene. On the four-platform crossing, detour right for Thundaga Lv.2, then make for the east corridor.',
+                ],
+              },
+              {
+                heading: 'War’s Cage (Highest Level) → Hall of Memory → Altar',
+                ordered: true,
+                steps: [
+                  'Examine the northeast plaque for Chaos Glyphs. Climb the rubble toward the next Seeress. Before talking to her, drop down the nearby pole to the upper alcoves for Elementa Lv.2 and Tri-Point Coronet. Do not drop farther back down the tower.',
+                  'Backtrack to the Seeress and summon the platforms. Open Aeroga Lv.2 on the way to the west passage. This loops back into the Highest Level; speak to the next Seeress and cross three platforms to the pole and west corridor.',
+                  'In the Hall of Memory, deal with or bypass the Reaver. Speak to the Seeress on the rubble, jump to the southeast passage, then speak to the last one and cross to the north corridor. At the final junction, detour southwest for Element Lv.2; take the northeast path to the boss at the altar.',
+                  'Save and switch to your defensive schema before entering. After the fight, collect Chaos’s Revenge from the floor and retrace to Poltae; return both glyphs to Lathom for The Grail of Valhalla.',
+                ],
+              },
+            ],
+          },
+          {
+            title: '3-Schema boss loadout — Caius',
+            summary: 'Start in Quiet Guardian for Megaflare. Use physical attacks in Commando, elemental magic in Ravager, and Overclock as soon as you stagger him. Do not spend the opening trying to land debuffs through Veil.',
+            sections: [
+              { heading: 'Magic stagger · Black Mage', steps: ['Magician’s Wand + Ghostly Bloom; Imp’s Crest + White Strap.', 'Rapid Fire and Quick Freeze (locked), Thundara, Aerora. Alternate elements for the Ravager stagger.'] },
+              { heading: 'Physical burst · Soldier of Peace', steps: ['Shadow Hunter + Prytwen; Fighter’s Emblem + Thorn of Protection.', 'Shadowbind (locked), Heavy Slash (becomes Artemis’s Arrows), Light Slash, Galestrike. Vengeance with Beat Down also works if you have not finished The Hunter’s Challenge.'] },
+              { heading: 'Guard · Quiet Guardian', steps: ['Femme Fatale + Night Lotus; Preta Hood + Runic Ring for 100% ordinary magic resistance.', 'Heavy Guard (locked), Light Guard for timed blocks, Defaith, and Deprotect. Switch to Ghostly Hood + Guard Glove if the physical combos are your main problem.'] },
+            ],
+          },
+        ],
         checkIds: ['sq-56', 'ach-lr-06'],
         linkedEnemyId: 'enemy-caius',
       },
@@ -1060,8 +1221,17 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
               {
                 heading: 'Rare Merchant (Red Dragon Outfitters) Hourly Spawn Rule & Full Stock',
                 steps: [
-                  'Spawn Rule (Day 3+, after visiting ≥1 Outfitter): Rolls every in-game hour on a 25% → 50% → 75% → 100% probability cycle (guaranteed every 4 hours) across 4 regions × 5 spots (5% per spot / 25% per region — e.g., Luxerion South Station/Seedhunter plaza, Yusnaan Hawker’s Row, Wildlands Poltae Inn, Dead Dunes Station). Fast trick: rest 1 hour at a time at Poltae Inn or freeze time with Chronostasis while checking plazas.',
-                  'Stock: Shadow Trooper (15,000 Gil), Vigilance (Day 6+, 15,000 Gil), Carnaval Crusher (Day 9+, 15,000 Gil — NulAll Guard Lv.3!), Roadworks garbs (Witching Hour 8k, Hidden Justice 8k, Danse Macabre 10k), Lightning’s Shades (3,200 Gil), and Hard Mode Astral Lord (500,000 Gil).',
+                  'Look for the merchant with a checkered hat and a backpack, labeled Forge (Rare) in the field. After you visit an Outfitter and reach Day 3, the hourly check cycles 25% → 50% → 75% → 100% until a spawn. Save, use Chronostasis, and walk or Teleport between nearby spots rather than taking the train. Or wait one hour at a time at Poltae Inn.',
+                  'Stock: Hidden Justice and Witching Hour (8,000 Gil each), Danse Macabre (10,000), Shadow Trooper (15,000), Vigilance (Day 6+, 15,000), Carnaval Crusher (Day 9+, 15,000), Lightning’s Shades (3,200), and Astral Lord (Hard only, 500,000).',
+                ],
+              },
+              {
+                heading: '19 mapped stops, plus the Moogle Village entrance',
+                steps: [
+                  'Luxerion (5): North Station Plaza statue; Arcade’s six pillars near Baird; south end of Pilgrim’s Causeway; Marketplace west of the Old Town Forge; Warren’s Wall of Wealth by the Oracle Drive (check the gate hours).',
+                  'Yusnaan (5): Hawker’s Row restaurant cluster; Cactuar Plaza statue; east end of Side Alley in the Reveler’s Quarter; Pleasure Alley near Adventuring Essentials; Augur’s Quarter by the palace entrance.',
+                  'Wildlands (4): southern Grasslands wreckage; northwest of the ruin at Aryas Hill near the Dead Dunes highroad; western Eremite Plains; Poltae Inn. Also check the Moogle Village entrance during its 19:00–07:00 access window.',
+                  'Dead Dunes (5): Giant’s Head lookout; northwest Dry Floodlands near the General Store; southern Dry Floodlands below the Pilgrim’s Crux ledge; southeast of the Holy Sanctuary arch in Grave of the Colossi; the pass from Grave of the Colossi toward Ruffian.',
                 ],
               },
             ],
@@ -1137,7 +1307,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
                   'Wildlands Research Camp Forge: Noblesse Veronique (180,000 Gil — premier Normal ATB-speed shield; budget option: Il Nome Della Rosa 42k) & Vulture (126,000 Gil).',
                   'Yusnaan Champion’s Quarter Forge: Demon Knife (220,000 Gil, +1,050 STR) & Blasphemy (165,000 Gil).',
                   'Wildlands Jagd Forge: Necromancer’s Cane (220,000 Gil, +1,050 MAG), Hades’ Pride (360,000 Gil), and Kore Soteira (155,000 Gil).',
-                  'Dead Dunes Ruffian Forge: Carmen’s Dance (88,000 Gil — Status Ailment Damage +100% / Duration +25%, top Poison weapon for Ereshkigal!) & Demon Claw (88,000 Gil; also free in Temple Ruins Golden Chamber).',
+                  'Dead Dunes Ruffian Forge: Carmen’s Dance (88,000 Gil; +100% status ailment damage, +25% duration) for the Lair superboss, and Demon Claw spear (88,000 Gil) for Beat Down → Jump. The Golden Chamber’s Demon Claw is a separate Arm Accessory.',
                   'Luxerion Old Town Forge: Pygmalion (88,000 Gil), Stigma (360,000 Gil), Guard of Avalon (165,000 Gil), and Megalesia (165,000 Gil).',
                 ],
               },
@@ -1216,7 +1386,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: "Martial Monk, Buried Passion 3/3 & The Angel's Tears 4/4",
         kind: 'side',
         details:
-          'Grab Martial Monk in the Ark, check Hope’s Ark EP Shop for Day 11+ Hero’s Potion & Crusader’s Potion (2 EP each), and replace Hi-Potions with X-Potions (640 Gil, new Day 11 General Store stock). Between 10:00 and 19:00, talk to Armand, climb the Warehouse District crates for the Quill Pen, and finish Buried Passion (sq-15 — unlocks To Save the Sinless tomorrow!). Between 16:00 and 21:00, pay Luka 1,200 Gil for Visit 4/4 to finish The Angel’s Tears (sq-11) and receive a full refund + 2,400 Gil.',
+          'Grab Martial Monk in the Ark, check Hope’s EP shop for Hero’s Potion and Crusader’s Potion (2 EP each), and restock X-Potions (640 Gil). Between 10:00 and 19:00, hear Armand’s final story. If you did not pick up the Quill Pen earlier, smash the boxes in the stall beside the Sorcery Shop in the Old Town Marketplace, pick up the shiny, and return to Armand. Finish Buried Passion today so To Save the Sinless can open tomorrow. Between 16:00 and 21:00, pay Luka 1,200 Gil for her fourth visit and receive the refund plus 2,400 Gil.',
         routeGuides: [
           {
             title: "New Shop Stock & Recommended Buys — Day 11 X-Potions & Hope's Ark EP Tier 3",
@@ -1295,19 +1465,49 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         details:
           'Hunt down Aeronite patrolling Giant’s Sandbox (8.8M HP Easy / 11M HP Normal / 38.5M HP Hard). Turn in its Monster Flesh to Nolan (sq-65) for 8,200 Gil and Pro’s Beret. Unlocks Desert Dragonslayer and awards Falcon Charm.',
         tactics: [
-          'MUST chain 4 consecutive Staggers (~3 minutes per stagger limit) or it casts Fed Up and flees at full HP.',
-          'Bring a magic stagger Schema (Aero+/Thundara+/Ruin + White Strap vs Fogga), a debuffer (Debrave/Defaith/Deprotect/Imperil — needs 2 casts), and a physical burst Schema (Soldier of Peace Artemis’s Arrows or Heavy Slash + Bravery/En-element).',
-          'Guard both hits of Megaton Break (physical impact + magical Quake). In Staggers 2–3, PERFECT GUARD Hellflare right as the breath fires (normal guard/resistances fail!).',
-          'Tank Tip: Quiet Guardian (+15%) + Preta Hood (+75% Mag) + Runic Ring (+10%) gives 100% Magic Immunity against Tier-4 spells, or swap to Ghostly Hood (+75% Phys) + Guard Glove (+10%) for 100% Physical Immunity.',
-          'At Stagger 4 (500% vulnerability), apply Deprotect + Imperil, pop Bravery + Overclock, and melt its entire HP bar.',
+          'MUST chain 4 consecutive 1,600-SP Staggers (178 seconds per tier: S1 Unprotected → S2 +Unshelled → S3 +Broken → S4 500% collapse) or it casts Fed Up and flees at full HP!',
+          'Status resistances: 67% → 60% resist to Debrave/Defaith/Deprotect/Deshell/Imperil (needs 2 casts to stick); 100% immune to Slow, Poison, Curse, Daze, Dispel, and Quake. Strike for a GOOD start (never GREAT!).',
+          'Guard both phases of Megaton Break (physical slam + 4-hit magical Quake). In Staggers 2–3, PERFECT GUARD Hellflare right as the breath fires (bypasses ordinary resistances!).',
+          'Tank Tip: Quiet Guardian (+15%) + Preta Hood (+75% Mag) + Runic Ring (+10%) gives 100% Magic Immunity against Tier-4 spells (swap to Ghostly Hood + Guard Glove for 100% Physical Immunity).',
+          'At Stagger 4 (500% vulnerability), apply Deprotect + Imperil, pop Bravery + En-element/Hero’s Potion, and melt it with Artemis’s Arrows in Overclock.',
         ],
         bossQuickCard: {
           weakness: 'Neutral; 500% vulnerability on Stagger 4',
-          resistances: 'Resistant Phys/Mag until Staggers 1–4 · Debuffs require 2 casts to stick',
+          resistances: 'Resistant P/M until S1–4 · 67%→60% debuffs (2 casts) · Immune Slow/Poison/Curse/Daze/Dispel/Quake',
           reward: 'Falcon Charm (ATB Recovery +70) + Monster Flesh (sq-65) + Desert Dragonslayer',
-          stagger: 'Chain 4 consecutive Staggers (~3 min each) or it casts Fed Up and flees at full HP!',
-          warning: 'Megaton Break (2 hits: Phys + Mag) & Staggers 2–3 Hellflare (MUST Perfect Guard — ignores resists!)',
+          stagger: 'Four consecutive 1,600-SP Staggers (178s each: Unprotected → +Unshelled → +Broken → 500% collapse)',
+          warning: 'Fed Up flee on timer · Megaton Break (Phys + Mag) · Staggers 2–3 Hellflare (MUST Perfect Guard!)',
         },
+        routeGuides: [
+          {
+            title: 'Giant’s Sandbox — 6-spot counter-clockwise patrol clock (Day 7+)',
+            badge: '4h Rotation',
+            summary: 'On your very first Day 7+ visit to Giant’s Sandbox, check Spawn Zero near Tobias’s East Branch Store. After spawning, Aeronite rotates counter-clockwise every 4 hours (if you Escape, it respawns ~2 hours later at a clock spot; 22:00–23:59 is reliable).',
+            sections: [
+              {
+                ordered: true,
+                steps: [
+                  'Spawn Zero (first entry): East Giant’s Sandbox right beside Tobias’s Branch Store.',
+                  '00:00–03:59: Southeast Giant’s Sandbox (south of the East Branch Store).',
+                  '04:00–07:59: Northeast Giant’s Sandbox (directly west of Temple Ruins East Gate).',
+                  '08:00–11:59: North Giant’s Sandbox.',
+                  '12:00–15:59: Northwest Giant’s Sandbox (near the ruins wall).',
+                  '16:00–19:59: Southwest Giant’s Sandbox (directly in front of Dead Dunes Station).',
+                  '20:00–23:59: South Giant’s Sandbox.',
+                ],
+              },
+            ],
+          },
+          {
+            title: '3-Schema boss loadout — Aeronite',
+            summary: 'Build stagger at range with Thunder and Aero. Use Ruin or Light Slash to keep the wave from fading. Switch to the tank for dangerous spells, then debuff and use Artemis’s Arrows after the fourth stagger.',
+            sections: [
+              { heading: 'Magic tank & debuffer · Quiet Guardian', steps: ['Femme Fatale + Pendragon (or Juno Sospita); Preta Hood + Runic Ring.', 'Heavy Guard (locked), Defaith, Deprotect, Imperil. Switch here for -ga spells and equip the Runic Ring rather than White Strap on this schema.'] },
+              { heading: 'Ranged stagger · Woodland Walker', steps: ['Chaos’s Revenge + Il Nome Della Rosa (or Ghostly Bloom); Magician’s Token + White Strap from Plenilune.', 'Aero+ (locked), Thundara, Aerora, Ruin. White Strap protects against Fogga while this schema is active.'] },
+              { heading: 'Stagger 4 burst · Soldier of Peace', steps: ['Demon Knife (or Gagnrad) + Prytwen; Fighter’s Emblem + Thorn of Speed.', 'Shadowbind (locked), Heavy Slash (Artemis’s Arrows), Light Slash, Thunder. Use this schema’s low-cost attacks while the caster recharges.'] },
+            ],
+          },
+        ],
         checkIds: ['sq-65', 'ach-lr-34', 'ach-lr-38', 'uq-aeronite'],
         linkedQuestId: 'sq-65',
         linkedEnemyId: 'enemy-aeronite',
@@ -1375,21 +1575,31 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'Ultimate Lair Floor 33: Superboss Showdown',
         kind: 'boss',
         details:
-          'Defeat Ereshkigal on Floor 33 (6.0M HP Easy / 7.5M HP Normal / 26.25M HP Hard). Awards the Ultimatus garb (Ultima Lv.★), Diamond Matinee Necklace (HP +10,000), +10 Max ATB, and both Monster Bane & Holy Garb of Destruction!',
+          'On Floor 33, circle the edge of the room and strike Ereshkigal from behind for a GREAT! opener (-25% starting HP). Defeat it (6.0M Easy / 7.5M Normal / 26.25M Hard) for Ultimatus, Diamond Matinee Necklace (+10,000 HP), +10 Max ATB, and Monster Bane and Holy Garb of Destruction.',
         tactics: [
-          'Starts with 2 barriers (Walled Heart + Spirit Barrier); debuffs need 2 casts until Stagger 3.',
-          'Stagger 1 applies Foggy (disables its magic — it spams floor-wide Grand Impulse; stay airborne with spells/Light Slash to dodge while building massive stagger).',
-          'Stagger 2 removes Fog (Unshelled); Stagger 3 breaks all barriers (Unprotected, 60s) — immediately apply POISON (~0.5% max HP/sec!), Deprotect, and Imperil, then burst in Overclock.',
-          'Tank Tip: Quiet Guardian (+15%) + Preta Hood (+75% Mag) + Runic Ring (+10%) nullifies normal magic hits (or Ghostly Hood + Guard Glove for 100% Physical Immunity); pair Carmen’s Dance (88k Ruffian) with Poison on Stagger 3!',
-          'ALWAYS keep Defaith active when Meteor countdown ("Meteor unleashed" → "Invoking Meteor...") or post-50% Awakening Super Nova fires — both ignore normal resistances!',
+          'Starts with 2 barriers (Walled Heart + Spirit Barrier); Dispel is immune, Poison resistance escalates across phases (80% → 90% → 95%), and other debuffs escalate 60% → 70% → 80%.',
+          'Stagger 1 applies Foggy (blocks its spells; it loops floor-wide Grand Impulse — stay airborne with Thundara/Aerora + Light Slash to dodge cleanly). Stagger 2 removes Fog (Unshelled); Stagger 3 (Unprotected, 60s) breaks all barriers — land Poison (~0.5% max HP/sec; pair Carmen’s Dance for +100% ailment dmg / +25% duration!), Deprotect, and Imperil, then burst in Overclock.',
+          'At <50% HP, Awakening stops barrier deployment, doubles STR/MAG, upgrades Judgment → Final Judgment (3-hit) and Trine → Hexine (6 orbs), and unlocks Super Nova.',
+          'Meteor escalates through Mega, Giga, Tera, and Exa Meteor (3,000 damage per hit, 1/2/4/8/16 hits before mitigation). When “Meteor unleashed” starts the countdown, refresh Defaith. Meteor and Super Nova bypass ordinary resistance.',
         ],
         bossQuickCard: {
-          weakness: 'Poison on Stagger 3 (~0.5% max HP/sec!) · Deprotect & Imperil',
-          resistances: '2 barriers (Walled Heart + Spirit Barrier) until Stagger 3 · Debuffs need 2 casts',
+          weakness: 'Back-attack GREAT! (-25% HP) · Poison (80%→90%→95% resist!) · Deprotect & Imperil',
+          resistances: 'Walled Heart + Spirit Barrier until S3 · Dispel immune · Debuffs 60%→70%→80% (Poison 80%→90%→95%)',
           reward: 'Ultimatus garb + Diamond Matinee Necklace (+10k HP) + 10 Max ATB',
-          stagger: 'S1 Foggy (stay airborne vs Grand Impulse) → S2 Unshelled → S3 Unprotected (Poison + Overclock!)',
-          warning: 'Meteor → Exa Meteor & <50% Awakening Super Nova (ignore resists — ALWAYS keep Defaith up!)',
+          stagger: 'S1 Foggy (stay airborne vs Grand Impulse) → S2 Unshelled → S3 Unprotected 60s (Poison + Overclock!)',
+          warning: '<50% Awakening (2× STR/MAG) · Meteor → Exa Meteor (3,000 × 1–16) & Super Nova (keep Defaith up!)',
         },
+        routeGuides: [
+          {
+            title: '3-Schema boss loadout — Ereshkigal',
+            summary: 'Open with the sneak-behind GREAT! strike, apply Slow/Defaith, stay airborne switching between Thundara/Aerora (no finales) through Staggers 1–2, then stick Poison (Carmen’s Dance boosts damage/duration, NOT infliction chance — cast repeatedly against 80→90→95% resist!) and unleash Overclock burst on Stagger 3.',
+            sections: [
+              { heading: 'Tank & Poison · Quiet Guardian', steps: ['Carmen’s Dance (88,000 Gil, Ruffian) + Ghostly Bloom; Preta Hood + Runic Ring (or Ghostly Hood + Guard Glove for Grand Impulse).', 'Heavy Guard (locked), Poison, Defaith, Slow.'] },
+              { heading: 'Airborne stagger · Equilibrium+', steps: ['Chaos’s Revenge + Noblesse Veronique; Sparrow Comb (or Silk Scarf) + Thorn of Speed.', 'Attack (locked), Thundara, Aerora, Imperil. Switch after one or two casts to stay airborne without finales.'] },
+              { heading: 'Stagger 3 burst · Miqo’te Dress', steps: ['Demon Knife (or Gagnrad) + Juno Sospita; Fighter’s Emblem + Enlister’s Gloves (or Thorn of Protection).', 'Mediguard+ and Magic Slash (locked), Fira, Deprotect. Switch here to cast Fira while the other caster recharges. After Stagger 3, apply Deprotect and use Magic Slash in Overclock alongside Poison.'] },
+            ],
+          },
+        ],
         checkIds: ['ach-lr-32', 'ach-lr-33', 'uq-ereshkigal'],
         linkedEnemyId: 'enemy-ereshkigal',
       },
@@ -1418,31 +1628,39 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
     realTitle: 'Day 14 Final Day: Luxerion Cathedral, God’s Sanctum & Bhunivelze',
     regions: 'The Ark → Final Day Sanctuary',
     summary:
-      'The clock is permanently stopped (0 Escape penalty). Buy Final Day garbs, extinguish the 3 Final Day exclusive Last Ones for NG+ Last One Standing, complete all Four Trials for Ultima Weapon & Ultima Shield, and cross the Door of Creation for the finale.',
+      'The clock stops and Escape has no time penalty. Shop in Cathedral Plaza, loot the Temple of Light, and complete the Four Trials for Ultima Weapon and Ultima Shield. Defeat the three Final Day Last Ones for NG+ Last One Standing before crossing the Door of Creation.',
     cutoffWarning: 'FINAL CUTOFF: Stepping through the Door of Creation locks the Temple treasures, the Four Trials (Crimson Rebirth), and the 3 Final Day Last Ones!',
     blocks: [
       {
         timeWindow: 'No Clock',
         region: 'Final Day',
         id: 'day14-01',
-        title: 'Final Ark Cube, Mog’s Prep Room & Final Day Outfitter Stock',
-        safeTitle: 'Final Ark Cube, Mog’s Prep Room & Final Day Outfitter Stock',
+        title: 'Final Ark Cube, Mog’s EP Shop & Cathedral Plaza',
+        safeTitle: 'Final Ark Cube, Mog’s EP Shop & Cathedral Plaza',
         kind: 'prep',
         details:
-          'Open the Final Day Ark cube (Silver Malistone ×5) and speak with Mog. Browse the Final Day Outfitter and Final Day Forge stock before entering the halls: Champagne Gold (100,000 Gil), Nightmare (200,000 Gil), Hard-only Lilitu (200,000 Gil), and top Normal Forge weapons/shields including Masamune & Asteria’s Staff (450,000 Gil).',
+          'Open the Final Day Ark cube for 5 Silver Malistones. Mog replaces Hope as the Ark’s EP vendor. Beam down to Luxerion’s Cathedral Plaza for all five Gil shops before fighting the four Cathedral Sentries. Mog reappears by the Door of Creation for synthesis and basic recovery items; he does not carry the Plaza’s Outfitter or Forge stock.',
         routeGuides: [
           {
-            title: 'New Shop Stock & Recommended Buys — Final Day Outfitter & Forge',
+            title: 'Cathedral Plaza — All 5 Final Day Shops (Before the 4 Sentries)',
             badge: 'Final Day',
             summary:
-              'Available only in Mog’s sanctuary prep room before crossing the Door of Creation — stock up before attempting the Four Trials and Final Boss.',
+              'These 5 vendors are in Luxerion — Cathedral Plaza immediately after beaming down from the Ark and permanently lock once you defeat the 4 Sentries and enter the Cathedral!',
             sections: [
               {
-                heading: 'Final Day Outfitter & Forge Highlights',
+                heading: 'Plod’s Potent Potions, Fine Outfitters & The Forge and Smelt',
                 steps: [
-                  'Outfitter: Champagne Gold (100,000 Gil), Nightmare (200,000 Gil), Hard-only Lilitu (200,000 Gil), plus catch-up Day 8 garbs (Innocence, Candy Raver, Sand Fox, Urban Outlaw).',
-                  'Final Day Forge Weapons: Masamune (450,000 Gil, +1,700 STR) & Asteria’s Staff (450,000 Gil, +1,700 MAG) — top raw stats alongside the free Ultima Weapon; also stocks Stigma, Morgenstern & Hades’ Pride (360k).',
-                  'Final Day Forge Shields: Guard of Avalon, Megalesia & Blasphemy (165,000 Gil each); Hard Mode adds Ultimate-tier Heaven’s Cloud, Philosopher’s Rod, Immortal Order, Szczerbiec & Izanami.',
+                  'Fine Outfitters: Champagne Gold (100,000 Gil), Nightmare (200,000 Gil), Hard-only Lilitu (200,000 Gil), plus catch-up Innocence, Candy Raver, Sand Fox, and Urban Outlaw (5,000 Gil each).',
+                  'The Forge and Smelt: Masamune (450,000 Gil, +1,700 STR) & Asteria’s Staff (450,000 Gil, +1,700 MAG), Stigma/Morgenstern/Hades’ Pride (360k), and shields Guard of Avalon, Megalesia & Blasphemy (165k). Hard Mode adds Ultimate-tier Heaven’s Cloud, Philosopher’s Rod, Immortal Order, Szczerbiec & Izanami.',
+                  'Plod’s Potent Potions (General Store): Hi-Potion, X-Potion (640), Phoenix Down (1,280), Warrior’s Potion & Holy Water (840).',
+                  'Sorcery Shop: Synthesize last-minute ability upgrades before entering the Cathedral.',
+                  'A to Zed Resources (Adventuring Essentials — climb the ladder past the General Store): Buy Set, Arcangeli, Chimera, Neela, Wendigo, and Sugriva Notes (plus NG+ Forge materials).',
+                ],
+              },
+              {
+                heading: 'Leave the Plaza once you are stocked',
+                steps: [
+                  'Defeat the four Cathedral Sentries at the gate. Staggering one confuses it into shooting its allies. Continue through the Hall of Devotion to the Temple of Light.',
                 ],
               },
             ],
@@ -1453,27 +1671,112 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         timeWindow: 'No Clock',
         region: 'Final Day',
         id: 'day14-02',
-        title: 'Final Day Exclusive Last Ones (Arcangeli Ω, Chimera Ω, Sugriva Ω)',
-        safeTitle: 'Final Day Exclusive Last Ones (Arcangeli Ω, Chimera Ω, Sugriva Ω)',
+        title: 'Temple of Light Loot & Fang’s Last One Prep',
+        safeTitle: 'Temple of Light Loot & Last One Prep',
         kind: 'side',
         details:
-          'Before crossing the Door of Creation, extinguish all three Final Day exclusive species so you can immediately complete Last One Standing (sq-59) on NG+: Arcangeli Ω (30 kills → Forsaken Tie), Sugriva Ω (30 shared kills across Neela/Wendigo/Sugriva → Coldflame Droplet), and Chimera Ω (15 kills inside the Four Trials chamber → Thunderstorm Droplet). Also loot Warrior’s Plume, Holy Revelations (Adornment), and Samurai’s Comb.',
-        checkIds: ['lo-29', 'lo-30', 'lo-31'],
+          'Pick up Warrior’s Plume, Holy Revelations, and Samurai’s Comb on the way to the scripted Chimera. With Fang in the party afterward, farm Arcangeli and the shared Sugriva pool down to Rare. Neither Ω can appear with Fang present, and there are no random Chimeras to farm here. Finish the hunts after the Four Trials.',
+        routeGuides: [
+          {
+            title: 'Temple of Light — three spheres, Chimera, and Fang’s departure',
+            sections: [
+              {
+                heading: '3 Temple of Light Spheres (Ordered Path)',
+                ordered: true,
+                steps: [
+                  'At the first junction, take the north branch to Warrior’s Plume (+15% physical and magic resistance). Return to the junction.',
+                  'Follow the south passage to its end for Holy Revelations, passing the east turn. Backtrack to that turn and go east.',
+                  'Follow the winding passage to the next east turn. Continue south past it for Samurai’s Comb (+10% STR and MAG), then double back and go east to the story marker.',
+                ],
+              },
+              {
+                heading: 'Scripted encounters and the Rare grind',
+                ordered: true,
+                steps: [
+                  'At the east marker, help Fang fight the first scripted Chimera (900,000 HP on Normal Day 14). Use Imperil and Ice or physical attacks to stagger while it attacks. Do not cast Lightning or Wind against an intact head of that element; it absorbs them. Guard Storm of Steel and Helldriver.',
+                  'Fang stays after the fight. Before examining the far door, use her help to bring Arcangeli (30 kills) and Neela/Wendigo/Sugriva (30 combined kills) down to Rare in the Bestiary. This is optional prep; both Last Ones are blocked while she is with you.',
+                  'Examine the door when ready and defeat the two Set. Fang leaves after the event. Descend the stairs into God’s Sanctum and speak with Mog by the Door of Creation for synthesis and recovery items. Do not go through the door yet.',
+                ],
+              },
+            ],
+          },
+        ],
         missable: true,
       },
       {
         timeWindow: 'No Clock',
         region: 'Final Day',
         id: 'day14-03',
-        title: 'The Four Trials of God’s Sanctum (Ultima Weapon & Ultima Shield)',
-        safeTitle: 'The Four Trials of the Sanctuary (Ultima Weapon & Ultima Shield)',
+        title: 'The Four Trials of God’s Sanctum & Final Day Last Ones',
+        safeTitle: 'The Four Trials of the Sanctuary & Final Day Last Ones',
         kind: 'main',
         details:
-          'Clear all four elemental trial corridors (Chill, Flare, Surge, Tornado) inside the sanctuary chamber. Completing all four restores the Ultima Weapon and Ultima Shield and unlocks Crimson Rebirth (do not skip these — they dramatically simplify the final battle!).',
+          'Clear the four altar corridors, take their spell spheres, then claim Ultima Weapon and Ultima Shield at the central pedestal for Crimson Rebirth. Before crossing the Door of Creation, finish the three Last One hunts. The scripted Temple of Light and Salvation fights are the first two Chimeras; farm random Chimeras after all four trials are clear.',
         tactics: [
-          'Take advantage of the Four Trials room to reach 15 Chimera kills and spawn Chimera Ω while clearing the trials.',
+          'Only one trial can be active at a time. Take the exit past each reward sphere back to the Sanctum. Mog can synthesize abilities and restock recovery items, and Set never goes extinct if you need to refill EP.',
+          'An extinct species can leave its fixed room empty. An Ω will not replace a fixed trial wave; look for it as a roaming encounter instead.',
         ],
-        checkIds: ['ach-lr-14'],
+        routeGuides: [
+          {
+            title: 'God’s Sanctum — All 4 Altars, Scripted Waves & Spell Rewards',
+            badge: '4 Altars',
+            summary:
+              'Enter each marked door from the Sanctum. Fight the fixed encounters at three successive doors, open the fourth room’s sphere, then take the door behind it to return to the hub. The altars can be cleared in any order.',
+            sections: [
+              {
+                heading: '1. NW Door — Altar of Salvation (Hanging Edge · Flare Lv.1)',
+                ordered: true,
+                steps: [
+                  'Wave 1: 2× Meonekton (weak to all elements; stagger during Eerie Shockwave).',
+                  'Wave 2: 8× Gremlin (AoE/Elementa clears rapidly).',
+                  'Wave 3: 1× Chimera (900k HP D14; absorbs Lightning/Wind — Imperil + Curse + Blizzaga, guard Storm of Steel & Helldriver) → Flare Lv.1.',
+                ],
+              },
+              {
+                heading: '2. NE Door — Altar of Judgment (Oerba · Chill Lv.1)',
+                ordered: true,
+                steps: [
+                  'Wave 1: 2× Arcangeli (100k HP D14 each — hardest Trial wave! Equip Preta Hood + Runic Ring on Quiet Guardian, strip Faith via Brave Thief or Defaith, and guard Wings of Judgment + Elementa spam once one falls).',
+                  'Wave 2: 5× Goblin. Use area attacks to control the group, or focus one down at a time.',
+                  'Wave 3: 1× Zomok (Lightning stagger while attacking; cut tail after Tail Swipe) → Chill Lv.1.',
+                ],
+              },
+              {
+                heading: '3. SW Door — Altar of Atonement (Eden · Surge Lv.1)',
+                ordered: true,
+                steps: [
+                  'Wave 1: 1× Sugriva + 3× Wendigo + 3× Neela (focus Sugriva first; Fire hits Wendigo, Ice hits Neela; Aeroga interrupts the pack).',
+                  'Wave 2: 2× Ectopudding (bring Ice + Preta Hood against Fira spam).',
+                  'Wave 3: 1× Earth Eater. Guard the bite and counter with physical attacks; use Imperil and Beat Down / Jump after the first stagger. Loot Surge Lv.1 beyond the door.',
+                ],
+              },
+              {
+                heading: '4. SE Door — Altar of Birth (Valhalla · Tornado Lv.1)',
+                ordered: true,
+                steps: [
+                  'Wave 1: 2× Set (180k HP D14 each; strip Bravery with Brave Thief/Debrave, stagger with physical during attacks).',
+                  'Wave 2: 10× Niblet. Use Fire or a wide spell such as Elementa, especially during Glutton.',
+                  'Wave 3: 1× Cyclops. Perfect Guard club swings and burst during Rage, when all affinities turn weak. Pick up Tornado Lv.1.',
+                ],
+              },
+            ],
+          },
+          {
+            title: 'After the Trials — Ultima gear and the three Last Ones',
+            summary: 'The HP below is Normal difficulty. Day 14 is ×5.0 with the Extra Day; when Day 13 is the Final Day, use ×3.0. The unscaled base is not a live Final Day value.',
+            sections: [{
+              ordered: true,
+              steps: [
+                'After the fourth altar, drop into the central room with the statues and climb the steps to the pedestal. Interact there to turn Crimson Blitz and Night Lotus into Ultima Weapon and Ultima Shield.',
+                'Arcangeli (30 kills): After Fang leaves and Judgment is complete, return to Judgment’s first encounter room. Hunt the Ω and claim Forsaken Tie. Regular / Ω HP: Day 14 100,000 / 225,000; Day 13 60,000 / 135,000; base 20,000 / 45,000.',
+                'Sugriva (30 shared kills with Neela and Wendigo): After Fang leaves and Atonement is complete, return to Atonement’s first encounter room. Hunt the Ω and claim Coldflame Droplet. Regular / Ω HP: Day 14 175,000 / 525,000; Day 13 105,000 / 315,000; base 35,000 / 105,000.',
+                'Chimera (15 kills): After all four trials, return to the last large room of Salvation for roaming Chimeras. Kill them until Chimera Ω appears and take Thunderstorm Droplet. Regular / Ω HP: Day 14 900,000 / 4,500,000; Day 13 540,000 / 2,700,000; base 180,000 / 900,000.',
+                'Revisit Mog, restore EP and items as needed, and save outside the Door of Creation. Check your three red drops before leaving.',
+              ],
+            }],
+          },
+        ],
+        checkIds: ['ach-lr-14', 'lo-29', 'lo-30', 'lo-31'],
         missable: true,
       },
       {
@@ -1487,17 +1790,37 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
           'Save outside the Door of Creation (Crystal of Atonement stands nearby if you ever want to jump straight to NG+), then step through to face Bhunivelze (Normal HP: 600k / 700k / 900k / 1.05M across 4 forms). On Clear-Save NG+ (any difficulty — Easy, Normal, or Hard), unlocking the Extra Day so the Final Day occurs on Day 14 automatically upgrades the encounter to 2-phase Bhunivelze+ (4.0M + 5.0M Normal / 14M + 17.5M Hard) regardless of whether you enter the Ultimate Lair; reaching the Final Day on Day 13 keeps standard 4-form Bhunivelze. Victory unlocks A Legend from Times Past, the secret epilogue (with Day 13 cleared), and Clear-Save NG+ / Hard Mode / Forge Upgrading!',
         tactics: [
           'Form 1: Begins with Doom — stagger rapidly with physical + magic right after his attacks, apply Deprotect/Imperil, and burst.',
-          'Form 2: Destroy Monad mines before Wings of Destruction detonates them; stagger aggressively during Genethliac Hymn to downgrade Dancing Mad into weaker Falling Star.',
+          'Form 2: Destroy the three Monad mines before Wings of Destruction detonates them. The Spirit absorbs its own element; use the opposite one. During Genethliac Hymn, switch from Jump to airborne spells and stagger him to force Falling Star instead of Dancing Mad.',
           'Form 3: Guard long scythe strings and keep HP topped for Hypernova (locks menu briefly); exploit Dazed stagger with Heavy Slash/Overclock.',
-          'Form 4 (and NG+ Phase 2): Takes 1% damage until staggered (2,000 stagger pts)! Use Heartless Angel’s long idle cast as a massive Overclock stagger window (guard once camera zooms to Lightning), then unleash Deprotect + Deshell + Imperil into 500% vulnerability!',
+          'Form 4 and NG+ Phase 2: Guard when he covers his eyes for Divine Efflux (up to three beams). Block the initial beams of Damnatio Memoriae or the launch leaves you open to the homing Ruin volley. Use Heartless Angel’s roughly 15-second cast to Overclock and push for the 2,000-point stagger, then guard when the camera zooms in on Lightning. Debuff and burst only once he staggers.',
         ],
         bossQuickCard: {
           weakness: 'F1–3: Deprotect & Imperil · F4: 500% vulnerability once Staggered',
           resistances: 'F2: Spirit wheel absorbs active element · F4: 99% damage reduction until Staggered',
-          reward: 'Double Deity (5%; 15% on NG+ Bhunivelze+) + Clear Save NG+ & Forge Upgrading',
+          reward: 'Double Deity (5% base; also 5% base on NG+ Bhunivelze+ — boostable w/ Beggar’s Beads!) + Clear Save NG+',
           stagger: 'F2: Kill Monads + stagger during Genethliac Hymn · F4: 2,000-pt Stagger during Heartless Angel',
           warning: 'F1 Doom · F2 Dancing Mad (stagger → Falling Star) · F3 Hypernova (locks menu) · F4 Heartless Angel (1 HP) & Elementaga',
         },
+        routeGuides: [
+          {
+            title: '3-Schema boss loadout — Bhunivelze (4 forms)',
+            summary: 'Refill EP by fighting Set or bring Ether. Beggar’s Beads improve the rare Double Deity roll. Use Beat Down → Jump against grounded forms, then Light Slash into alternating -ra spells during Genethliac Hymn and Form 4. If you skipped the Extra Day and lack Equilibrium+, use the original Equilibrium.',
+            sections: [
+              { heading: 'Guard / debuff & stagger · Splendid Admiral', steps: ['Chaos’s Revenge + Ultima Shield; Falcon Charm (or Silk Scarf) + Dawn Gauntlets (or Beggar’s Beads for Double Deity).', 'Guard (locked), Blizzara (or Thundara), Deprotect, Imperil.'] },
+              { heading: 'Jump stagger / burst · Dragoon', steps: ['Demon Claw spear (88k Ruffian) + Noblesse Veronique; Locket Pendant (or Warrior Hunter’s Mask — avoid -66% HP if still learning blocks) + Enlister’s Gloves.', 'Lancet (locked), Aerora, Beat Down (triggers Jump on ground!), Deshell.'] },
+              { heading: 'Finisher & airborne stagger · Equilibrium+', steps: ['Ultima Weapon + Il Nome Della Rosa; Samurai’s Comb + Firewyrm Bracelet.', 'Attack (locked), Light Slash, Heavy Slash, Fira. Launch yourself with Light Slash, then switch between casters before their finales to stay above ground.'] },
+            ],
+          },
+          {
+            title: '3-Schema boss loadout — Bhunivelze+ (2 phases)',
+            summary: 'Phase 1 (4.0M Normal / 14M Hard) freely switches between Form: Hymn (45k-HP Monads + 750-SP Genethliac Hymn stagger) and Form: Blade (Holy Blade adds Vigilance → Faith → Bravery, plus Hypernova). Phase 2 (5.0M Normal / 17.5M Hard) casts Doom (300s initial, 150s recasts — staggering clears Doom and opens 124.5s Unprotected/Unshelled/Infected!).',
+            sections: [
+              { heading: 'Magic tank & debuff · Quiet Guardian', steps: ['Femme Fatale + Ultima Shield; Preta Hood + Runic Ring (100% ordinary magic resistance).', 'Heavy Guard (locked), Imperil, Deprotect, Deshell. Guard the physical parts of mixed attacks even when the spells do no damage.'] },
+              { heading: 'Airborne stagger · Equilibrium+', steps: ['Chaos’s Revenge + Noblesse Veronique; Falcon Charm (or Silk Scarf) + Dawn Gauntlets.', 'Attack (locked), Aerora, Thundara, Light Slash. Save EP for the Phase 2 Heartless Angel window.'] },
+              { heading: 'Burst & Monad cleanup · Soldier of Peace', steps: ['Ultima Weapon + Il Nome Della Rosa; Samurai’s Comb + Enlister’s Gloves (or Beggar’s Beads for loot).', 'Shadowbind (locked), Heavy Slash (Artemis’s Arrows), Blitz, Fira. Use Blitz to clear the 45,000-HP Monads; reserve Artemis’s Arrows for the stagger window.'] },
+            ],
+          },
+        ],
         checkIds: ['ach-lr-07'],
         linkedEnemyId: 'enemy-bhunivelze',
       },
@@ -1509,7 +1832,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'NG+ Clear-Save Victory Lap (6 Forge/Craftsman Achievements & Last One Standing)',
         kind: 'prep',
         details:
-          'Load your Game Clear save into NG+ (Easy is fastest for cleanup; Hard for exclusive garbs/Rank 4–5 drops). Visit Dead Dunes Oasis Lighthouse to immediately turn in Last One Standing (sq-59 → Bladed Lance), perform 30 weapon & 30 shield Forge upgrades (4 Swordsmith/Shieldsmith achievements), and re-collect 30 duplicate Head Accessories for Novice & Expert Craftsman to complete all 43 PS3 Trophies / 42 Steam-Xbox Achievements!',
+          'Load your Game Clear save into NG+ (Easy is fastest for cleanup; Hard Mode unlocks 13 exclusive shop garbs incl. Astral Lord & Lilitu, tracked in the NG+ & Trophies tab alongside Platinum/all-achievement reward Pallas Athena!). Visit Dead Dunes Oasis Lighthouse to immediately turn in Last One Standing (sq-59 → Bladed Lance), perform 30 weapon & 30 shield Forge upgrades (4 Swordsmith/Shieldsmith achievements), and re-collect 30 duplicate Head Accessories for Novice & Expert Craftsman to complete all 43 PS3 Trophies / 42 Steam-Xbox Achievements!',
         checkIds: [
           'sq-59',
           'ach-lr-20',

@@ -172,7 +172,7 @@ export const CHRONOSTASIS_AND_DIFFICULTY_GUIDE: ChronostasisDifficultyGuide = {
   },
   pointOfNoReturn: [
     '06:00 after Day 12 (without Extra Day) or 06:00 after Day 13 (with Extra Day): Permanently locks you into the Final Day. All 4 continents, unfinished Side Quests, Canvas of Prayers, and the Ultimate Lair close for the playthrough.',
-    'Door of Creation (Final Day Sanctuary): Permanently locks the Temple halls, treasures (Warrior’s Plume, Holy Revelations (Adornment), Samurai’s Comb), Four Trials (Ultima Weapon & Ultima Shield), and the 3 Final Day Last Ones (Arcangeli Ω, Chimera Ω, Sugriva Ω). Escaping or losing to the Final Boss lets you return to Mog or use the Crystal of Atonement to start NG+.',
+    'Door of Creation (Final Day Sanctuary): Permanently locks the Temple halls, treasures (Warrior’s Plume, Holy Revelations [Key Item / Notes], Samurai’s Comb), Four Trials (Ultima Weapon & Ultima Shield), and the 3 Final Day Last Ones (Arcangeli Ω, Chimera Ω, Sugriva Ω). Escaping or losing to the Final Boss lets you return to Mog or use the Crystal of Atonement to start NG+.',
   ],
   ngPlusRules: {
     triggers: [
@@ -397,7 +397,7 @@ export const DAY_META: DayMetaEntry[] = [
     realTitle: 'Day 14 Final Day: Luxerion Cathedral, God’s Sanctum & Bhunivelze',
     regions: 'The Ark → Final Day Sanctuary',
     summary:
-      'The clock is permanently stopped (0 Escape penalty). Buy Final Day garbs, extinguish the 3 Final Day exclusive Last Ones for NG+ Last One Standing, complete all Four Trials for Ultima Weapon & Ultima Shield, and cross the Door of Creation for the finale.',
+      'The clock stops and Escape has no time penalty. Shop in Cathedral Plaza, loot the Temple of Light, and complete the Four Trials for Ultima Weapon and Ultima Shield. Defeat the three Final Day Last Ones for NG+ Last One Standing before crossing the Door of Creation.',
     cutoffWarning:
       'FINAL CUTOFF: Stepping through the Door of Creation locks the Temple treasures, the Four Trials (Crimson Rebirth), and the 3 Final Day Last Ones!',
     blockCount: 5,

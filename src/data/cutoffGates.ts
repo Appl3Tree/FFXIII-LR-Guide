@@ -198,7 +198,7 @@ const BEFORE_BLOCK: readonly CutoffGateSpec[] = [
     deadlineLabel: 'Day 14 · Door of Creation',
     cutoff: 'action',
     required: ['ach-lr-14', 'lo-29', 'lo-30', 'lo-31'],
-    note: 'Restore the Ultima Weapon and Shield, clear the three Final Day Last Ones, and loot the Sanctuary before stepping through the door.',
+    note: 'Loot the Temple of Light and clear all four trials for the Ultima gear. After the trials, finish the three Last One hunts, including the roaming Chimeras in Salvation, before entering the Door of Creation.',
   },
 ];
 
