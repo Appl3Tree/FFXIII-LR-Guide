@@ -35,7 +35,7 @@ export function BeforeYouLeaveGate({
       className={`lr-anchor p-4 space-y-3 ${
         gate.safeToAdvance
           ? 'lr-plate-subtle border-[var(--accent-emerald)] bg-[var(--accent-emerald-soft)]'
-          : 'callout-crimson'
+          : 'lr-plate-moment callout-crimson'
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">

@@ -14,7 +14,7 @@ import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { LR_ACHIEVEMENTS } from '../../data/achievements';
 import { LR_BESTIARY } from '../../data/bestiary';
 import { CANVAS_OF_PRAYERS } from '../../data/canvasOfPrayers';
-import { getPlaystyleSummary, isScheduleTarget } from '../../data/companionProgress';
+import { isScheduleTarget } from '../../data/companionProgress';
 import { getDayCutoffGates, getNextMissableCutoff } from '../../data/cutoffGates';
 import { DAYS_WALKTHROUGH } from '../../data/daysWalkthrough';
 import {
@@ -237,7 +237,7 @@ function AffinityChipStrip({
             key={el}
             className={`px-2 py-1.5 border rounded-[2px] text-center ${affinityChipClass(val)}`}
           >
-            <div className="text-[10px] font-clock font-bold uppercase tracking-wider">{el}</div>
+            <div className="text-[11px] font-clock font-bold uppercase tracking-wider">{el}</div>
             <div className="text-xs font-clock font-bold leading-tight mt-0.5">{val}</div>
           </div>
         );
@@ -270,11 +270,7 @@ function InlineEnemyIntelCard({
           <div className="flex flex-wrap items-center gap-1.5">
             <span
               className={`lr-seal ${
-                enemy.isSuperboss
-                  ? 'lr-seal-crimson'
-                  : enemy.isBoss
-                    ? 'lr-seal-brass'
-                    : ''
+                enemy.isSuperboss || enemy.isBoss ? 'lr-seal-brass' : ''
               }`}
             >
               {enemy.category}
@@ -288,7 +284,7 @@ function InlineEnemyIntelCard({
                   : 'Non-extinguishable'}
             </span>
             {enemy.isNgPlusHard && (
-              <span className="lr-seal lr-seal-crimson">NG+ / Hard Variant</span>
+              <span className="lr-seal lr-seal-brass">NG+ / Hard Variant</span>
             )}
           </div>
           <h4 className="text-base font-display font-bold text-[var(--text-primary)]">
@@ -314,14 +310,14 @@ function InlineEnemyIntelCard({
       >
         {hp.easy && (
           <div className="lr-plate-inset px-2.5 py-1.5">
-            <dt className="font-clock text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <dt className="font-clock text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Easy HP
             </dt>
             <dd className="font-clock font-bold text-[var(--text-primary)] mt-0.5">{hp.easy}</dd>
           </div>
         )}
         <div className="lr-plate-inset px-2.5 py-1.5">
-          <dt className="font-clock text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+          <dt className="font-clock text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
             Normal HP
           </dt>
           <dd className="font-clock font-bold text-[var(--text-primary)] mt-0.5">{hp.normal}</dd>
@@ -863,7 +859,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
     });
   };
 
-  const { spoilerSafe, activeDay, hideCompleted, routeBookmark, platform = 'steam' } = state.preferences;
+  const { spoilerSafe, activeDay, hideCompleted, routeBookmark } = state.preferences;
   const latestRef = useRef({
     activeDay,
     hideCompleted,
@@ -922,7 +918,6 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
   const blockIds = dayEntry.blocks.filter((block) => isScheduleTarget(block.id, playstyle)).map((b) => b.id);
   const doneCount = blockIds.filter(isChecked).length;
   const allDayDone = doneCount === blockIds.length;
-  const summary = useMemo(() => getPlaystyleSummary(state.checked, playstyle, platform), [state.checked, playstyle, platform]);
   const gates = useMemo(() => getDayCutoffGates(dayEntry.day, state.checked, playstyle), [dayEntry.day, state.checked, playstyle]);
   const nextCutoff = useMemo(() => getNextMissableCutoff(dayEntry.day, state.checked, playstyle), [dayEntry.day, state.checked, playstyle]);
   const dayEndGate = gates.find((gate) => !gate.beforeBlockId);
@@ -971,11 +966,37 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
 
   return (
     <div className="space-y-5">
-      {/* Day Selector Strip + Matrix Toggle */}
-      <div className="lr-plate p-3.5 space-y-3">
-        <div className="flex flex-wrap items-end justify-between gap-3 pb-2 border-b border-[var(--border-subtle)]">
-          <PlaystyleSelector />
-          <div className="flex flex-wrap items-center gap-2">
+      {/* Compact Day Selector & Route Controls */}
+      <div className="lr-plate p-3 space-y-2.5">
+        <div className="flex flex-wrap items-end justify-between gap-2.5">
+          <div className="flex flex-wrap items-end gap-2.5">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={dayEntry.day <= 0}
+                onClick={() => setDay(dayEntry.day - 1)}
+                aria-label="Previous day"
+                className="lr-touch-target inline-flex items-center justify-center w-9 h-9 lr-btn-ghost disabled:opacity-40"
+              >
+                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <span className="font-display text-base font-bold uppercase tracking-[0.06em] text-[var(--accent-brass-strong)] px-1">
+                Day {getDayRoman(dayEntry.day)}
+              </span>
+              <button
+                type="button"
+                disabled={dayEntry.day >= 14}
+                onClick={() => setDay(dayEntry.day + 1)}
+                aria-label="Next day"
+                className="lr-touch-target inline-flex items-center justify-center w-9 h-9 lr-btn-ghost disabled:opacity-40"
+              >
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+            <PlaystyleSelector />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               aria-pressed={focusMode}
@@ -983,76 +1004,48 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                 setFocusOverride(undefined);
                 updateCompanion({ focusMode: !focusMode });
               }}
-              className={`lr-touch-target inline-flex items-center gap-1.5 px-3 py-2 text-xs font-clock font-bold ${focusMode ? 'lr-btn-active' : 'lr-btn-ghost'}`}
+              className={`lr-touch-target inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-clock font-bold ${focusMode ? 'lr-btn-active' : 'lr-btn-ghost'}`}
             >
-              <Focus className="w-4 h-4" aria-hidden="true" /> Focus / Current Step
+              <Focus className="w-3.5 h-3.5" aria-hidden="true" /> Focus
             </button>
             <button
               type="button"
               disabled={wakeLock === 'unsupported'}
               aria-pressed={keepAwake}
               onClick={() => setKeepAwake(!keepAwake)}
-              className={`lr-touch-target inline-flex items-center gap-1.5 px-3 py-2 text-xs font-clock font-bold disabled:opacity-60 ${wakeLock === 'active' ? 'lr-btn-active' : 'lr-btn-ghost'}`}
+              className={`lr-touch-target inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-clock font-bold disabled:opacity-60 ${wakeLock === 'active' ? 'lr-btn-active' : 'lr-btn-ghost'}`}
             >
-              <MonitorUp className="w-4 h-4" aria-hidden="true" /> Keep Screen Awake
+              <MonitorUp className="w-3.5 h-3.5" aria-hidden="true" /> Awake
             </button>
+            {!focusMode && (
+              <>
+                <button
+                  type="button"
+                  aria-expanded={showMatrix}
+                  onClick={() => setShowMatrix((prev) => !prev)}
+                  className={`lr-touch-target inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-clock font-bold uppercase tracking-wider ${
+                    showMatrix ? 'lr-btn-active' : 'lr-btn-ghost'
+                  }`}
+                >
+                  <ChronostasisBoltIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{showMatrix ? 'Hide Matrix' : 'Matrix'}</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={hideCompleted}
+                  onClick={() => updatePreferences({ hideCompleted: !hideCompleted })}
+                  className={`lr-touch-target inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-clock font-bold uppercase tracking-wider ${
+                    hideCompleted ? 'lr-btn-active' : 'lr-btn-ghost'
+                  }`}
+                >
+                  <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Hide Done</span>
+                </button>
+              </>
+            )}
           </div>
-          <span className="lr-seal lr-seal-brass" role="status">
-            {summary.done} / {summary.total} goals · {summary.percent.toFixed(1)}%
-          </span>
         </div>
         {wakeLock !== 'off' && <p role="status" className="text-xs text-[var(--text-secondary)]">{WAKE_LOCK_COPY[wakeLock]}</p>}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              disabled={dayEntry.day <= 0}
-              onClick={() => setDay(dayEntry.day - 1)}
-              aria-label="Previous day"
-              className="lr-touch-target inline-flex items-center justify-center w-9 h-9 lr-btn-ghost disabled:opacity-40"
-            >
-              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <span className="font-display text-base font-bold uppercase tracking-[0.08em] text-[var(--accent-brass-strong)]">
-              Day {getDayRoman(dayEntry.day)} · Clockwork Schedule (0 – XIV)
-            </span>
-            <button
-              type="button"
-              disabled={dayEntry.day >= 14}
-              onClick={() => setDay(dayEntry.day + 1)}
-              aria-label="Next day"
-              className="lr-touch-target inline-flex items-center justify-center w-9 h-9 lr-btn-ghost disabled:opacity-40"
-            >
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          {!focusMode && <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              aria-expanded={showMatrix}
-              onClick={() => setShowMatrix((prev) => !prev)}
-              className={`lr-touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-clock font-bold uppercase tracking-wider ${
-                showMatrix ? 'lr-btn-active' : 'lr-btn-ghost'
-              }`}
-            >
-              <ChronostasisBoltIcon className="w-4 h-4 shrink-0" />
-              <span>{showMatrix ? 'Hide Route Matrix' : 'Day 0–14 Matrix'}</span>
-            </button>
-
-            <button
-              type="button"
-              aria-pressed={hideCompleted}
-              onClick={() => updatePreferences({ hideCompleted: !hideCompleted })}
-              className={`lr-touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-clock font-bold uppercase tracking-wider ${
-                hideCompleted ? 'lr-btn-active' : 'lr-btn-ghost'
-              }`}
-            >
-              <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Hide Completed</span>
-            </button>
-          </div>}
-        </div>
 
         {/* Horizontal Roman Clockwork Day Dial */}
         <div
@@ -1096,7 +1089,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                 }`}
               >
                 <span className="font-display text-sm font-bold">{roman}</span>
-                <span className="font-clock text-[9px] font-semibold uppercase tracking-wider opacity-80 mt-0.5">
+                <span className="font-clock text-[11px] font-semibold uppercase tracking-wider opacity-80 mt-0.5">
                   D{d.day}
                 </span>
                 {d.cutoffWarning && (
@@ -1144,11 +1137,11 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
       {/* Day Hero Banner */}
       {!focusMode && <section
         id={`day-${dayEntry.day}`}
-        className="lr-anchor lr-plate lr-boss-bar overflow-hidden"
+        className={`lr-anchor overflow-hidden ${dayEntry.cutoffWarning ? 'lr-plate-moment lr-boss-bar' : 'lr-plate'}`}
       >
-        <div className="relative h-24 sm:h-28 overflow-hidden">
+        <div className="relative h-16 sm:h-20 overflow-hidden">
           <DayHorizonBanner day={dayEntry.day} />
-          <div className="absolute inset-x-0 bottom-0 px-4 py-2 bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/90 to-transparent flex flex-wrap items-center justify-between gap-2">
+          <div className="absolute inset-x-0 bottom-0 px-4 py-1.5 bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/90 to-transparent flex flex-wrap items-center justify-between gap-2">
             <span className="lr-seal lr-seal-brass">
               Day {getDayRoman(dayEntry.day)} · {dayEntry.dayCode} · {dayEntry.regions}
             </span>
@@ -1158,7 +1151,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
           </div>
         </div>
 
-        <div className="p-4 sm:p-5 space-y-3">
+        <div className="p-4 space-y-2.5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)] leading-tight">
               <SpoilerText
@@ -1408,7 +1401,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                                 }`}
                               />
                               <span>
-                                Enemy Intel: {enemyDisplayName} · HP {enemyNormalHp}
+                                Libra Info: {enemyDisplayName} · HP {enemyNormalHp}
                               </span>
                               {enemyOpen ? (
                                 <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

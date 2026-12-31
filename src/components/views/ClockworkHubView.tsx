@@ -280,19 +280,12 @@ export function ClockworkHubView({
   return (
     <div className="space-y-6">
       {/* Open, Borderless Ark Horizon Main-Menu Title Lockup */}
-      <GameEmblem
-        activeDay={dayEntry.day}
-        dayCode={dayEntry.dayCode}
-        overallPercent={summary.percent}
-        scheduleDone={summary.schedule.done}
-        scheduleTotal={summary.schedule.total}
-        onContinueDay={() => onJumpToSchedule(dayEntry.day)}
-      />
+      <GameEmblem activeDay={dayEntry.day} />
 
       {/* Active Day Route + Edition Plate */}
       <section className="grid xl:grid-cols-[minmax(0,1.6fr)_minmax(260px,1fr)] gap-4">
-        {/* Active Day Hero */}
-        <div className="lr-plate lr-boss-bar flex flex-col overflow-hidden">
+        {/* Active Day Hero (Moment Card — Surface 3) */}
+        <div className="lr-plate-moment lr-boss-bar flex flex-col overflow-hidden">
           <div className="relative h-28 sm:h-32 overflow-hidden">
             <DayHorizonBanner day={dayEntry.day} />
             <div className="absolute inset-x-0 bottom-0 px-4 py-2 bg-gradient-to-t from-[var(--bg-surface)] via-[var(--bg-surface)]/90 to-transparent flex items-center justify-between gap-2">
@@ -317,7 +310,6 @@ export function ClockworkHubView({
               <p className="text-xs font-clock font-semibold uppercase tracking-wider text-[var(--accent-brass-strong)]">
                 {dayEntry.regions}
               </p>
-              <div className="lr-divider my-1" aria-hidden="true" />
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                 {cleanSpoilerText(dayEntry.summary, spoilerSafe)}
               </p>
@@ -443,7 +435,7 @@ export function ClockworkHubView({
                 className="lr-plate-subtle border-[var(--border-control)] p-3 text-left hover:border-[var(--accent-brass)] transition-colors group"
               >
                 <div className="flex items-center justify-between gap-1.5">
-                  <span className="text-[10px] font-clock font-bold uppercase tracking-[0.08em] text-[var(--text-muted)] group-hover:text-[var(--accent-brass-strong)] truncate">
+                  <span className="text-[11px] font-clock font-bold uppercase tracking-[0.08em] text-[var(--text-muted)] group-hover:text-[var(--accent-brass-strong)] truncate">
                     {cell.label}
                   </span>
                   <CellIcon className="w-4 h-4 shrink-0 text-[var(--accent-brass-strong)]" />
@@ -505,7 +497,7 @@ export function ClockworkHubView({
                     <span className="font-display text-base font-bold leading-none text-[var(--text-primary)]">
                       {roman}
                     </span>
-                    <span className="font-clock text-[10px] font-bold uppercase text-[var(--text-muted)]">
+                    <span className="font-clock text-[11px] font-bold uppercase text-[var(--text-muted)]">
                       D{d.day}
                     </span>
                   </span>

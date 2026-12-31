@@ -26,7 +26,7 @@ export function PlaystyleSelector({ showDescription = false }: { showDescription
       </select>
       {showDescription && (
         <p id={`${id}-help`} className="mt-1.5 text-xs text-[var(--text-secondary)]">
-          {PLAYSTYLES[playstyle].description} This setting stays on this device.
+          {PLAYSTYLES[playstyle].description}
         </p>
       )}
     </div>

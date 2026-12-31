@@ -194,7 +194,7 @@ export function ClockworkRightDock({
 
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="font-clock text-[10px] font-bold uppercase tracking-[0.11em] text-[var(--accent-brass-strong)] truncate">
+              <span className="font-clock text-[11px] font-bold uppercase tracking-[0.09em] text-[var(--accent-brass-strong)] truncate">
                 Doomsday Gauge
               </span>
               <span className="font-clock text-sm font-bold text-[var(--text-primary)]">
@@ -244,7 +244,7 @@ export function ClockworkRightDock({
               </svg>
             </div>
 
-            <div className="mt-1 flex items-center justify-between text-[10px] font-clock text-[var(--text-muted)]">
+            <div className="mt-1 flex items-center justify-between text-[11px] font-clock text-[var(--text-muted)]">
               <span>{PLAYSTYLES[playstyle].shortLabel}</span>
               <span className="font-bold text-[var(--text-secondary)]">
                 {summary.done}/{summary.total}
@@ -253,10 +253,10 @@ export function ClockworkRightDock({
           </div>
         </div>
 
-        {/* Live 3-Cell Engraved Counters */}
+        {/* Live 3-Cell Counters */}
         <dl className="mt-2.5 grid grid-cols-3 gap-1.5 text-center">
           <div className="lr-plate-inset px-1 py-1.5">
-            <dt className="text-[9px] font-clock uppercase tracking-wide text-[var(--text-muted)]">
+            <dt className="text-[11px] font-clock uppercase tracking-wide text-[var(--text-muted)]">
               Eradia
             </dt>
             <dd className="text-[11px] font-clock font-bold text-[var(--text-primary)] mt-0.5">
@@ -264,7 +264,7 @@ export function ClockworkRightDock({
             </dd>
           </div>
           <div className="lr-plate-inset px-1 py-1.5">
-            <dt className="text-[9px] font-clock uppercase tracking-wide text-[var(--text-muted)]">
+            <dt className="text-[11px] font-clock uppercase tracking-wide text-[var(--text-muted)]">
               Canvas
             </dt>
             <dd className="text-[11px] font-clock font-bold text-[var(--text-primary)] mt-0.5">
@@ -272,7 +272,7 @@ export function ClockworkRightDock({
             </dd>
           </div>
           <div className="lr-plate-inset px-1 py-1.5">
-            <dt className="text-[9px] font-clock uppercase tracking-wide text-[var(--text-muted)]">
+            <dt className="text-[11px] font-clock uppercase tracking-wide text-[var(--text-muted)]">
               Ω Lair
             </dt>
             <dd className="text-[11px] font-clock font-bold text-[var(--text-primary)] mt-0.5">
@@ -284,7 +284,7 @@ export function ClockworkRightDock({
 
       {/* LR Menu Section Header Bar */}
       <div className="px-3.5 pt-2 pb-1 flex items-center justify-between border-y border-[var(--menu-hairline)] bg-[var(--bg-inset)]">
-        <span className="font-clock text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+        <span className="font-clock text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]">
           Main Menu
         </span>
         <span className="font-display text-[11px] font-bold tracking-[0.08em] text-[var(--accent-brass-strong)]">
@@ -337,7 +337,7 @@ export function ClockworkRightDock({
                     <span className="block text-[13px] font-semibold leading-tight truncate">
                       {item.label}
                     </span>
-                    <span className="block text-[10px] font-clock text-[var(--text-muted)] leading-tight truncate mt-0.5">
+                    <span className="block text-[11px] font-clock text-[var(--text-muted)] leading-tight truncate mt-0.5">
                       {item.sublabel}
                     </span>
                   </span>

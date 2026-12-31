@@ -41,11 +41,6 @@ const DIAL_TICKS = ROMAN_HOURS.map((numeral, idx) => {
 
 interface GameEmblemProps {
   activeDay: number;
-  dayCode: string;
-  overallPercent: number;
-  scheduleDone: number;
-  scheduleTotal: number;
-  onContinueDay?: () => void;
 }
 
 /**
@@ -57,11 +52,6 @@ interface GameEmblemProps {
  */
 export const GameEmblem = memo(function GameEmblem({
   activeDay,
-  dayCode,
-  overallPercent,
-  scheduleDone,
-  scheduleTotal,
-  onContinueDay,
 }: GameEmblemProps) {
   const clampedDay = Math.max(0, Math.min(14, activeDay));
   const dialIndex = clampedDay >= 13 ? 0 : clampedDay;
@@ -438,42 +428,21 @@ export const GameEmblem = memo(function GameEmblem({
             <span className="h-[1.5px] flex-1 max-w-[440px] lr-horizon-rule" />
           </div>
 
-          <div className="flex flex-wrap items-center justify-center md:justify-between gap-x-4 gap-y-2">
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
-              <p className="m-0 font-display text-sm sm:text-base lg:text-lg font-bold uppercase tracking-[0.24em] text-[var(--accent-brass-strong)]">
-                FINAL FANTASY XIII
-              </p>
-              <span className="lr-day-readout-pill">
-                <span className="text-[var(--accent-brass-strong)]">Day {romanDay}</span>
-                <span aria-hidden="true" className="opacity-50">·</span>
-                <span>
-                  {clampedDay === 14
-                    ? 'Final Day'
-                    : clampedDay === 13
-                      ? 'Extra Day'
-                      : `${String(daysRemaining).padStart(2, '0')} Days Left`}
-                </span>
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+            <p className="m-0 font-display text-sm sm:text-base lg:text-lg font-bold uppercase tracking-[0.24em] text-[var(--accent-brass-strong)]">
+              FINAL FANTASY XIII
+            </p>
+            <span className="lr-day-readout-pill">
+              <span className="text-[var(--accent-brass-strong)]">Day {romanDay}</span>
+              <span aria-hidden="true" className="opacity-50">·</span>
+              <span>
+                {clampedDay === 14
+                  ? 'Final Day'
+                  : clampedDay === 13
+                    ? 'Extra Day'
+                    : `${String(daysRemaining).padStart(2, '0')} Days Left`}
               </span>
-            </div>
-
-            {/* Open Horizon Live Completion Strip */}
-            <div className="inline-flex flex-wrap items-center justify-center md:justify-end gap-2">
-              <span className="lr-seal lr-seal-ink">
-                Overall {overallPercent.toFixed(1)}%
-              </span>
-              <span className="lr-seal lr-seal-brass">
-                {scheduleDone}/{scheduleTotal} Schedule
-              </span>
-              {onContinueDay && (
-                <button
-                  type="button"
-                  onClick={onContinueDay}
-                  className="lr-touch-target lr-bevel-cta px-3.5 py-1.5 text-[11px]"
-                >
-                  <span>Resume {dayCode}</span>
-                </button>
-              )}
-            </div>
+            </span>
           </div>
         </div>
       </div>

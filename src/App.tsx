@@ -163,7 +163,7 @@ function OrbitalClockNav({
     >
       <span
         aria-hidden="true"
-        className={`font-clock text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)] pr-1.5 border-r border-[var(--border-subtle)] shrink-0 ${
+        className={`font-clock text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--accent-brass-strong)] pr-1.5 border-r border-[var(--border-subtle)] shrink-0 ${
           compact ? 'hidden sm:inline-block' : 'mr-1'
         }`}
       >
@@ -183,7 +183,7 @@ function OrbitalClockNav({
             aria-current={isSelected ? 'true' : undefined}
             title={`${d.dayCode} (${roman}): ${spoilerSafe ? d.safeTitle : d.realTitle}`}
             className={`lr-orbital-tick shrink-0 ${
-              compact ? 'flex-1 sm:flex-initial min-w-0 sm:min-w-[26px] px-0.5 sm:px-1.5 py-1 text-[10px] sm:text-[11px]' : 'min-w-[26px] px-1.5 py-0.5 text-[11px]'
+              compact ? 'flex-1 sm:flex-initial min-w-0 sm:min-w-[26px] px-0.5 sm:px-1.5 py-1 text-[11px]' : 'min-w-[26px] px-1.5 py-0.5 text-[11px]'
             } font-display font-bold tracking-[0.02em] sm:tracking-[0.04em] ${
               isSelected
                 ? 'bg-[var(--accent-brass)] text-[var(--accent-brass-ink)]'
@@ -567,7 +567,7 @@ export default function App() {
                       <span className="block font-display text-base sm:text-[17px] font-bold tracking-[0.04em] text-[var(--text-primary)] group-hover:text-[var(--accent-brass-strong)] leading-tight truncate">
                         LIGHTNING RETURNS
                       </span>
-                      <span className="block font-clock text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--accent-brass-strong)] leading-tight truncate">
+                      <span className="block font-clock text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--accent-brass-strong)] leading-tight truncate">
                         FFXIII · {activeView === 'hub' ? '100% Guide' : VIEW_LABELS[activeView]}
                       </span>
                     </button>
@@ -598,7 +598,7 @@ export default function App() {
                   aria-hidden="true"
                 />
                 <span className="hidden md:inline">Search</span>
-                <kbd className="hidden lg:inline-block ml-0.5 px-1 py-0.5 text-[10px] bg-[var(--bg-inset)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                <kbd className="hidden lg:inline-block ml-0.5 px-1 py-0.5 text-[11px] bg-[var(--bg-inset)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
                   ⌘K
                 </kbd>
               </button>
@@ -645,16 +645,18 @@ export default function App() {
             </div>
           </div>
 
-          {/* Compact Scrollable Doomsday 13-Day Roman-Numeral Orbital Strip (<xl viewports) */}
-          <div className="xl:hidden border-t border-[var(--menu-hairline)] bg-[var(--bg-inset)]">
-            <OrbitalClockNav
-              activeView={activeView}
-              activeDay={activeDay}
-              spoilerSafe={spoilerSafe}
-              compact
-              onJumpDay={handleJumpToSchedule}
-            />
-          </div>
+          {/* Compact Scrollable Doomsday 13-Day Roman-Numeral Orbital Strip (<xl viewports, hidden on Schedule which has its own dial) */}
+          {activeView !== 'schedule' && (
+            <div className="xl:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-inset)]">
+              <OrbitalClockNav
+                activeView={activeView}
+                activeDay={activeDay}
+                spoilerSafe={spoilerSafe}
+                compact
+                onJumpDay={handleJumpToSchedule}
+              />
+            </div>
+          )}
         </header>
 
         {/* Main Workspace (LEFT) + Pinned 252px Right Celestial Index Spine (RIGHT) */}
