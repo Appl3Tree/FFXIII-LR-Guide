@@ -214,7 +214,7 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
       open={open}
       onClose={onClose}
       title="Save & Sync"
-      subtitle="Keep your 100% checklist, scratchpad notes, and preferences safe across devices."
+      subtitle="Sign in to use your checklist, notes, and settings on more than one device."
     >
       <div className="space-y-4">
         {!firebaseEnabled ? (
@@ -226,13 +226,11 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
               />
               <div className="space-y-1.5 text-sm text-[var(--text-secondary)]">
                 <p className="font-semibold text-[var(--text-primary)]">
-                  Automatic Device Saving Active
+                  Saved on This Device
                 </p>
                 <p>
-                  Every checked quest, Last One kill, and day note is saved automatically on this
-                  device. Cloud account sync is not enabled on this edition, so you can use Backup
-                  &amp; Restore anytime to export a backup file or transfer your save to another
-                  device.
+                  Your checklist and notes are saved on this device. To keep a copy or move your progress
+                  to another device, save a backup file under Backup &amp; Restore.
                 </p>
               </div>
             </div>

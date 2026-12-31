@@ -140,11 +140,11 @@ export function SideQuestsView({ jumpRequest }: SideQuestsViewProps) {
         <div className="callout-crimson p-3.5 space-y-2 text-xs text-[var(--text-secondary)]">
           <div className="flex items-center gap-2 font-clock font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
             <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Single-Playthrough Cap: 64 on NG1 · 65 on NG+</span>
+            <span>Up to 64 on Your First Playthrough · 65 on New Game+</span>
           </div>
           <p className="text-[var(--text-primary)] leading-relaxed">
             <strong>The Avid Reader (#13)</strong> and <strong>To Save the Sinless (#14)</strong>{' '}
-            are mutually exclusive: you must intentionally read the journal and fail{' '}
+            can’t both be finished in one playthrough. Read the journal and fail{' '}
             <em>The Avid Reader</em> to unlock <em>To Save the Sinless</em>.{' '}
             <strong>Last One Standing (#59)</strong> requires all 31 Ω Last Ones (including 3 Final
             Day exclusives) plus Cactair, so it can only be turned in on <strong>New Game+</strong>.
@@ -190,7 +190,7 @@ export function SideQuestsView({ jumpRequest }: SideQuestsViewProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter by quest name, NPC giver, time window, or reward..."
+            placeholder="Filter by quest name, who gives it, time, or reward..."
             className="w-full pl-9 pr-20 py-2.5 text-base sm:text-sm lr-control placeholder:text-[var(--text-muted)]"
           />
           {query.length > 0 && (
@@ -231,7 +231,7 @@ export function SideQuestsView({ jumpRequest }: SideQuestsViewProps) {
                 missableOnly ? 'lr-btn-active' : 'lr-btn-ghost'
               }`}
             >
-              Missable / Failable Only
+              Missable Only
             </button>
             <button
               type="button"
@@ -357,7 +357,7 @@ export function SideQuestsView({ jumpRequest }: SideQuestsViewProps) {
 
                 {sq.mutuallyExclusiveWith && (
                   <div className="ml-7 callout-brass px-3 py-2 text-xs text-[var(--text-primary)]">
-                    <strong>Mutually Exclusive With:</strong> {sq.mutuallyExclusiveWith}
+                    <strong>Can’t finish both in one run:</strong> {sq.mutuallyExclusiveWith}
                   </div>
                 )}
               </li>

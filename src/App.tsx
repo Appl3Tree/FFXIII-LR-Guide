@@ -130,7 +130,7 @@ function ViewLoadingFallback({ label }: { label: string }) {
   return (
     <div className="lr-plate p-8 text-center space-y-2" role="status" aria-live="polite">
       <div className="font-clock text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent-brass-strong)]">
-        Winding the Clockwork…
+        Loading Guide…
       </div>
       <p className="text-sm text-[var(--text-secondary)]">Loading {label}</p>
     </div>
@@ -154,7 +154,7 @@ function OrbitalClockNav({
 }: OrbitalClockNavProps) {
   return (
     <nav
-      aria-label={compact ? 'Compact Doomsday 13-Day Orbital Clock Bar' : 'Doomsday 13-Day Orbital Clock Bar'}
+      aria-label="Jump to a walkthrough day"
       className={
         compact
           ? 'max-w-[1480px] mx-auto px-2 sm:px-4 py-1 flex items-center justify-between gap-0.5'
@@ -635,7 +635,7 @@ export default function App() {
                 type="button"
                 aria-expanded={drawerOpen}
                 aria-controls="celestial-drawer"
-                aria-label="Open Schemata & Celestial Index menu"
+                aria-label="Open Guide Menu"
                 onClick={() => setDrawerOpen(true)}
                 className="lg:hidden lr-touch-target inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-clock font-bold uppercase tracking-wider lr-btn-active"
               >
@@ -736,7 +736,7 @@ export default function App() {
 
           {/* Right-Docked 252px Celestial Index Spine (Desktop lg+) */}
           <aside
-            aria-label="Celestial Index"
+            aria-label="Guide Menu"
             className="hidden lg:block sticky top-[var(--lr-header-height)] h-[calc(100vh-var(--lr-header-height))]"
           >
             <ClockworkRightDock
@@ -763,7 +763,7 @@ export default function App() {
             id="celestial-drawer"
             role="dialog"
             aria-modal="true"
-            aria-label="Celestial Index"
+            aria-label="Guide Menu"
             tabIndex={-1}
             className="w-[272px] max-w-[85vw] h-full shadow-2xl"
           >

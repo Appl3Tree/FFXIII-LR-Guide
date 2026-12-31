@@ -58,7 +58,7 @@ export const UltimateLairSvg = memo(function UltimateLairSvg({
     <div
       tabIndex={0}
       role="region"
-      aria-label="Scrollable Ultimate Lair Floor 1 to 33 descent schematic"
+      aria-label="Scrollable Ultimate Lair Floor 1 to 33 floor map"
       className={`overflow-x-auto ${className}`}
     >
       <svg
@@ -68,9 +68,9 @@ export const UltimateLairSvg = memo(function UltimateLairSvg({
         className="w-full min-w-[660px] h-auto block"
         fill="none"
       >
-        <title id={titleId}>Ultimate Lair 33-Floor Descent Schematic</title>
+        <title id={titleId}>Ultimate Lair 33-Floor Map</title>
         <desc id={descId}>
-          Schematic of the Day 13 Extra Day Ultimate Lair showing Floors 1 to 28 Last Ones
+          Map of the Day 13 Extra Day Ultimate Lair showing Floors 1 to 28 Last Ones
           (highlighting mandatory Floor 16 Meonekton Omega), Floors 29 to 32 Treasure Sphere
           chambers, and Floor 33 {bossTitle}. Chronostasis is disabled and time ticks during battle.
         </desc>

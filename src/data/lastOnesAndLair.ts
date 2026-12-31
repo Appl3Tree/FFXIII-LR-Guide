@@ -14,7 +14,7 @@ export interface NonExtinguishableSpeciesEntry {
   id: string;
   species: string;
   region: LrRegion;
-  normalHp: string;
+  normalHp?: string;
   notes: string;
 }
 
@@ -555,13 +555,12 @@ export const NON_EXTINGUISHABLE_SPECIES: NonExtinguishableSpeciesEntry[] = [
     species: 'Fanatic',
     region: 'Luxerion',
     normalHp: '13,000',
-    notes: 'Children of Etro cultists prior to MQ 1-5; no Ω form.',
+    notes: 'Children of Etro cultists prior to Main Quest 1-5; no Ω form.',
   },
   {
     id: 'ne-slaughterhouse',
     species: 'Slaughterhouse Arena Variants',
     region: 'Yusnaan',
-    normalHp: 'Varies by match',
     notes: 'Arena matches never reduce field populations and never spawn Last Ones.',
   },
 ];
@@ -576,8 +575,8 @@ export const UNIQUE_ONE_SPAWNS: UniqueOneSpawnEntry[] = [
     region: 'Dead Dunes',
     hp: '200 (takes 1 damage per hit)',
     requiredForLastOneStanding: true,
-    locationAndWindow: 'Oasis Lighthouse sandstorm (dispel with Pilgrim’s Crux during MQ 5-6; available Day 1+)',
-    reward: 'Fragment of Kindness (MQ 5-6), Cactuar Doll, ATB Charge, Counterspell',
+    locationAndWindow: 'Oasis Lighthouse sandstorm (dispel with Pilgrim’s Crux during Main Quest 5-6; available Day 1+)',
+    reward: 'Fragment of Kindness (Main Quest 5-6), Cactuar Doll, ATB Charge, Counterspell',
   },
   {
     id: 'uq-aeronite',
@@ -605,7 +604,7 @@ export const UNIQUE_ONE_SPAWNS: UniqueOneSpawnEntry[] = [
     region: 'Yusnaan',
     hp: '100,000 (Normal)',
     requiredForLastOneStanding: false,
-    locationAndWindow: 'Slaughterhouse special match (19:00–03:00 during Tanbam’s Taboo after MQ 2-3)',
+    locationAndWindow: 'Slaughterhouse special match (19:00–03:00 during Tanbam’s Taboo after Main Quest 2-3)',
     reward: 'Completes Tanbam’s Taboo (4,200 Gil, Nickel Gear, Crystal Medal)',
   },
 ];

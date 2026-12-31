@@ -132,7 +132,7 @@ const CHECKS_BY_BLOCK: Readonly<Record<string, Readonly<Record<string, string>>>
     'wpn-demon-claw': 'Demon Claw spear — Ruffian Forge, Day 10+ (88,000 Gil)',
   },
   'day10-02': {
-    'route-seed-elixir': 'Claim the Seedhunter’s Elixir (100 Soul Seeds sold in NG1 / 80 in NG+)',
+    'route-seed-elixir': 'Claim the Seedhunter’s Elixir (sell 100 Soul Seeds)',
   },
   'day11-01': {
     'garb-09': 'Martial Monk — Day 11 Ark cube',
@@ -142,7 +142,7 @@ const CHECKS_BY_BLOCK: Readonly<Record<string, Readonly<Record<string, string>>>
     'pick-ark-quake': 'Quake — Day 12 Ark cube',
   },
   'day12-02': {
-    'acc-falcon-charm': 'Falcon Charm (or its NG+ upgrade) — claim after the flying superboss battle',
+    'acc-falcon-charm': 'Falcon Charm — claim after the flying superboss battle',
   },
   'day13-01': {
     'garb-10': 'Equilibrium+ — Extra Day Ark cube',
@@ -158,7 +158,7 @@ const CHECKS_BY_BLOCK: Readonly<Record<string, Readonly<Record<string, string>>>
   },
   'day13-03': {
     'garb-73': 'Ultimatus — Ultimate Lair Floor 33 reward',
-    'acc-diamond-matinee-necklace': 'Diamond Matinee Necklace (or its NG+ upgrade) — Ultimate Lair Floor 33 reward',
+    'acc-diamond-matinee-necklace': 'Diamond Matinee Necklace — Ultimate Lair Floor 33 reward',
   },
   'day14-01': {
     'pick-ark-silver-malistones': '5 Silver Malistones — Final Day Ark cube',

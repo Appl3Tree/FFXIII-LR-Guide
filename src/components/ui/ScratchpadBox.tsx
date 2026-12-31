@@ -13,7 +13,7 @@ interface ScratchpadBoxProps {
 export function ScratchpadBox({
   noteKey,
   label,
-  placeholder = 'Jot down EP plan, garb swaps, shop reminders, or quest timers...',
+  placeholder = 'Write down gear ideas, shop reminders, or quest deadlines...',
   rows = 3,
 }: ScratchpadBoxProps) {
   const { state, setNote, getAuthGeneration } = useGuideProgress();

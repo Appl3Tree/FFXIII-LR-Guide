@@ -33,13 +33,13 @@ const NAV_ITEMS: readonly NavEntry[] = [
   {
     id: 'schedule',
     label: 'Day 0–14 Schedule',
-    sublabel: 'Hourly Chronostasis',
+    sublabel: 'Hour-by-Hour Walkthrough',
     icon: ChronostasisBoltIcon,
   },
   {
     id: 'sidequests',
     label: 'Side Quests',
-    sublabel: '66 Quests · Eradia',
+    sublabel: '66 Quests',
     icon: SoulSeedOrbIcon,
   },
   {
@@ -51,20 +51,20 @@ const NAV_ITEMS: readonly NavEntry[] = [
   {
     id: 'lastones',
     label: 'Last Ones & Lair',
-    sublabel: '31 Ω · 33 Floors',
+    sublabel: '31 Last Ones · 33 Floors',
     icon: LastOneSkullCrystalIcon,
   },
-  { id: 'bestiary', label: 'Bestiary', sublabel: '56 Foes · Libra', icon: LibraEyeIcon },
+  { id: 'bestiary', label: 'Bestiary', sublabel: '56 Enemies', icon: LibraEyeIcon },
   {
     id: 'gear',
     label: 'Garbs, Gear & Shops',
-    sublabel: '92 Garbs · Schemata',
+    sublabel: '92 Garbs · Gear and Items',
     icon: SchemaGarbIcon,
   },
   {
     id: 'trophies',
     label: 'NG+ & Achievements',
-    sublabel: '42 / 43 · Easy OK',
+    sublabel: '42 or 43 Achievements',
     icon: HardModeCrownIcon,
   },
 ];
@@ -113,12 +113,12 @@ export function ClockworkRightDock({
       {isDrawer && (
         <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-brass)] bg-[var(--bg-elevated)]">
           <span className="font-display text-sm font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
-            Main Menu · Ark Index
+            Guide Menu
           </span>
           <button
             type="button"
             onClick={onCloseDrawer}
-            aria-label="Close Main Menu"
+            aria-label="Close Guide Menu"
             className="lr-touch-target inline-flex items-center justify-center w-9 h-9 lr-btn-ghost"
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -257,7 +257,7 @@ export function ClockworkRightDock({
         <dl className="mt-2.5 grid grid-cols-3 gap-1.5 text-center">
           <div className="lr-plate-inset px-1 py-1.5">
             <dt className="text-[11px] font-clock uppercase tracking-wide text-[var(--text-muted)]">
-              Eradia
+              Quests
             </dt>
             <dd className="text-[11px] font-clock font-bold text-[var(--text-primary)] mt-0.5">
               {summary.sideQuests.done}/{summary.sideQuests.total}
@@ -273,7 +273,7 @@ export function ClockworkRightDock({
           </div>
           <div className="lr-plate-inset px-1 py-1.5">
             <dt className="text-[11px] font-clock uppercase tracking-wide text-[var(--text-muted)]">
-              Ω Lair
+              Last Ones
             </dt>
             <dd className="text-[11px] font-clock font-bold text-[var(--text-primary)] mt-0.5">
               {summary.lastOnes.total ? `${summary.lastOnes.done}/${summary.lastOnes.total}` : '—'}
@@ -288,7 +288,7 @@ export function ClockworkRightDock({
           Main Menu
         </span>
         <span className="font-display text-[11px] font-bold tracking-[0.08em] text-[var(--accent-brass-strong)]">
-          Schemata Index
+          Walkthrough &amp; Lists
         </span>
       </div>
 
@@ -377,13 +377,13 @@ export function ClockworkRightDock({
           <button
             type="button"
             aria-pressed={isLightTheme}
-            aria-label={isLightTheme ? 'Switch to Eclipse Night dark theme' : 'Switch to Alabaster Day light theme'}
+            aria-label={isLightTheme ? 'Switch to dark theme' : 'Switch to light theme'}
             onClick={() => updatePreferences({ theme: isLightTheme ? 'dark' : 'light' })}
             className="lr-touch-target inline-flex items-center justify-center gap-1 px-1.5 py-2 text-[11px] font-clock font-bold uppercase tracking-wide lr-btn-ghost aria-pressed:border-[var(--accent-brass-strong)]"
-            title={isLightTheme ? 'Alabaster Day (Light) active — switch to Eclipse Night' : 'Eclipse Night (Dark) active — switch to Alabaster Day'}
+            title={isLightTheme ? 'Switch to dark theme' : 'Switch to light theme'}
           >
             <EclipseThemeIcon isLight={isLightTheme} className="w-3.5 h-3.5 shrink-0" />
-            <span>{isLightTheme ? 'Alabaster' : 'Eclipse'}</span>
+            <span>{isLightTheme ? 'Light' : 'Dark'}</span>
           </button>
         </div>
 
@@ -396,7 +396,7 @@ export function ClockworkRightDock({
           className="lr-touch-target w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-[11px] font-clock font-bold uppercase tracking-wider lr-btn-ghost"
         >
           <ArkChestIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0" />
-          <span>Ark Vault Backup</span>
+          <span>Backup &amp; Restore</span>
         </button>
       </div>
     </div>

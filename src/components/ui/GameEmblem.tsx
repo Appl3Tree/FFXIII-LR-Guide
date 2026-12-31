@@ -67,7 +67,7 @@ export const GameEmblem = memo(function GameEmblem({
 
   return (
     <section
-      aria-label="Lightning Returns: Final Fantasy XIII Title Lockup"
+      aria-label="Lightning Returns: Final Fantasy XIII"
       className="lr-ark-horizon relative overflow-x-clip py-3 sm:py-5"
     >
       {/* Atmospheric open Ark filigree background arcs (borderless) */}

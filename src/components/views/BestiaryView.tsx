@@ -135,7 +135,7 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
           <div>
             <span className="inline-flex items-center gap-1.5 font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
               <LibraEyeIcon className="w-4 h-4 shrink-0" />
-              <span>Combat Reference · Open by Default</span>
+              <span>Enemy Stats and Battle Tips</span>
             </span>
             <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)] mt-0.5">
               Complete Bestiary ({LR_BESTIARY.length} Foes)
@@ -160,9 +160,8 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
         <div className="lr-divider" aria-hidden="true" />
 
         <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-          All base HP figures reflect Normal difficulty Days 1–6 baselines. Every entry displays
-          6-element damage affinities, verbatim Stagger conditions, and Normal / Hard / Ω drops open
-          by default for fast mid-combat lookup.
+          Unless noted, HP is for Normal difficulty on Days 1–6. Each entry shows how the enemy takes
+          all six types of damage, how to stagger it, and what it drops on Normal, on Hard, and as a Last One.
         </p>
 
         {showScaling && (
@@ -430,7 +429,7 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
                       className="callout-crimson p-3"
                     >
                       <summary className="cursor-pointer font-clock text-xs font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)] select-none">
-                        Boss Telegraphs &amp; Phase Tactics ({enemy.bossTelegraphs!.length} notes)
+                        Boss Attacks &amp; Tips ({enemy.bossTelegraphs!.length})
                       </summary>
                       <ul className="mt-2.5 space-y-1.5 text-xs text-[var(--text-primary)] list-disc pl-4 leading-relaxed">
                         {enemy.bossTelegraphs!.map((note) => (

@@ -18,16 +18,16 @@ interface SpanBlock {
 
 const SCHEDULE_SPANS: readonly SpanBlock[] = [
   { lane: 1, dayStart: 0, dayEnd: 0, label: 'Prologue', accent: 'slate' },
-  { lane: 0, dayStart: 1, dayEnd: 1, label: 'MQ 1-1/1-2', accent: 'crimson' },
+  { lane: 0, dayStart: 1, dayEnd: 1, label: 'Arrival & Tail', accent: 'crimson' },
   { lane: 2, dayStart: 2, dayEnd: 3, label: 'Chocobo & Moogles', accent: 'brass' },
-  { lane: 0, dayStart: 2, dayEnd: 3, label: 'Codes → MQ 1-5 Boss', accent: 'brass' },
-  { lane: 1, dayStart: 4, dayEnd: 5, label: 'MQ 2-1..2-3 & Fireworks', accent: 'crimson' },
-  { lane: 3, dayStart: 5, dayEnd: 6, label: 'Ruins → MQ 4-5 Boss', accent: 'crimson' },
-  { lane: 2, dayStart: 7, dayEnd: 7, label: 'MQ 3-3 Boss', accent: 'brass' },
+  { lane: 0, dayStart: 2, dayEnd: 3, label: 'Codes → Lux. Boss', accent: 'brass' },
+  { lane: 1, dayStart: 4, dayEnd: 5, label: 'Yusnaan & Show', accent: 'crimson' },
+  { lane: 3, dayStart: 5, dayEnd: 6, label: 'Ruins → Dunes Boss', accent: 'crimson' },
+  { lane: 2, dayStart: 7, dayEnd: 7, label: 'Temple Boss', accent: 'brass' },
   { lane: 3, dayStart: 7, dayEnd: 7, label: 'Cactair', accent: 'slate' },
   { lane: 0, dayStart: 8, dayEnd: 8, label: 'Warren', accent: 'brass' },
   { lane: 1, dayStart: 9, dayEnd: 9, label: 'Roadworks', accent: 'brass' },
-  { lane: 2, dayStart: 10, dayEnd: 10, label: 'MQ 5 Done', accent: 'brass' },
+  { lane: 2, dayStart: 10, dayEnd: 10, label: '5 Soul Frags', accent: 'brass' },
   { lane: 0, dayStart: 11, dayEnd: 12, label: 'Multi-Day & Sinless', accent: 'brass' },
   { lane: 3, dayStart: 12, dayEnd: 12, label: 'Flying Boss', accent: 'crimson' },
   { lane: 3, dayStart: 13, dayEnd: 13, label: 'Lair F1–33', accent: 'crimson' },
@@ -81,7 +81,7 @@ export const ScheduleMatrixSvg = memo(function ScheduleMatrixSvg({
       ref={scrollerRef}
       tabIndex={0}
       role="region"
-      aria-label="Scrollable Day 0 to 14 regional schedule schematic"
+      aria-label="Scrollable Day 0 to 14 regional route map"
       className={`overflow-x-auto ${className}`}
     >
       <svg
@@ -93,7 +93,7 @@ export const ScheduleMatrixSvg = memo(function ScheduleMatrixSvg({
       >
         <title id={titleId}>Day 0 to Day 14 Regional Route and Cutoff Matrix</title>
         <desc id={descId}>
-          Schematic mapping the optimal 15-day Lightning Returns schedule across Luxerion, Yusnaan,
+          Map showing the 15-day Lightning Returns route across Luxerion, Yusnaan,
           Wildlands, Dead Dunes, and the Final Day, highlighting Day 1, Day 4, Day 6, Day 9, Day 12,
           Day 13 Ultimate Lair, and Day 14 Final Day cutoff windows.
         </desc>

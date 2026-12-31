@@ -1,12 +1,14 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { BeforeYouLeaveGate } from '../src/components/ui/BeforeYouLeaveGate';
 import { BossQuickCard } from '../src/components/ui/BossQuickCard';
+import { ScheduleWalkthroughView } from '../src/components/views/ScheduleWalkthroughView';
 import { getPlaystyleSummary } from '../src/data/companionProgress';
 import { getDayCutoffGates, getNextMissableCutoff, type EvaluatedCutoffGate } from '../src/data/cutoffGates';
 import { DAYS_WALKTHROUGH } from '../src/data/daysWalkthrough';
 import { ALL_SIDE_QUEST_IDS, PS3_PLATINUM_ID } from '../src/data/progressIds';
+import { GuideProgressProvider } from '../src/hooks/useGuideProgress';
 import { createCompanionStore } from '../src/lib/companionStorage';
 import { createDefaultState, getLocalStorageKey, hashPersistedState, parsePersistedState } from '../src/lib/storage';
 import { GuideSyncEngine, type CloudSyncAdapter } from '../src/lib/syncEngine';
@@ -194,6 +196,29 @@ describe('playstyle targets and cutoff gates', () => {
     const [belowQuota] = getDayCutoffGates(12, { ...mustComplete, ...questChecks }, 'platinum');
     expect(belowQuota.safeToAdvance).toBe(false);
     expect(belowQuota.extraRemaining[0]).toContain('49/50');
+  });
+
+  it('keeps later Ark stock and Lair rules out of early walkthrough days', () => {
+    const tab = browserTab();
+    function renderDay(activeDay: number) {
+      tab.localStorage.setItem(getLocalStorageKey(null), JSON.stringify({ preferences: { activeDay } }));
+      return renderToStaticMarkup(createElement(GuideProgressProvider, {
+        children: createElement(ScheduleWalkthroughView, { jumpRequest: null }),
+      }));
+    }
+
+    vi.stubGlobal('window', tab);
+    try {
+      const opening = renderDay(1);
+      expect(opening).toContain('stop the clock for 30 in-game minutes');
+      expect(opening).not.toMatch(/Phoenix Wing|Proof of Overcoming Limits|Chronostasis is disabled inside/);
+      const restock = renderDay(6);
+      expect(restock).toContain('Phoenix Wing');
+      expect(restock).not.toContain('Ultimate Lair');
+      expect(renderDay(13)).toContain('world clock keeps ticking during combat');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('shows useful boss tactics without revealing the identity in spoiler-safe markup', () => {

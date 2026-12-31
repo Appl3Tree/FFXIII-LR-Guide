@@ -545,7 +545,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                     </p>
                   )}
                   <p className="text-xs text-[var(--text-secondary)]">
-                    <strong>Source:</strong> {cleanSpoilerText(g.source, spoilerSafe)}
+                    <strong>Where to Get It:</strong> {cleanSpoilerText(g.source, spoilerSafe)}
                   </p>
                   {g.notes && (
                     <p className="text-xs text-[var(--text-muted)]">
@@ -587,7 +587,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                     <strong>Passive:</strong> {cleanSpoilerText(w.autoAbility, spoilerSafe)}
                   </p>
                   <p className="text-xs text-[var(--text-secondary)]">
-                    <strong>Source:</strong> {cleanSpoilerText(w.source, spoilerSafe)}
+                    <strong>Where to Get It:</strong> {cleanSpoilerText(w.source, spoilerSafe)}
                   </p>
                   {w.ngPlusUpgradeCap && (
                     <p className="text-xs font-clock text-[var(--text-muted)]">
@@ -625,7 +625,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                     <strong>Passive:</strong> {cleanSpoilerText(s.autoAbility, spoilerSafe)}
                   </p>
                   <p className="text-xs text-[var(--text-secondary)]">
-                    <strong>Source:</strong> {cleanSpoilerText(s.source, spoilerSafe)}
+                    <strong>Where to Get It:</strong> {cleanSpoilerText(s.source, spoilerSafe)}
                   </p>
                   {s.ngPlusUpgradeCap && (
                     <p className="text-xs font-clock text-[var(--text-muted)]">
@@ -655,7 +655,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                     </p>
                   )}
                   <p className="text-xs text-[var(--text-secondary)]">
-                    <strong>Source:</strong> {cleanSpoilerText(a.source, spoilerSafe)}
+                    <strong>Where to Get It:</strong> {cleanSpoilerText(a.source, spoilerSafe)}
                     {a.price ? ` (${a.price})` : ''}
                   </p>
                   {renderDropChips(a.droppedBy)}
@@ -676,7 +676,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
                     {cleanSpoilerText(it.effect, spoilerSafe)}
                   </p>
                   <p className="text-xs text-[var(--text-secondary)]">
-                    <strong>Source:</strong> {cleanSpoilerText(it.source, spoilerSafe)}
+                    <strong>Where to Get It:</strong> {cleanSpoilerText(it.source, spoilerSafe)}
                     {it.price ? ` · ${it.price}` : ''}
                   </p>
                   {it.notes && (

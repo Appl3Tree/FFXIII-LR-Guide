@@ -132,7 +132,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
         setCopied(false);
       }, 2400);
     } catch {
-      setErrorMessage('Could not copy automatically. Use Download Backup File instead.');
+      setErrorMessage('Could not copy the backup text. Use Save Backup File instead.');
     }
   };
 
@@ -193,7 +193,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       open={open}
       onClose={onClose}
       title="Backup & Restore"
-      subtitle="Save a portable copy of your checklist progress and scratchpad notes, or restore an earlier backup."
+      subtitle="Save a copy of your checklist, notes, and settings, or load a backup you saved earlier."
     >
       <div className="space-y-5">
         {statusMessage && (
@@ -211,11 +211,10 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
         {/* Export Backup */}
         <section className="space-y-2.5">
           <h3 className="font-clock text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-brass-strong)]">
-            1. Export Current Progress
+            1. Back Up Your Progress
           </h3>
           <p className="text-xs text-[var(--text-secondary)]">
-            Download a portable backup file containing all checked tasks, day scratchpads, and
-            display preferences.
+            Save a backup file to keep a copy or move your progress to another device.
           </p>
           <div className="flex flex-wrap gap-2.5">
             <button
@@ -224,7 +223,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               className="lr-touch-target lr-bevel-cta px-4 py-2.5 text-xs"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
-              <span>Download Backup File</span>
+              <span>Save Backup File</span>
             </button>
             <button
               type="button"
@@ -256,7 +255,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               className="lr-touch-target inline-flex items-center gap-2 px-3.5 py-2 text-xs font-clock font-bold uppercase tracking-wider lr-btn-ghost cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Choose Backup File</span>
+              <span>Load Backup File</span>
             </label>
             <input
               id={fileInputId}
@@ -281,7 +280,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
                 htmlFor={pasteId}
                 className="block text-xs font-clock font-semibold text-[var(--text-secondary)]"
               >
-                Paste exported backup text below
+                Paste your saved backup text below
               </label>
               <textarea
                 id={pasteId}

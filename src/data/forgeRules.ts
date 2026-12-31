@@ -155,7 +155,7 @@ export const LR_FORGE_UPGRADE_RULES: LrForgeUpgradeRules = {
       achievementId: 'ach-lr-29',
       name: 'Expert Craftsman',
       requirement: 'Upgrade Head Accessories 30 times by re-collecting duplicates in NG+.',
-      fastestEasyTip: 'Collect 30+ unique Head Accessories in NG1, then re-open their spheres/boss drops on NG+ (Armbands give 1,500 Gil and do NOT count!).',
+      fastestEasyTip: 'Collect 30 or more different Head Accessories during your first playthrough, then re-open their spheres or repeat boss drops on New Game+ (Armbands give 1,500 Gil and do NOT count).',
     },
   ],
   pcDlcClaimProcedure:

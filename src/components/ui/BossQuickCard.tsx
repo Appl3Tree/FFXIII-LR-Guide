@@ -5,17 +5,17 @@ import { SpoilerText } from './SpoilerText';
 
 const FIELDS = [
   ['weakness', 'Weakness'],
-  ['resistances', 'Immune / Absorb / Resist'],
-  ['reward', 'Key Drop / Reward'],
-  ['stagger', 'Stagger / Break Trigger'],
-  ['warning', 'Kill-Move Warning'],
+  ['resistances', 'What Doesn’t Work'],
+  ['reward', 'Rewards'],
+  ['stagger', 'How to Stagger'],
+  ['warning', 'Watch Out For'],
 ] as const;
 
 export function BossQuickCard({ card, spoilerSafe }: { card: BossQuickCardData; spoilerSafe: boolean }) {
   return (
-    <aside aria-label="Boss Quick-Card" className="lr-plate-inset p-3 sm:ml-7 space-y-2 border-[var(--border-brass)]">
+    <aside aria-label="Quick Boss Tips" className="lr-plate-inset p-3 sm:ml-7 space-y-2 border-[var(--border-brass)]">
       <h4 className="flex items-center gap-1.5 font-clock text-xs font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
-        <LibraEyeIcon className="w-4 h-4 shrink-0" /> Boss Quick-Card
+        <LibraEyeIcon className="w-4 h-4 shrink-0" /> Quick Boss Tips
       </h4>
       <dl className="grid sm:grid-cols-2 xl:grid-cols-3 gap-2 text-xs text-[var(--text-primary)]">
         {FIELDS.map(([key, label]) => (

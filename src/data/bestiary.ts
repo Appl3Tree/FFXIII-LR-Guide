@@ -59,7 +59,7 @@ export const BESTIARY_SCALING_NOTES: BestiaryScalingNotes = {
     {
       difficulty: 'Normal',
       hpMultiplier: '×1.0',
-      note: 'Canonical baseline used for all Bestiary HP values.',
+      note: 'Standard Normal HP values shown across the Bestiary.',
     },
     {
       difficulty: 'Hard',
@@ -504,7 +504,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       Magic: 'Resistant',
     },
     staggerCondition: 'Deal physical or magic damage (Fire is stronger); repeat during the first stagger. Takes 1 damage per hit until broken/multi-hit.',
-    normalDrops: 'Fragment of Kindness (MQ 5-6), Cactuar Doll, ATB Charge, Counterspell',
+    normalDrops: 'Fragment of Kindness (Main Quest 5-6), Cactuar Doll, ATB Charge, Counterspell',
     dayScalingNote: 'One-off unique monster inside the Oasis Lighthouse sandstorm (dispel with Pilgrim’s Crux). NOT Cactuar Ω, but strictly REQUIRED for Last One Standing!',
     isBoss: true,
   },
@@ -760,7 +760,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     normalDrops: 'Organic Carapace, Mediguard, Poisonga, Heavy Guard (Day 7+), Gold Malistone (Day 7+)',
     hardDrops: 'Orichalc Malistone, Life Smeltwater',
     omegaDrop: 'Toasty Shawl (Head); Heavy Guard, Platinum Malistone (Hard: Orichalc Malistone / Life Smeltwater)',
-    dayScalingNote: 'Spawns in Yusnaan, Dead Dunes (including Adonis’s Audition / MQ 4-2 near God’s Wrath), and highways.',
+    dayScalingNote: 'Spawns in Yusnaan, Dead Dunes (including Adonis’s Audition / Main Quest 4-2 near God’s Wrath), and highways.',
   },
   {
     id: 'enemy-chocobo-eater',
@@ -781,7 +781,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     normalDrops: 'Green Monster Moss, Magnet, Blizzara, Blizzaga (Day 7+), Platinum Malistone (Day 10+)',
     hardDrops: 'Orichalc Malistone, Soul Smeltwater',
     omegaDrop: 'Crippling Hood (Head); Magnet, Platinum Malistone (Hard: Orichalc Malistone / Soul Smeltwater)',
-    dayScalingNote: 'Spawns in Eremite Plains and highways; also encountered at half HP during Wildlands MQ 3-1 (City of Ruins). Note: claimed Lightning weakness on the MQ 3-1 story encounter is unconfirmed across independent sources.',
+    dayScalingNote: 'Spawns in Eremite Plains and highways; also encountered at half HP during Wildlands Main Quest 3-1 (City of Ruins).',
   },
   {
     id: 'enemy-earth-eater',
@@ -907,7 +907,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     staggerCondition: 'Deal physical or Lightning damage immediately after its attack (same rule as Desdemona; completely immune to status ailments).',
     normalDrops: 'None (quest victory awards 4,200 Gil, Nickel Gear, and Crystal Medal)',
     bossTelegraphs: [
-      'One-off Slaughterhouse Arena quest boss during Tanbam’s Taboo (19:00–03:00 after MQ 2-3).',
+      'One-off Slaughterhouse Arena quest boss during Tanbam’s Taboo (19:00–03:00 after Main Quest 2-3).',
       'Immune to all debuffs — rely on Ice/Wind magic weakness, Perfect Guards, and rapid Overclock bursts.',
     ],
     dayScalingNote: 'Unique one-off Arena encounter; no Ω form.',
@@ -1013,7 +1013,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     staggerCondition: 'Deal physical/magic damage or Guard its strikes, then attack during the first stagger.',
     normalDrops: 'Bronzed Medal, Deprotect, Deshell, Sickle of the Faithful (rare weapon)',
     hardDrops: 'Shield Polisher',
-    dayScalingNote: 'Human cultist unit in Luxerion prior to completing MQ 1-5. Non-extinguishable.',
+    dayScalingNote: 'Human cultist unit in Luxerion prior to completing Main Quest 1-5. Non-extinguishable.',
   },
 
   // =========================================================================
@@ -1044,7 +1044,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       'Meteor Javelin launches Lightning and prevents guarding if it connects — prioritize a clean Perfect Guard rather than trying to race the cast.',
       'Exploit Lightning weakness (150%) while avoiding Wind (50%).',
     ],
-    dayScalingNote: 'Fought during MQ 1-5 on Days 1–6 (256,000 Easy / 320,000 Normal / 1,120,000 Hard). Strictly on Day 7, he upgrades into Noel+ (860,000 Normal, drops Endless Paradox).',
+    dayScalingNote: 'Fought during Main Quest 1-5 on Days 1–6 (256,000 Easy / 320,000 Normal / 1,120,000 Hard). Strictly on Day 7, he upgrades into Noel+ (860,000 Normal, drops Endless Paradox).',
     isBoss: true,
   },
   {
@@ -1070,7 +1070,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       'Shares the exact move set and Lightning weakness (150%) of the Days 1–6 encounter, with much higher HP and higher status resistance.',
       'Perfect Guard Meteor Javelin after Blessing of Shadows to prevent getting launched out of guard stance.',
     ],
-    dayScalingNote: 'Replaces the base MQ 1-5 boss from Day 7 through Day 12 (688,000 Easy / 860,000 Normal / 3,010,000 Hard). Drops Endless Paradox instead of Shadow Hunter.',
+    dayScalingNote: 'Replaces the base Main Quest 1-5 boss from Day 7 through Day 12 (688,000 Easy / 860,000 Normal / 3,010,000 Hard). Drops Endless Paradox instead of Shadow Hunter.',
     isBoss: true,
   },
   {
@@ -1122,7 +1122,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     bossTelegraphs: [
       'Begins on Day 6 (not Day 7!). Retains Fire weakness (150%), 90% Ice resistance, and Recast/Riposte counter stances with elevated HP and attack power.',
     ],
-    dayScalingNote: 'MQ 2-3 Day 6–9 upgraded form (560,000 Easy / 700,000 Normal / 2,450,000 Hard). Clear Yusnaan by Day 5 to face the 400,000 Normal baseline instead.',
+    dayScalingNote: 'Main Quest 2-3 Day 6–9 upgraded form (560,000 Easy / 700,000 Normal / 2,450,000 Hard). Clear Yusnaan by Day 5 to face the 400,000 Normal baseline instead.',
     isBoss: true,
   },
   {
@@ -1145,9 +1145,9 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     normalDrops: 'Ghostly Hood (guaranteed Head Accessory pickup)',
     hardDrops: 'Chill, Crystal Malistone, Life Smeltwater',
     bossTelegraphs: [
-      'Highest day-scaled tier of the MQ 2-3 boss (800,000 Easy / 1,000,000 Normal / 3,500,000 Hard). Punishes mistimed Recast/Riposte counters severely; maintain Fire bursts during Chaos Charge.',
+      'Highest day-scaled tier of the Main Quest 2-3 boss (800,000 Easy / 1,000,000 Normal / 3,500,000 Hard). Punishes mistimed Recast/Riposte counters severely; maintain Fire bursts during Chaos Charge.',
     ],
-    dayScalingNote: 'MQ 2-3 Days 10–12 tier (800,000 Easy / 1,000,000 Normal / 3,500,000 Hard). Identical Ghostly Hood drop to earlier tiers.',
+    dayScalingNote: 'Main Quest 2-3 Days 10–12 tier (800,000 Easy / 1,000,000 Normal / 3,500,000 Hard). Identical Ghostly Hood drop to earlier tiers.',
     isBoss: true,
   },
   {
@@ -1170,7 +1170,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     normalDrops: "Chaos's Revenge (guaranteed red-sparkle weapon pickup — Quick Stagger 75%!)",
     hardDrops: 'Flare, Crystal Malistone, Demonic Forgefire',
     bossTelegraphs: [
-      'Commando mode opens with Megaflare — immediately switch to your defensive Schema and Perfect Guard it. Follow with physical combos to build Stagger.',
+      'Commando mode opens with Megaflare — immediately switch to your defensive setup and Perfect Guard it. Follow with physical combos to build Stagger.',
       'Ravager mode announces "Readying..." → "Gathering energy..." → "Ready!", unleashing 3–4 random casts of Flare, Chill, Surge, and Tornado. Build stagger with elemental magic.',
       'Below ~66% HP he accelerates; near ~33% HP he uses Absolution (cleanses debuffs), Body and Soul (heals/buffs), and Invigorate (refreshes stagger gauge). Veil renders status ailments impractical.',
       'Pop Overclock immediately after any Stagger to melt his relatively compact 230,000 Normal HP bar.',
@@ -1202,7 +1202,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       'Breath of Rancor and Séance inflict severe ailments; Séance → Shadow Clan is his most dangerous combo.',
       'Bring Wind spells (150% weakness) and Perfect Guard Séance / Shadow Clan rather than getting locked down by Pain or Fog.',
     ],
-    dayScalingNote: 'Fought in the Clavis Chamber during MQ 4-5 on Days 1–6 (304,000 Easy / 380,000 Normal / 1,330,000 Hard). Strictly on Day 7, Parandus replaces Grendel (480,000 Normal on Days 7–9; 600,000 Normal on Days 10–12).',
+    dayScalingNote: 'Fought in the Clavis Chamber during Main Quest 4-5 on Days 1–6 (304,000 Easy / 380,000 Normal / 1,330,000 Hard). Strictly on Day 7, Parandus replaces Grendel (480,000 Normal on Days 7–9; 600,000 Normal on Days 10–12).',
     isBoss: true,
   },
   {
@@ -1228,7 +1228,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       'Uses the exact Protective Circle, Breath of Rancor, and Séance → Shadow Clan rotation as Grendel, with higher HP across two day bands.',
       'Scales up on Days 10–12: 480,000 Normal (384,000 Easy / 1,680,000 Hard) on Days 7–9, rising to 600,000 Normal (480,000 Easy / 2,100,000 Hard) on Days 10–12. Exploit Wind weakness (150%) and break Protective Circle during Séance.',
     ],
-    dayScalingNote: 'Replaces Grendel in Dead Dunes MQ 4-5 strictly from Day 7 onward: Days 7–9 = 480,000 Normal (384k Easy / 1.68M Hard); Days 10–12 = 600,000 Normal (480k Easy / 2.1M Hard). Drops Preta Hood (2nd: Preta Hood+; 3rd: Preta Crown).',
+    dayScalingNote: 'Replaces Grendel in Dead Dunes Main Quest 4-5 strictly from Day 7 onward: Days 7–9 = 480,000 Normal (384k Easy / 1.68M Hard); Days 10–12 = 600,000 Normal (480k Easy / 2.1M Hard). Drops Preta Hood (2nd: Preta Hood+; 3rd: Preta Crown).',
     isBoss: true,
   },
 
@@ -1289,7 +1289,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       'Escalating status resistances across phases: Poison resistance climbs 80% → 90% → 95% (other debuffs 60% → 70% → 80%; Dispel immune) — pair Carmen’s Dance (+100% ailment dmg / +25% duration) or rapid multi-casts to stick Poison cleanly on Stagger 3.',
       'Meteor countdown: "Meteor unleashed" → "Words of power intoned..." → "Gathering energy..." → "Invoking Meteor..." → "Meteor." Escalates Meteor → Mega → Giga → Tera → Exa Meteor (3,000 × 1/2/4/8/16 hits) and ignores normal resistances — ALWAYS keep Defaith applied!',
       'During Stagger 1 (Foggy), Ereshkigal loses spells and loops floor-wide Grand Impulse — stay airborne with spells or Light Slash to dodge completely while spiking Stagger. Stagger 2 removes Fog (Unshelled); Stagger 3 (Unprotected, 60s) breaks all barriers so Poison (~0.5% max HP/sec), Deprotect, and Imperil melt it in Overclock.',
-      'Below 50% HP, Awakening permanently stops barrier deployment, doubles STR/MAG, speeds up actions, upgrades Judgment → Final Judgment (3-hit) and Trine → Hexine (6 orbs), and unlocks Super Nova (ignores resistance; mitigate with Defaith).',
+      'Below 50% HP, Awakening permanently stops barrier deployment, doubles Strength and Magic, speeds up actions, upgrades Judgment to Final Judgment (3-hit) and Trine to Hexine (6 orbs), and unlocks Super Nova (ignores ordinary resistance; reduce its damage with Defaith).',
     ],
     dayScalingNote: 'Fixed HP on Day 13 Extra Day (Ultimate Lair Floor 33). Defeating it unlocks Monster Bane and Holy Garb of Destruction (it is not required to trigger Bhunivelze+ on NG+).',
     isBoss: true,

@@ -134,11 +134,11 @@ const BEFORE_BLOCK: readonly CutoffGateSpec[] = [
     id: 'gate-day04-stage-cue',
     day: 4,
     beforeBlockId: 'day04-04',
-    title: 'Before the show — MQ 2-3 handoff',
+    title: 'Before the show — Main Quest 2-3 handoff',
     deadlineLabel: 'Day 4 · 02:45–03:00 — stage cue',
     cutoff: 'timed',
     required: ['sq-22', 'route-fireworks-delivered'],
-    note: 'Finish The Fighting Actress and equip Midnight Mauve as the default Schema before speaking to Sarzhak. Femme Fatale is awarded when the show starts, not before.',
+    note: 'Finish The Fighting Actress and set Midnight Mauve as your default outfit before speaking to Sarzhak. Femme Fatale is awarded when the show starts, not before.',
   },
   {
     id: 'gate-day05-diviner',
@@ -158,7 +158,7 @@ const BEFORE_BLOCK: readonly CutoffGateSpec[] = [
     cutoff: 'action',
     required: ['day06-01'],
     extended: ['sq-60'],
-    note: 'Fang leaves after the shrine boss. If hunting Skeleton Ω with her, stockpile 25 Dead Man’s Teeth and 28 Yellowed Skulls first. You can leave this Last One until the Lair instead.',
+    note: 'Fang leaves after the shrine boss. If you want her help hunting Skeleton Ω, collect 25 Dead Man’s Teeth and 28 Yellowed Skulls before you finish the hunt. You can also leave it for later.',
   },
   {
     id: 'gate-day09-journal',

@@ -6,9 +6,9 @@ import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { ModalShell } from './ModalShell';
 
 const CUTOFF_LABELS: Record<string, string> = {
-  'cutoff-day1-whither-faith': 'Day 1: Whither Faith (23:45 hard fail)',
-  'cutoff-day1-holmes': 'Day 1: Where Are You, Holmes? (06:00 expiry)',
-  'cutoff-avid-reader-sinless': 'Luxerion: The Avid Reader ↔ To Save the Sinless mutual exclusion',
+  'cutoff-day1-whither-faith': 'Day 1: Finish Whither Faith before 23:45',
+  'cutoff-day1-holmes': 'Day 1: Finish Where Are You, Holmes? before 06:00',
+  'cutoff-avid-reader-sinless': 'Luxerion: Choose The Avid Reader or To Save the Sinless',
   'cutoff-day4-fireworks': 'Day 4: Yusnaan Fireworks Missables (00:30 cutoff)',
   'cutoff-day6-boss-tier': 'Day 6: Main Quest Boss Tier 1 Window',
   'cutoff-day12-extra-day': 'Day 12: 06:00 Extra Day Unlock & Extinction Check',
@@ -167,7 +167,7 @@ export function SyncConflictModal() {
         {conflict.differingNoteKeys.length > 0 && (
           <div className="lr-plate-inset p-3 space-y-1.5">
             <div className="text-xs font-clock font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
-              Scratchpad Notes Differing ({conflict.differingNoteKeys.length})
+              Notes That Differ ({conflict.differingNoteKeys.length})
             </div>
             <ul className="text-xs text-[var(--text-secondary)] space-y-1">
               {conflict.differingNoteKeys.map((key) => (
@@ -180,7 +180,7 @@ export function SyncConflictModal() {
         {(reviewedDiff.localOnly.length > 0 || reviewedDiff.cloudOnly.length > 0) && (
           <div className="lr-plate-inset p-3 space-y-1.5">
             <div className="text-xs font-clock font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
-              Reviewed Cutoff Warnings Differing
+              Cutoff Warnings Marked as Read
             </div>
             <ul className="text-xs text-[var(--text-secondary)] space-y-1">
               {reviewedDiff.localOnly.map((id) => (
@@ -201,7 +201,7 @@ export function SyncConflictModal() {
             className="lr-touch-target lr-bevel-cta px-4 py-2.5 text-xs disabled:opacity-60"
           >
             <GitMerge className="w-4 h-4" aria-hidden="true" />
-            <span>{busyChoice === 'merge' ? 'Merging…' : 'Merge Both (Recommended)'}</span>
+            <span>{busyChoice === 'merge' ? 'Combining…' : 'Combine Both Saves (Recommended)'}</span>
           </button>
 
           <button

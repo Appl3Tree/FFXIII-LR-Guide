@@ -46,10 +46,10 @@ interface CutoffAlert {
 const CRITICAL_CUTOFFS: readonly CutoffAlert[] = [
   {
     id: 'cutoff-day1-whither-faith',
-    tag: 'DAY 1 · 23:45 HARD FAIL',
-    title: 'Whither Faith (MQ 1-1)',
+    tag: 'DAY 1 · 23:45 CUTOFF',
+    title: 'Whither Faith (Main Quest 1-1)',
     detail:
-      'Auto-starts upon reaching Luxerion North Station Plaza. Gather at least 7 of 13 clues and report to the Inquisitor before 23:45 to avoid a permanent fail and unlock Chronostasis.',
+      'Starts automatically when you reach Luxerion North Station Plaza. Gather at least 7 of 13 clues and report back to the Inquisitor before 23:45 so you don’t fail the quest and unlock Chronostasis.',
     actionLabel: 'Open Day 1',
     targetView: 'schedule',
     targetDay: 1,
@@ -67,10 +67,10 @@ const CRITICAL_CUTOFFS: readonly CutoffAlert[] = [
   },
   {
     id: 'cutoff-avid-reader-sinless',
-    tag: 'MUTUAL EXCLUSION',
+    tag: 'CHOOSE ONE PER RUN',
     title: 'The Avid Reader ↔ To Save the Sinless',
     detail:
-      'Completing The Avid Reader locks out To Save the Sinless. Intentionally read the journal to fail The Avid Reader if you want To Save the Sinless on this run (max 64 quests NG1 / 65 NG+).',
+      'Finishing The Avid Reader locks out To Save the Sinless. Read the journal to fail The Avid Reader if you want To Save the Sinless on this run (up to 64 quests on your first run, or 65 on New Game+).',
     actionLabel: 'Inspect Both',
     targetView: 'sidequests',
     targetAnchorId: 'sq-13',
@@ -78,9 +78,9 @@ const CRITICAL_CUTOFFS: readonly CutoffAlert[] = [
   {
     id: 'cutoff-day4-fireworks',
     tag: 'DAY 4 · 00:30 CUTOFF',
-    title: 'Yusnaan Fireworks Missables (MQ 2-2)',
+    title: 'Yusnaan Fireworks Deadlines (Main Quest 2-2)',
     detail:
-      'Clear Fireworks in a Bottle and all pre-show Yusnaan errands before the 00:30 patron fireworks cutoff during MQ 2-2.',
+      'Finish Fireworks in a Bottle before 23:00 and turn in at least 10 fireworks before 00:30 during Main Quest 2-2.',
     actionLabel: 'Open Day 4',
     targetView: 'schedule',
     targetDay: 4,
@@ -88,7 +88,7 @@ const CRITICAL_CUTOFFS: readonly CutoffAlert[] = [
   },
   {
     id: 'cutoff-day6-boss-tier',
-    tag: 'DAY 6 / DAY 7 TIER SHIFT',
+    tag: 'DAY 6 / DAY 7 BOSS UPGRADES',
     title: 'Beat Main Bosses Before +/++ Upgrades',
     detail:
       'Luxerion, Yusnaan, and Dead Dunes main bosses upgrade to much stronger +/++ forms from Day 6/7/10 onward. Following the Day 3–6 schedule beats all three at Tier 1.',
@@ -608,7 +608,7 @@ export function ClockworkHubView({
           <div className="inline-flex items-center gap-2">
             <DoomsdayClockIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0" />
             <h3 className="text-lg font-display font-bold text-[var(--text-primary)]">
-              Chronostasis, EP &amp; Difficulty Primer
+              Clock, EP &amp; Difficulty Guide
             </h3>
           </div>
 
@@ -694,7 +694,7 @@ export function ClockworkHubView({
                 <thead>
                   <tr className="border-b border-[var(--border-brass)] font-clock uppercase tracking-wider text-[var(--accent-brass-strong)]">
                     <th className="py-2 pr-3">Mode</th>
-                    <th className="py-2 pr-3">Enemy HP / ATK</th>
+                    <th className="py-2 pr-3">Enemy HP / Attack</th>
                     <th className="py-2 pr-3">EP Gain</th>
                     <th className="py-2 pr-3">Escape / Regen</th>
                     <th className="py-2">Achievements</th>

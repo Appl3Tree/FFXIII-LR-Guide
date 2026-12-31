@@ -164,8 +164,8 @@ export function LastOnesLairView({
             <LastOneSkullCrystalIcon className="w-4 h-4 shrink-0 text-[var(--accent-crimson-strong)]" />
             <span>
               {showSchematic
-                ? 'Hide 33-Floor Lair Descent Schematic'
-                : 'Show 33-Floor Lair Descent Schematic'}
+                ? 'Hide Floor Map'
+                : 'Show Floor Map'}
             </span>
             {showSchematic ? (
               <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -361,7 +361,7 @@ export function LastOnesLairView({
             Day 13 Extra Day · Dead Dunes NE
           </span>
           <h3 className="text-lg font-display font-bold text-[var(--text-primary)]">
-            Complete 33-Floor Ultimate Lair Descent Table
+            All 33 Ultimate Lair Floors
           </h3>
           <p className="text-xs text-[var(--text-secondary)]">
             Floors 1–28 host Last Ones (already-extinguished species become empty warp rooms). High
@@ -475,9 +475,8 @@ export function LastOnesLairView({
             </h3>
           </div>
           <p className="text-xs text-[var(--text-secondary)]">
-            <strong>Cactair</strong> is strictly required alongside all 31 Ω Last Ones to complete{' '}
-            <em>Last One Standing</em> (#59 on NG+). Optional checkboxes below help track them
-            without affecting the core 100% denominator.
+            To finish <em>Last One Standing</em> on New Game+, you need to beat{' '}
+            <strong>Cactair</strong> as well as all 31 Last Ones. The other fights here aren’t part of that quest.
           </p>
           <ul className="space-y-2.5">
             {UNIQUE_ONE_SPAWNS.map((uq) => {
@@ -556,7 +555,7 @@ export function LastOnesLairView({
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold text-[var(--text-primary)]">{sp.species}</span>
                   <span className="font-clock text-[11px] text-[var(--accent-brass-strong)]">
-                    {sp.region} · HP {sp.normalHp}
+                    {sp.region}{sp.normalHp ? ` · HP ${sp.normalHp}` : ''}
                   </span>
                 </div>
                 <p className="text-[var(--text-secondary)]">{sp.notes}</p>

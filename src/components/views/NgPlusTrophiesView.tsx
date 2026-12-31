@@ -155,7 +155,7 @@ export function NgPlusTrophiesView({ jumpRequest }: NgPlusTrophiesViewProps) {
             <h2 className="text-2xl sm:text-[1.75rem] font-display font-bold text-[var(--text-primary)]">
               {platform === 'ps3'
                 ? 'All 43 PS3 Trophies (incl. Platinum)'
-                : 'All 42 Achievements & NG+ Forge Cleanup'}
+                : 'All 42 Achievements and New Game+'}
             </h2>
           </div>
 
@@ -212,7 +212,7 @@ export function NgPlusTrophiesView({ jumpRequest }: NgPlusTrophiesViewProps) {
 
           <div className="lr-plate-inset p-3">
             <div className="text-[11px] font-clock uppercase tracking-wider text-[var(--text-muted)]">
-              Strictly Require NG+
+              New Game+ Required
             </div>
             <div className="text-lg font-clock font-bold text-[var(--accent-brass-strong)] mt-0.5">
               {ngPlusCount} Forge &amp; Craftsman Tasks
@@ -368,7 +368,7 @@ export function NgPlusTrophiesView({ jumpRequest }: NgPlusTrophiesViewProps) {
         <div className="flex items-center gap-2">
           <ArkChestIcon className="w-4 h-4 text-[var(--accent-brass-strong)] shrink-0" />
           <h3 className="text-lg font-display font-bold text-[var(--text-primary)]">
-            Fastest Easy-Mode NG+ Cleanup (The 6 NG+ Achievements)
+            How to Earn the 6 New Game+ Achievements on Easy
           </h3>
         </div>
 
@@ -388,7 +388,7 @@ export function NgPlusTrophiesView({ jumpRequest }: NgPlusTrophiesViewProps) {
                 </div>
                 <p className="text-[var(--text-secondary)]">{item.requirement}</p>
                 <p className="text-[var(--accent-brass-strong)]">
-                  <strong>Fastest Tip:</strong> {item.fastestEasyTip}
+                  <strong>Tip:</strong> {item.fastestEasyTip}
                 </p>
               </div>
             );

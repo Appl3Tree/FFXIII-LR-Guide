@@ -76,7 +76,7 @@ const KIND_LABELS: Record<ScheduleBlockKind, string> = {
   side: 'Side Quests',
   prep: 'Prep & Shop',
   boss: 'Boss Fight',
-  cutoff: 'Hard Cutoff',
+  cutoff: 'Cutoff',
   lair: 'Ultimate Lair',
 };
 
@@ -90,13 +90,12 @@ const ELEMENTS: readonly LrAffinityElement[] = [
 ];
 
 const NUMBER_FMT = new Intl.NumberFormat('en-US');
-const ARK_EP_SHOP_GUIDES = DAYS_WALKTHROUGH[0].blocks[1].routeGuides;
 const WAKE_LOCK_COPY = {
   off: '',
-  unsupported: 'Screen Wake Lock is unavailable in this browser.',
-  pending: 'Requesting Screen Wake Lock…',
-  active: 'Screen stays awake while this tab is visible.',
-  released: 'Screen Wake Lock is paused or was denied. It will retry when you return to this tab.',
+  unsupported: 'This browser can’t keep your screen awake.',
+  pending: 'Trying to keep your screen awake…',
+  active: 'Your screen stays awake while this tab is open and visible.',
+  released: 'Your screen may go to sleep. Come back to this tab to try again.',
 };
 
 function hasCutoff(block: ScheduleBlock): boolean {
@@ -158,7 +157,6 @@ function affinityChipClass(val: string): string {
 interface EnemyHpBreakdown {
   easy: string | null;
   normal: string;
-  hard: string;
   omega: string | null;
 }
 
@@ -175,29 +173,7 @@ function parseEnemyHpBreakdown(enemy: LrBestiaryEntry): EnemyHpBreakdown {
       ? easySuffixMatch[1]!.trim()
       : null;
 
-  const hardColonMatch = /Hard:\s*([^;)]+)/i.exec(raw);
-  const hardSuffixMatch = /([\d.,]+\s*[kKmM]?)\s+Hard/i.exec(raw);
-  let hard: string | null = hardColonMatch
-    ? hardColonMatch[1]!.trim()
-    : hardSuffixMatch
-      ? hardSuffixMatch[1]!.trim()
-      : null;
-
-  if (!hard) {
-    if (/dmg\/hit/i.test(raw)) {
-      hard = raw;
-    } else {
-      const leadMatch = /^([\d,]+)(?:\s|$)/.exec(raw);
-      if (leadMatch) {
-        const numeric = Number(leadMatch[1]!.replace(/,/g, ''));
-        if (Number.isFinite(numeric) && numeric > 0) {
-          hard = `${NUMBER_FMT.format(Math.round(numeric * 3.5))} (×3.5)`;
-        }
-      }
-    }
-  }
-
-  let normal = raw
+  const normal = raw
     .replace(/\s*\(Ω:[^)]+\)/i, '')
     .replace(/\s*Normal\s*\(([^)]+)\)/i, (_, inner: string) => {
       const cleaned = inner
@@ -208,17 +184,13 @@ function parseEnemyHpBreakdown(enemy: LrBestiaryEntry): EnemyHpBreakdown {
       return cleaned.length > 0 ? ` (${cleaned.join(' · ')})` : '';
     })
     .trim();
-  if (!normal) {
-    normal = raw.split(' (')[0]!.replace(/\s+Normal$/i, '').trim();
-  }
 
-  return {
-    easy,
-    normal,
-    hard: hard ?? '×3.5 Normal',
-    omega,
-  };
+  return { easy, normal, omega };
 }
+
+const HARD_DROP_SUFFIX_RE = / \(Hard:[^)]*\)$/;
+const HARD_HP_SUFFIX_RE = / \/ [\d,]+ \(Hard\)$/;
+const REPEAT_KILL_DROP_RE = /\s*\(1st kill;[^—)]*(?:—\s*)?([^)]*)\)/g;
 
 function AffinityChipStrip({
   affinities,
@@ -249,15 +221,25 @@ function AffinityChipStrip({
 function InlineEnemyIntelCard({
   enemy,
   spoilerSafe,
+  showLastOnes,
   onClose,
 }: {
   enemy: LrBestiaryEntry;
   spoilerSafe: boolean;
+  showLastOnes: boolean;
   onClose: () => void;
 }) {
   const safeName = enemy.spoilerSafeName ?? cleanSpoilerText(enemy.name, true);
   const hp = parseEnemyHpBreakdown(enemy);
-  const hasTelegraphs = Boolean(enemy.bossTelegraphs && enemy.bossTelegraphs.length > 0);
+  const omegaHp = showLastOnes ? hp.omega : null;
+  const normalDrops = enemy.normalDrops.replace(
+    REPEAT_KILL_DROP_RE,
+    (_, rest: string) => (rest ? ` (${rest})` : ''),
+  );
+  const omegaDrop = showLastOnes && enemy.omegaDrop
+    ? enemy.omegaDrop.replace(HARD_DROP_SUFFIX_RE, '')
+    : undefined;
+  const hasTelegraphs = Boolean(enemy.bossTelegraphs?.length);
 
   return (
     <div className="mt-2.5 lr-plate p-3.5 space-y-3">
@@ -272,15 +254,10 @@ function InlineEnemyIntelCard({
               {enemy.category}
             </span>
             <span className="lr-seal">{enemy.region}</span>
-            <span className="lr-seal lr-seal-ink">
-              {enemy.extinctionCount !== null
-                ? `Extinction: ${NUMBER_FMT.format(enemy.extinctionCount)}`
-                : enemy.isBoss || enemy.isSuperboss
-                  ? 'Boss / Unique'
-                  : 'Non-extinguishable'}
-            </span>
-            {enemy.isNgPlusHard && (
-              <span className="lr-seal lr-seal-brass">NG+ / Hard Variant</span>
+            {showLastOnes && enemy.extinctionCount !== null && (
+              <span className="lr-seal lr-seal-ink">
+                {NUMBER_FMT.format(enemy.extinctionCount)} regular kills before the Last One
+              </span>
             )}
           </div>
           <h4 className="text-base font-display font-bold text-[var(--text-primary)]">
@@ -298,12 +275,7 @@ function InlineEnemyIntelCard({
         </button>
       </div>
 
-      {/* Easy / Normal / Hard / Omega HP Breakdown */}
-      <dl
-        className={`grid gap-2 text-xs ${
-          hp.easy || hp.omega ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
-        }`}
-      >
+      <dl className="grid gap-2 text-xs sm:grid-cols-2">
         {hp.easy && (
           <div className="lr-plate-inset px-2.5 py-1.5">
             <dt className="font-clock text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
@@ -314,22 +286,16 @@ function InlineEnemyIntelCard({
         )}
         <div className="lr-plate-inset px-2.5 py-1.5">
           <dt className="font-clock text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
-            Normal HP
+            {enemy.category === 'Wild Monster' && enemy.extinctionCount !== null ? 'Normal Field HP' : 'Normal HP'}
           </dt>
           <dd className="font-clock font-bold text-[var(--text-primary)] mt-0.5">{hp.normal}</dd>
         </div>
-        <div className="lr-plate-inset px-2.5 py-1.5">
-          <dt className="font-clock text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
-            Hard HP
-          </dt>
-          <dd className="font-clock font-bold text-[var(--text-primary)] mt-0.5">{hp.hard}</dd>
-        </div>
-        {hp.omega && (
+        {omegaHp && (
           <div className="lr-plate-inset px-2.5 py-1.5">
             <dt className="font-clock text-[10px] font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
-              Omega (Ω) HP
+              Last One HP
             </dt>
-            <dd className="font-clock font-bold text-[var(--text-primary)] mt-0.5">{hp.omega}</dd>
+            <dd className="font-clock font-bold text-[var(--text-primary)] mt-0.5">{omegaHp}</dd>
           </div>
         )}
       </dl>
@@ -348,49 +314,31 @@ function InlineEnemyIntelCard({
         </div>
       </div>
 
-      {/* Normal / Hard / Omega Drops */}
-      <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+      <dl className="grid sm:grid-cols-2 gap-2 text-xs">
         <div className="lr-plate-inset p-2.5">
           <dt className="font-clock text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
-            Normal Drops
+            {enemy.category === 'Wild Monster' && enemy.extinctionCount !== null ? 'Regular Enemy Drops' : 'Normal Drops'}
           </dt>
           <dd className="text-[var(--text-primary)] mt-0.5 leading-relaxed">
-            {cleanSpoilerText(enemy.normalDrops, spoilerSafe)}
+            {cleanSpoilerText(normalDrops, spoilerSafe)}
           </dd>
         </div>
-        {enemy.hardDrops && (
-          <div className="lr-plate-inset p-2.5">
-            <dt className="font-clock text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
-              Hard Mode Drops
-            </dt>
-            <dd className="text-[var(--text-primary)] mt-0.5 leading-relaxed">
-              {cleanSpoilerText(enemy.hardDrops, spoilerSafe)}
-            </dd>
-          </div>
-        )}
-        {enemy.omegaDrop && (
+        {omegaDrop && (
           <div className="lr-plate-inset p-2.5">
             <dt className="font-clock text-[10px] font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
-              Omega (Ω) Last One Drop
+              Last One Drop
             </dt>
             <dd className="text-[var(--text-primary)] mt-0.5 leading-relaxed">
-              {cleanSpoilerText(enemy.omegaDrop, spoilerSafe)}
+              {cleanSpoilerText(omegaDrop, spoilerSafe)}
             </dd>
           </div>
         )}
       </dl>
 
-      {enemy.dayScalingNote && (
-        <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-          <strong className="text-[var(--text-primary)]">Day-Scaling &amp; Field Note:</strong>{' '}
-          {cleanSpoilerText(enemy.dayScalingNote, spoilerSafe)}
-        </p>
-      )}
-
       {hasTelegraphs && (
         <div className="callout-crimson p-3 space-y-1.5">
           <div className="font-clock text-xs font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
-            Boss Telegraphs &amp; Phase Tactics
+            Boss Attacks and How to React
           </div>
           <ul className="space-y-1.5 text-xs text-[var(--text-primary)] list-disc pl-4 leading-relaxed">
             {enemy.bossTelegraphs!.map((note) => (
@@ -491,7 +439,7 @@ function InlineSideQuestCard({
 
       {sq.mutuallyExclusiveWith && (
         <div className="callout-brass px-3 py-2 text-xs text-[var(--text-primary)]">
-          <strong>Mutually Exclusive With:</strong>{' '}
+          <strong>Can’t finish both in one playthrough:</strong>{' '}
           {cleanSpoilerText(sq.mutuallyExclusiveWith, spoilerSafe)}
         </div>
       )}
@@ -608,7 +556,7 @@ function InlineLastOneCard({
             {lo.finalDayOnly && <RecoveryBadges />}
             <span className="lr-seal">{lo.region}</span>
             <span className="lr-seal lr-seal-ink">
-              Extinction: {NUMBER_FMT.format(lo.extinctionCount)}
+              {NUMBER_FMT.format(lo.extinctionCount)} regular kills before the Last One
             </span>
           </div>
           <h4 className="text-base font-display font-bold text-[var(--text-primary)]">
@@ -643,10 +591,10 @@ function InlineLastOneCard({
         </div>
         <div className="lr-plate-inset px-2.5 py-1.5">
           <dt className="font-clock text-[10px] font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
-            Omega (Ω) Drop
+            Last One Drop
           </dt>
           <dd className="text-[var(--text-primary)] font-medium mt-0.5">
-            {cleanSpoilerText(lo.omegaDrop, spoilerSafe)}
+            {cleanSpoilerText(lo.omegaDrop.replace(HARD_DROP_SUFFIX_RE, ''), spoilerSafe)}
           </dd>
         </div>
       </dl>
@@ -684,6 +632,11 @@ function InlineUniqueSpawnCard({
   onClose: () => void;
 }) {
   const safeName = uq.spoilerSafeName ?? cleanSpoilerText(uq.name, true);
+  const hp = uq.hp.replace(HARD_HP_SUFFIX_RE, '');
+  const reward = uq.reward.replace(
+    REPEAT_KILL_DROP_RE,
+    (_, rest: string) => (rest ? ` (${rest})` : ''),
+  );
 
   return (
     <div className="mt-2.5 lr-plate p-3.5 space-y-2.5">
@@ -716,7 +669,7 @@ function InlineUniqueSpawnCard({
           <dt className="font-clock text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
             HP
           </dt>
-          <dd className="font-clock font-bold text-[var(--text-primary)] mt-0.5">{uq.hp}</dd>
+          <dd className="font-clock font-bold text-[var(--text-primary)] mt-0.5">{hp}</dd>
         </div>
         <div className="lr-plate-inset px-2.5 py-1.5">
           <dt className="font-clock text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
@@ -731,7 +684,7 @@ function InlineUniqueSpawnCard({
             Rewards
           </dt>
           <dd className="text-[var(--text-primary)] font-medium mt-0.5">
-            {cleanSpoilerText(uq.reward, spoilerSafe)}
+            {cleanSpoilerText(reward, spoilerSafe)}
           </dd>
         </div>
       </dl>
@@ -796,15 +749,17 @@ function InlineAchievementCard({
 function InlineDossierCard({
   targetId,
   spoilerSafe,
+  showLastOnes,
   onClose,
 }: {
   targetId: string;
   spoilerSafe: boolean;
+  showLastOnes: boolean;
   onClose: () => void;
 }) {
   const enemy = ENEMY_BY_ID.get(targetId);
   if (enemy) {
-    return <InlineEnemyIntelCard enemy={enemy} spoilerSafe={spoilerSafe} onClose={onClose} />;
+    return <InlineEnemyIntelCard enemy={enemy} spoilerSafe={spoilerSafe} showLastOnes={showLastOnes} onClose={onClose} />;
   }
   const sq = SIDE_QUEST_BY_ID.get(targetId);
   if (sq) {
@@ -1011,7 +966,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
               onClick={() => setKeepAwake(!keepAwake)}
               className={`lr-touch-target inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-clock font-bold disabled:opacity-60 ${wakeLock === 'active' ? 'lr-btn-active' : 'lr-btn-ghost'}`}
             >
-              <MonitorUp className="w-3.5 h-3.5" aria-hidden="true" /> Awake
+              <MonitorUp className="w-3.5 h-3.5" aria-hidden="true" /> Keep Screen Awake
             </button>
             {!focusMode && (
               <>
@@ -1024,7 +979,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                   }`}
                 >
                   <ChronostasisBoltIcon className="w-3.5 h-3.5 shrink-0" />
-                  <span>{showMatrix ? 'Hide Matrix' : 'Matrix'}</span>
+                  <span>{showMatrix ? 'Hide Route Map' : 'Route Map'}</span>
                 </button>
                 <button
                   type="button"
@@ -1117,12 +1072,12 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
           <h2 className="font-clock text-xs font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
             Next Missable Cutoff
           </h2>
-          {nextCutoff ? (
+          {nextCutoff?.day === dayEntry.day ? (
             <p>
               <strong>{nextCutoff.deadlineLabel}:</strong>{' '}
               {cleanSpoilerText(nextCutoff.note ?? nextCutoff.title, spoilerSafe)}
             </p>
-          ) : <p>No unchecked cutoff items ahead on this route.</p>}
+          ) : <p>No unfinished cutoff items on this day.</p>}
           {nextFocusBlock && (
             <p className="text-[var(--text-secondary)]">
               Next step: {cleanSpoilerText(spoilerSafe ? nextFocusBlock.safeTitle ?? nextFocusBlock.title : nextFocusBlock.title, spoilerSafe)}
@@ -1169,6 +1124,11 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
             {cleanSpoilerText(dayEntry.summary, spoilerSafe)}
           </p>
+          {dayEntry.day >= 1 && dayEntry.day <= 13 && (
+            <p className="text-xs text-[var(--text-muted)]">
+              These are suggested hours. Midnight (00:00) is part of the same game day; the next day starts at 06:00.
+            </p>
+          )}
 
           {dayEntry.cutoffWarning && (
             <div className="callout-crimson p-3 text-xs sm:text-sm text-[var(--text-primary)] flex items-start gap-2">
@@ -1185,7 +1145,6 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
         </div>
       </section>}
 
-      {dayEntry.day > 0 && <InlineRouteGuides guides={ARK_EP_SHOP_GUIDES} spoilerSafe={spoilerSafe} />}
       {earlierGates.map(renderGate)}
 
       {/* Hourly Schedule Blocks */}
@@ -1276,8 +1235,6 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                     </h3>
                   </div>
 
-                  {block.bossQuickCard && <BossQuickCard card={block.bossQuickCard} spoilerSafe={spoilerSafe} />}
-
                   {/* Details */}
                   <p className="text-sm text-[var(--text-secondary)] leading-relaxed pl-7">
                     {cleanSpoilerText(block.details, spoilerSafe)}
@@ -1297,7 +1254,8 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                     </div>
                   )}
 
-                  {/* Inline Step-by-Step Puzzle & Route Guides */}
+                  {block.bossQuickCard && <BossQuickCard card={block.bossQuickCard} spoilerSafe={spoilerSafe} />}
+
                   <InlineRouteGuides
                     guides={block.routeGuides}
                     spoilerSafe={spoilerSafe}
@@ -1362,10 +1320,6 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                         ? (linkedEnemy.spoilerSafeName ?? cleanSpoilerText(linkedEnemy.name, true))
                         : linkedEnemy.name
                       : '';
-                    const enemyNormalHp = linkedEnemy
-                      ? parseEnemyHpBreakdown(linkedEnemy).normal
-                      : '';
-
                     const questId = standaloneSq?.id ?? standaloneCop?.id ?? null;
                     const questKey = questId ? `${block.id}::${questId}` : '';
                     const questOpen = Boolean(questKey && openDossiers[questKey]);
@@ -1373,7 +1327,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                     const questToggleLabel = standaloneSq
                       ? `Side Quest #${standaloneSq.number}: ${cleanSpoilerText(standaloneSq.name, spoilerSafe)}`
                       : standaloneCop
-                        ? `Canvas Prayer: ${cleanSpoilerText(standaloneCop.name, spoilerSafe)}`
+                        ? `Canvas of Prayers: ${cleanSpoilerText(standaloneCop.name, spoilerSafe)}`
                         : '';
 
                     return (
@@ -1395,7 +1349,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                                 }`}
                               />
                               <span>
-                                Libra Info: {enemyDisplayName} · HP {enemyNormalHp}
+                                Enemy Details: {enemyDisplayName}
                               </span>
                               {enemyOpen ? (
                                 <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1497,6 +1451,7 @@ export function ScheduleWalkthroughView({ jumpRequest }: ScheduleWalkthroughView
                                     <InlineDossierCard
                                       targetId={targetId}
                                       spoilerSafe={spoilerSafe}
+                                      showLastOnes={dayEntry.day >= 6}
                                       onClose={() => toggleDossier(dKey)}
                                     />
                                   )}

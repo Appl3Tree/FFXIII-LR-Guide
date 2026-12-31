@@ -140,10 +140,9 @@ export function CanvasView({ jumpRequest }: CanvasViewProps) {
         <div className="lr-divider" aria-hidden="true" />
 
         <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-          Canvas tasks never grant Eradia and do not count toward the Day 13 Extra Day threshold
-          (except <em>Key to Her Heart</em> for MQ 5-3), but they provide vital stat growth,
-          adornments, FFXIV gear, and 4 one-time Ethers. Always finish monster-drop tasks before
-          driving a species extinct!
+          Canvas requests give you better stats, adornments, Final Fantasy XIV gear, and four one-time Ethers.
+          They don’t give Eradia or count toward the Extra Day. You still need <em>Key to Her Heart</em>{' '}
+          for Main Quest 5-3. Turn in monster drops before beating that monster’s Last One.
         </p>
 
         {/* Highlight Strip: 4 Ether Quests & Roadworks I–III */}
