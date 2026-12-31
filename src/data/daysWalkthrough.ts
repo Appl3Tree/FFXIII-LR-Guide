@@ -839,7 +839,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
                 steps: [
                   'General Stores: Hi-Potion (480 Gil, replaces Potion) & Mega Remedy (980 Gil).',
                   'Hope’s Ark EP Shop: Adds Phoenix Wing (2 EP), Regen Potion (2 EP), and Reraise Potion (3 EP); Phoenix Down (1 EP) rotates out after Day 5.',
-                  'Rare Merchant (Red Dragon Outfitters): Day 6 adds Vigilance (15,000 Gil) alongside Shadow Trooper (10,000–15,000 Gil reported; most guides list 15,000). Try resting one hour at a time at Poltae Inn; the full list of search spots is at Day 9’s Roadworks stop.',
+                  'Rare Merchant (Red Dragon Outfitters): Day 6 adds Vigilance (15,000 Gil) alongside Shadow Trooper (15,000 Gil). Try resting one hour at a time at Poltae Inn; the full list of search spots is at Day 9’s Roadworks stop.',
                   'Collector cutoff: Ruffian’s Liberator and Femme Fatale rotate out after Day 7; pick up the free Ark Liberator and the Main Quest 2-2 Femme Fatale instead. Research Camp’s Liberator / Salvation and the Wyvern Lance / Pendragon listings rotate out after Day 9. Other shops can carry different stock windows.',
                 ],
               },
@@ -1089,7 +1089,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
     regions: 'The Ark, then Luxerion, including The Warren after midnight',
     summary:
       'Learn Army of One in the Ark and check the new outfits. Visit Armand and Luka, fight the Zomok in the Arcade, and finish Trapped before you hunt Niblet Ω tomorrow.',
-    cutoffWarning: 'Turn in Trapped before beating Niblet Ω for Free Will. Bring 60 Niblet Hairballs and 60–80 Tattered Leather (some guides list 60 and others 80 — aim for 80 to be safe).',
+    cutoffWarning: 'Turn in Trapped before beating Niblet Ω for Free Will. Bring 60 Niblet Hairballs and 80 Tattered Leather.',
     blocks: [
       {
         timeWindow: '06:00–16:00',
@@ -1115,7 +1115,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
                 steps: [
                   'Splendid Admiral (5,000 Gil, Yusnaan Glutton’s / Champion’s Quarter) — locks Bravery Lv.2 for physical burst.',
                   'Innocence (5,000 Gil, Luxerion North Station) grants Transform Protect to guard against damage when you switch to it.',
-                  'These also cost 5,000 Gil each: Loyal Servant in Luxerion; Candy Raver and Intruder in Yusnaan; Urban Outlaw and L’Automne in the Wildlands; Divergence and Sand Fox in the Dead Dunes. Déjà Vu costs 5,000–8,000 Gil at Dead Dunes Station (reported; most guides list 8,000).',
+                  'These also cost 5,000 Gil each: Loyal Servant in Luxerion; Candy Raver and Intruder in Yusnaan; Urban Outlaw and L’Automne in the Wildlands; Divergence and Sand Fox in the Dead Dunes. Déjà Vu costs 8,000 Gil at Dead Dunes Station.',
                 ],
               },
               {
@@ -1140,7 +1140,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: "The Angel's Tears (Visit 3/4), Trapped (Ether) & The Saint's Stone",
         kind: 'cutoff',
         details:
-          'Buy Luka’s third bottle for 300 Gil between 16:00 and 21:00. Turn in 60 Niblet Hairballs and 60–80 Tattered Leather (some guides list 60 and others 80 — aim for 80) to Chocolina for Trapped and its Ether. Do this before fighting Niblet Ω. After 22:00, speak to Aremiah at the Cathedral Plaza gate for The Saint’s Stone. Bring back the stolen Crystal Shard for Paladin and the Service Entrance Key. You can use the key on the side door to see an extra scene.',
+          'Buy Luka’s third bottle for 300 Gil between 16:00 and 21:00. Turn in 60 Niblet Hairballs and 80 Tattered Leather to Chocolina for Trapped and its Ether. Do this before fighting Niblet Ω. After 22:00, speak to Aremiah at the Cathedral Plaza gate for The Saint’s Stone. Bring back the stolen Crystal Shard for Paladin and the Service Entrance Key. You can use the key on the side door to see an extra scene.',
         checkIds: ['cop-04', 'sq-12'],
         missable: true,
         linkedQuestId: 'cop-04',
@@ -1201,7 +1201,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
                 heading: 'Rare Merchant (Red Dragon Outfitters) Hourly Spawn Rule & Full Stock',
                 steps: [
                   'Look for a merchant with a checkered hat and backpack, labeled Forge (Rare). From Day 3 onward, after you visit an Outfitter, the hourly chance of a visit rises from 25% to 50%, 75%, and then 100%. Save, stop the clock, and walk or Teleport between nearby spots rather than taking the train. You can also wait one hour at a time at Poltae Inn.',
-                  'The merchant sells Hidden Justice and Witching Hour (8,000 Gil each), Danse Macabre (10,000 Gil), Shadow Trooper (10,000–15,000 Gil reported; most guides list 15,000), Vigilance (15,000 Gil, Day 6 on), Carnaval Crusher (15,000 Gil, Day 9 on), and Lightning’s Shades (3,200 Gil).',
+                  'The merchant sells Hidden Justice and Witching Hour (8,000 Gil each), Danse Macabre (10,000 Gil), Shadow Trooper (15,000 Gil), Vigilance (15,000 Gil, Day 6 on), Carnaval Crusher (15,000 Gil, Day 9 on), and Lightning’s Shades (3,200 Gil).',
                 ],
               },
               {

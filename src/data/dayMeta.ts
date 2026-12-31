@@ -319,7 +319,7 @@ export const DAY_META: DayMetaEntry[] = [
     summary:
       'Learn Army of One in the Ark and check the new outfits. Visit Armand and Luka, fight the Zomok in the Arcade, and finish Trapped before you hunt Niblet Ω tomorrow.',
     cutoffWarning:
-      'Turn in Trapped before beating Niblet Ω for Free Will. Bring 60 Niblet Hairballs and 60–80 Tattered Leather (some guides list 60 and others 80 — aim for 80 to be safe).',
+      'Turn in Trapped before beating Niblet Ω for Free Will. Bring 60 Niblet Hairballs and 80 Tattered Leather.',
     blockCount: 3,
     blockIds: ['day08-01', 'day08-02', 'day08-03'],
     hasCutoff: true,

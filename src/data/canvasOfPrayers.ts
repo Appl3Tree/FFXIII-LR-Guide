@@ -31,7 +31,7 @@ export const CANVAS_OF_PRAYERS: CanvasQuestEntry[] = [
     gilReward: '120 Gil',
     specialReward: 'Rangda Crest, Leyak Crest',
     prerequisite: 'Day 1 (after Main Quest 1-1)',
-    extinctionWarning: 'Collect up to 88 Tattered Leather total (Gift of Gratitude + Trapped) before killing Gremlin Ω (120 kills).',
+    extinctionWarning: 'Collect 88 Tattered Leather total (8 for Gift of Gratitude + 80 for Trapped) before killing Gremlin Ω (120 kills).',
     tags: ['base'],
   },
   {
@@ -50,7 +50,7 @@ export const CANVAS_OF_PRAYERS: CanvasQuestEntry[] = [
     id: 'cop-04',
     name: 'Trapped',
     region: 'Luxerion',
-    requirements: 'Niblet Hairball ×60, Tattered Leather ×60–80 (some guides list 60 and others 80 — not confirmed; aim for 80)',
+    requirements: 'Niblet Hairball ×60, Tattered Leather ×80',
     statReward: 'HP +40, STR +2, MAG +5',
     gilReward: '1,800 Gil',
     specialReward: 'Ether (1st completion), Tinkling Bell, Crystal Feather',
