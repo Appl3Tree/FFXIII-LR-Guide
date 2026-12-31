@@ -109,7 +109,7 @@ export const CHRONOSTASIS_AND_DIFFICULTY_GUIDE: ChronostasisDifficultyGuide = {
       enemyHpMultiplier: '×0.8',
       enemyAtkMultiplier: '×0.6',
       battleEpMultiplier: '×2.0 (Large = 4 EP)',
-      battleGilMultiplier: '×0.5–×1.0 (often half of Normal)',
+      battleGilMultiplier: '×1.0',
       itemDropRateAndRank: '×1.0; Ability Ranks 0–2 (Days 1–12)',
       staggerDecay: '×0.5 (slower decay)',
       fieldHpRecovery: 'Gradual automatic HP regen between battles',
@@ -139,7 +139,7 @@ export const CHRONOSTASIS_AND_DIFFICULTY_GUIDE: ChronostasisDifficultyGuide = {
       enemyHpMultiplier: '×3.5',
       enemyAtkMultiplier: '×2.5',
       battleEpMultiplier: '×0.5 (Large = 1 EP)',
-      battleGilMultiplier: '×1.5–×3.0 (higher battle Gil by enemy tier)',
+      battleGilMultiplier: '×3.0',
       itemDropRateAndRank: '×1.5 drop rate; Ability Ranks 3–5 + Scarletite Malistones & Smeltwaters',
       staggerDecay: '×1.0',
       fieldHpRecovery: 'None',
@@ -319,7 +319,7 @@ export const DAY_META: DayMetaEntry[] = [
     summary:
       'Learn Army of One in the Ark and check the new outfits. Visit Armand and Luka, fight the Zomok in the Arcade, and finish Trapped before you hunt Niblet Ω tomorrow.',
     cutoffWarning:
-      'Turn in Trapped before beating Niblet Ω for Free Will. Bring 60 Niblet Hairballs and carry 80 Tattered Leather to be safe.',
+      'Turn in Trapped before beating Niblet Ω for Free Will. Bring 60 Niblet Hairballs and 60–80 Tattered Leather (some guides list 60 and others 80 — aim for 80 to be safe).',
     blockCount: 3,
     blockIds: ['day08-01', 'day08-02', 'day08-03'],
     hasCutoff: true,

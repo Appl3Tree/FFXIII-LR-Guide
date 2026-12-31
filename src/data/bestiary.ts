@@ -697,7 +697,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     normalDrops: 'Firewyrm Scale, Flamestrike, Fira, Firaga (Day 7+)',
     hardDrops: 'Holy Forgefire',
     omegaDrop: 'Fireseal Jewel (Head); Firaga, Platinum Malistone (Hard: Orichalc Malistone / Holy Forgefire)',
-    dayScalingNote: 'Also fought as the Prologue (Day 0) tutorial boss; regular spawns appear in Patron’s Palace. Farm 6 Firewyrm Scales before extinction.',
+    dayScalingNote: 'The Prologue fight is separate from the field enemy: 24,000 HP on Normal and 19,200 HP on Easy (reported; the two values match the usual ×0.8 Easy HP scaling). Regular spawns appear in Patron’s Palace. Farm 6 Firewyrm Scales before extinction.',
   },
   {
     id: 'enemy-zomok',

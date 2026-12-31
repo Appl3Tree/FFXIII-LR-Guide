@@ -325,7 +325,7 @@ export const SIDE_QUESTS: SideQuestEntry[] = [
     statReward: 'HP +120, STR +10, MAG +12',
     gilReward: '3,200 Gil',
     summary:
-      'Obtain the Phantom Rose by completing Voices from the Grave (ghosts in Luxerion from 00:00–04:00) and deliver it to Alrick in the Warren. Rewards the Purple Lightning garb, Crystal Rose, and Red Bow Tie.',
+      'Obtain the Phantom Rose by completing Voices from the Grave (ghosts in Luxerion from 00:00–04:00; some guides list 05:00 — not confirmed) and deliver it to Alrick in the Warren. Rewards the Purple Lightning garb, Crystal Rose, and Red Bow Tie.',
     tags: ['base'],
   },
   {
@@ -334,13 +334,13 @@ export const SIDE_QUESTS: SideQuestEntry[] = [
     name: 'Voices from the Grave',
     region: 'Luxerion',
     giver: 'Four Luxerion witnesses (Clock Tower / Pilgrim’s Passage)',
-    timeWindow: '06:00–18:00 (witnesses); 00:00–04:00 (ghosts)',
+    timeWindow: '06:00–18:00 (witnesses); 00:00–04:00 (ghosts; some guides list 05:00)',
     availableDays: 'After Main Quest 1-5 (Days 3–13)',
     eradiaReward: '★ (Low Eradia)',
     statReward: 'HP +40, STR +6',
     gilReward: '400 Gil',
     summary:
-      'Speak with the daytime witnesses, then visit the three wandering spirits between 00:00 and 04:00 to claim the Phantom Rose needed for A Rose by Any Other Name. Rewards Halo.',
+      'Speak with the daytime witnesses, then visit the three wandering spirits between 00:00 and 04:00 (some guides list 05:00 — not confirmed; finish by 04:00 to be safe) to claim the Phantom Rose needed for A Rose by Any Other Name. Rewards Halo.',
     tags: ['base'],
   },
 
@@ -1003,13 +1003,13 @@ export const SIDE_QUESTS: SideQuestEntry[] = [
     region: 'Dead Dunes',
     giver: 'Bhakti (Sacred Grove, Temple Ruins F3)',
     timeWindow: 'Anytime',
-    availableDays: 'Day 1+ / after Main Quest 4-3',
+    availableDays: 'Day 1+ (once you reach Sacred Grove during Main Quest 4-3)',
     eradiaReward: '★★ (Medium Eradia)',
     statReward: 'HP +80, STR +4, MAG +4',
     gilReward: '0 Gil (+1,200 Gil & Pilgrim’s Crux in chamber)',
     summary:
-      'Collect 3× Bhakti’s Oil from the Temple Ruins passages and refuel the stranded exploratory rover Bhakti. Rewards Cyber Scanners plus the chamber treasures.',
-    missableNote: 'Finish this quest right after accepting it so it never expires.',
+      'Collect 3× Bhakti’s Oil in the Dead Dunes. The foot of the Oasis Lighthouse has three together. Refuel Bhakti, follow him through the nearby door, examine the skeletons, and speak to him again. Rewards Cyber Scanners plus the chamber treasures.',
+    missableNote: 'Expires 3 days after you accept. Pick up the oil before talking to Bhakti so you can finish on the same visit.',
     tags: ['base', 'missable'],
   },
   {

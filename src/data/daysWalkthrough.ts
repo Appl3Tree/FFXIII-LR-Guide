@@ -36,7 +36,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'Main Quest 0-1: Yusnaan Ballroom and Zaltys',
         kind: 'main',
         details:
-          'Fight the Anubys guards in the ballroom. On the balcony before the boss door, talk to the Black Market Dealer for six free Potions. Defeat the weakened Zaltys (19,200 HP on Easy or 24,000 HP on Normal) to earn The Savior’s Descent.',
+          'Fight the Anubys guards in the ballroom. On the balcony before the boss door, talk to the Black Market Dealer for six free Potions. Defeat the weakened Zaltys (reported as 24,000 HP on Normal and 19,200 HP on Easy — separate encounter; not confirmed across all guides) to earn The Savior’s Descent.',
         tactics: [
           'Schemata are the three battle setups you can switch between. Each has a garb (outfit), a weapon, a shield, and four ability slots; abilities spend that setup’s attack bar (ATB), which refills while you use another setup.',
           'Hit Zaltys with Blizzard or other Ice spells while it attacks. When the wave by its HP turns red, keep attacking to stagger it and leave it open to more damage.',
@@ -839,7 +839,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
                 steps: [
                   'General Stores: Hi-Potion (480 Gil, replaces Potion) & Mega Remedy (980 Gil).',
                   'Hope’s Ark EP Shop: Adds Phoenix Wing (2 EP), Regen Potion (2 EP), and Reraise Potion (3 EP); Phoenix Down (1 EP) rotates out after Day 5.',
-                  'Rare Merchant (Red Dragon Outfitters): Day 6 adds Vigilance (15,000 Gil) alongside Shadow Trooper (15,000 Gil). Try resting one hour at a time at Poltae Inn; the full list of search spots is at Day 9’s Roadworks stop.',
+                  'Rare Merchant (Red Dragon Outfitters): Day 6 adds Vigilance (15,000 Gil) alongside Shadow Trooper (10,000–15,000 Gil reported; most guides list 15,000). Try resting one hour at a time at Poltae Inn; the full list of search spots is at Day 9’s Roadworks stop.',
                   'Collector cutoff: Ruffian’s Liberator and Femme Fatale rotate out after Day 7; pick up the free Ark Liberator and the Main Quest 2-2 Femme Fatale instead. Research Camp’s Liberator / Salvation and the Wyvern Lance / Pendragon listings rotate out after Day 9. Other shops can carry different stock windows.',
                 ],
               },
@@ -864,7 +864,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
                 heading: 'Find the three murals and assemble the Saint’s Crux',
                 ordered: true,
                 steps: [
-                  'Twilight Gallery (Crux Body): From Sacred Grove (where Bhakti stands to the north for The Life of a Machine), head south down the long hall, grab side-room Pilgrim’s Cruxes, hit the red device at the end to unlock the door you passed, then go north into Twilight Gallery and insert Tablet #1.',
+                  'Twilight Gallery (Crux Body): Bhakti is on the north side of Sacred Grove. If you accept The Life of a Machine, finish it within 3 days. Bring 3 Bhakti’s Oil with you to refuel him immediately. For the mural, head south down the hall, grab the side-room Pilgrim’s Cruxes, and use the red switch to unlock the door you passed. Go north to Twilight Gallery and insert Tablet #1.',
                   'Return south to Sacred Grove and take the door the red device opened. Defeat the Gurangatch on the west side of the Walk of Peace. Pick up Collector Catalog just inside the upper Golden Chamber, then drop down. Take the east ladder and follow the upper walkway behind the bars. Climb down to the side room for the Demon Claw arm accessory. From the dead-tree room, go south, east, then north to the travel statue. Thorn of Speed is in the room east of it.',
                   'Use the switch with red symbols east of the Golden Chamber to reach Scorched Earth. At an odd hour, take the lower north timed door to open the Dawn Gauntlets sphere for 6 EP. The gauntlets reduce EP costs by 20%. On the upper level, talk to Nolan and collect the Golden Scarab and Sparrow Comb. Use a Pilgrim’s Crux at the South Gate and activate its travel statue. Follow Path of the Dead east, then take the right branch into the Gallery of Creation and insert the second Tablet for Crux Tip.',
                   'Use the travel statue to return to the Sacred Gate. Enter the Gallery of Forgetfulness through the unlocked side door beside the sealed gate. Insert the third Tablet to get the Crux Base and combine the three pieces into the Saint’s Crux.',
@@ -1089,7 +1089,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
     regions: 'The Ark, then Luxerion, including The Warren after midnight',
     summary:
       'Learn Army of One in the Ark and check the new outfits. Visit Armand and Luka, fight the Zomok in the Arcade, and finish Trapped before you hunt Niblet Ω tomorrow.',
-    cutoffWarning: 'Turn in Trapped before beating Niblet Ω for Free Will. Bring 60 Niblet Hairballs and carry 80 Tattered Leather to be safe.',
+    cutoffWarning: 'Turn in Trapped before beating Niblet Ω for Free Will. Bring 60 Niblet Hairballs and 60–80 Tattered Leather (some guides list 60 and others 80 — aim for 80 to be safe).',
     blocks: [
       {
         timeWindow: '06:00–16:00',
@@ -1115,7 +1115,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
                 steps: [
                   'Splendid Admiral (5,000 Gil, Yusnaan Glutton’s / Champion’s Quarter) — locks Bravery Lv.2 for physical burst.',
                   'Innocence (5,000 Gil, Luxerion North Station) grants Transform Protect to guard against damage when you switch to it.',
-                  'These also cost 5,000 Gil each: Loyal Servant in Luxerion; Candy Raver and Intruder in Yusnaan; Urban Outlaw and L’Automne in the Wildlands; Divergence and Sand Fox in the Dead Dunes. Déjà Vu costs 8,000 Gil at Dead Dunes Station.',
+                  'These also cost 5,000 Gil each: Loyal Servant in Luxerion; Candy Raver and Intruder in Yusnaan; Urban Outlaw and L’Automne in the Wildlands; Divergence and Sand Fox in the Dead Dunes. Déjà Vu costs 5,000–8,000 Gil at Dead Dunes Station (reported; most guides list 8,000).',
                 ],
               },
               {
@@ -1140,7 +1140,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: "The Angel's Tears (Visit 3/4), Trapped (Ether) & The Saint's Stone",
         kind: 'cutoff',
         details:
-          'Buy Luka’s third bottle for 300 Gil between 16:00 and 21:00. Turn in 60 Niblet Hairballs and bring 80 Tattered Leather to Chocolina for Trapped and its Ether. Do this before fighting Niblet Ω. After 22:00, speak to Aremiah at the Cathedral Plaza gate for The Saint’s Stone. Bring back the stolen Crystal Shard for Paladin and the Service Entrance Key. You can use the key on the side door to see an extra scene.',
+          'Buy Luka’s third bottle for 300 Gil between 16:00 and 21:00. Turn in 60 Niblet Hairballs and 60–80 Tattered Leather (some guides list 60 and others 80 — aim for 80) to Chocolina for Trapped and its Ether. Do this before fighting Niblet Ω. After 22:00, speak to Aremiah at the Cathedral Plaza gate for The Saint’s Stone. Bring back the stolen Crystal Shard for Paladin and the Service Entrance Key. You can use the key on the side door to see an extra scene.',
         checkIds: ['cop-04', 'sq-12'],
         missable: true,
         linkedQuestId: 'cop-04',
@@ -1153,7 +1153,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         safeTitle: 'Midnight Warren: Get the Girl, Avid Reader, Voices & Phantom Rose',
         kind: 'side',
         details:
-          'At 00:00, pick up Proof of Courage in Cathedral Plaza. See all three ghosts before 04:00 to finish Voices from the Grave and get the Phantom Rose. Before 06:00, go into The Warren and talk to Lackley for Get the Girl. Find Reddick for The Avid Reader after speaking to Mitka in the Commercial District (05:00–01:00). Give the rose to Alrick for Purple Lightning.',
+          'At 00:00, pick up Proof of Courage in Cathedral Plaza. See all three ghosts between 00:00 and 04:00 (some guides list 05:00 — not confirmed; finish by 04:00 to be safe) to finish Voices from the Grave and get the Phantom Rose. Before 06:00, go into The Warren and talk to Lackley for Get the Girl. Find Reddick for The Avid Reader after speaking to Mitka in the Commercial District (05:00–01:00). Give the rose to Alrick for Purple Lightning.',
         checkIds: ['cop-78', 'sq-20', 'sq-19'],
         linkedQuestId: 'sq-19',
       },
@@ -1201,7 +1201,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
                 heading: 'Rare Merchant (Red Dragon Outfitters) Hourly Spawn Rule & Full Stock',
                 steps: [
                   'Look for a merchant with a checkered hat and backpack, labeled Forge (Rare). From Day 3 onward, after you visit an Outfitter, the hourly chance of a visit rises from 25% to 50%, 75%, and then 100%. Save, stop the clock, and walk or Teleport between nearby spots rather than taking the train. You can also wait one hour at a time at Poltae Inn.',
-                  'The merchant sells Hidden Justice and Witching Hour (8,000 Gil each), Danse Macabre (10,000 Gil), Shadow Trooper (15,000 Gil), Vigilance (15,000 Gil, Day 6 on), Carnaval Crusher (15,000 Gil, Day 9 on), and Lightning’s Shades (3,200 Gil).',
+                  'The merchant sells Hidden Justice and Witching Hour (8,000 Gil each), Danse Macabre (10,000 Gil), Shadow Trooper (10,000–15,000 Gil reported; most guides list 15,000), Vigilance (15,000 Gil, Day 6 on), Carnaval Crusher (15,000 Gil, Day 9 on), and Lightning’s Shades (3,200 Gil).',
                 ],
               },
               {

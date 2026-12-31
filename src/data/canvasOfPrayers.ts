@@ -50,7 +50,7 @@ export const CANVAS_OF_PRAYERS: CanvasQuestEntry[] = [
     id: 'cop-04',
     name: 'Trapped',
     region: 'Luxerion',
-    requirements: 'Niblet Hairball ×60, Tattered Leather ×80 (bring 80 to be safe)',
+    requirements: 'Niblet Hairball ×60, Tattered Leather ×60–80 (some guides list 60 and others 80 — not confirmed; aim for 80)',
     statReward: 'HP +40, STR +2, MAG +5',
     gilReward: '1,800 Gil',
     specialReward: 'Ether (1st completion), Tinkling Bell, Crystal Feather',
