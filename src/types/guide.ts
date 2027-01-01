@@ -351,6 +351,7 @@ export type SearchResultKind =
   | 'accessory'
   | 'item'
   | 'shop'
+  | 'sphere'
   | 'achievement';
 
 export interface SearchResultItem {

@@ -1,5 +1,9 @@
 import { LR_ACHIEVEMENTS } from '../data/achievements';
-import { LR_BESTIARY } from '../data/bestiary';
+import {
+  LR_BESTIARY,
+  SLAUGHTERHOUSE_ARENA_VARIANTS,
+  STORY_SCRIPTED_VARIANTS,
+} from '../data/bestiary';
 import { CANVAS_OF_PRAYERS } from '../data/canvasOfPrayers';
 import { DAYS_WALKTHROUGH } from '../data/daysWalkthrough';
 import {
@@ -13,6 +17,7 @@ import {
 } from '../data/gearAndShops';
 import { LAST_ONES, ULTIMATE_LAIR_FLOORS } from '../data/lastOnesAndLair';
 import { SIDE_QUESTS } from '../data/sideQuests';
+import { TREASURE_SPHERES } from '../data/treasureSpheres';
 import type { SearchResultItem, WalkthroughRouteGuide } from '../types/guide';
 import { cleanSpoilerText } from './spoiler';
 
@@ -179,7 +184,23 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     );
   }
 
-  // 5. Complete Bestiary (all 56 entries)
+  // 5. Complete Bestiary (all 58 entries + Slaughterhouse/story variant keywords)
+  const arenaAliasesByBase = new Map<string, string>();
+  for (const v of SLAUGHTERHOUSE_ARENA_VARIANTS) {
+    const prev = arenaAliasesByBase.get(v.baseEnemyId) ?? '';
+    arenaAliasesByBase.set(
+      v.baseEnemyId,
+      `${prev} slaughterhouse arena ${v.arenaName} ${v.scheduleLabel ?? ''} ${v.scheduleAndQuests} ${v.reward}`,
+    );
+  }
+  for (const s of STORY_SCRIPTED_VARIANTS) {
+    const prev = arenaAliasesByBase.get(s.baseEnemyId) ?? '';
+    arenaAliasesByBase.set(
+      s.baseEnemyId,
+      `${prev} ${s.name} ${s.encounter} ${s.differences}`,
+    );
+  }
+
   for (const enemy of LR_BESTIARY) {
     const displayName = spoilerSafe ? enemy.spoilerSafeName ?? enemy.name : enemy.name;
     const { staggerCondition, normalDrops, hardDrops, omegaDrop, dayScalingNote } = enemy;
@@ -188,6 +209,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       .filter(([, v]) => v === 'Weak')
       .map(([el]) => `${el} weak`)
       .join(' ');
+    const aliasText = arenaAliasesByBase.get(enemy.id) ?? '';
 
     items.push(
       makeItem({
@@ -199,7 +221,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         isNgPlus: enemy.isNgPlusHard,
         targetView: 'bestiary',
         targetAnchorId: enemy.id,
-        keywords: `bestiary enemy monster ${enemy.isSuperboss ? 'superboss ' : ''}${enemy.isBoss ? 'boss ' : ''}${displayName} ${enemy.category} ${enemy.region} ${enemy.baseHp} ${weakList} ${staggerCondition} ${normalDrops} ${hardDrops ?? ''} ${omegaDrop ?? ''} ${telegraphs} ${dayScalingNote ?? ''}`,
+        keywords: `bestiary enemy monster ${enemy.isSuperboss ? 'superboss ' : ''}${enemy.isBoss ? 'boss ' : ''}${displayName} ${enemy.category} ${enemy.region} ${enemy.baseHp} ${weakList} ${staggerCondition} ${normalDrops} ${hardDrops ?? ''} ${omegaDrop ?? ''} ${telegraphs} ${dayScalingNote ?? ''} ${aliasText}`,
       }),
     );
   }
@@ -340,6 +362,25 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         targetView: 'gear',
         targetAnchorId: ability.id,
         keywords: `ability sorcery synthesis passive ${category} ${name} ${rankCapNote} ${dropSources} ${synthesisPassives} ${tacticalUse}`,
+      }),
+    );
+  }
+
+  // 11c. Regional Field Treasure Spheres & NG+ Upgrade Atlas (123 spheres)
+  for (const sphere of TREASURE_SPHERES) {
+    const mappedRegion =
+      sphere.region === 'Ultimate Lair' ? 'Dead Dunes' : sphere.region;
+    items.push(
+      makeItem({
+        id: `sph-${sphere.id}`,
+        kind: 'sphere',
+        title: `${sphere.itemName} (Treasure Sphere)`,
+        subtitle: `${sphere.region} · ${sphere.subArea}${sphere.lockOrCost ? ` · ${sphere.lockOrCost}` : ''} — ${sphere.locationDetail}`,
+        region: mappedRegion,
+        isNgPlus: sphere.kind === 'head-accessory',
+        targetView: 'gear',
+        targetAnchorId: sphere.id,
+        keywords: `treasure sphere chest field ${sphere.region} ${sphere.subArea} ${sphere.itemName} ${sphere.itemEffect ?? ''} ${sphere.locationDetail} ${sphere.ngPlusOutcome} ${sphere.lockOrCost ?? ''} ${sphere.accessAndCutoff}`,
       }),
     );
   }

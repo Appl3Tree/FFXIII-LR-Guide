@@ -72,7 +72,7 @@ export interface ChronostasisDifficultyGuide {
   ngPlusRules: NgPlusCarryOverRules;
 }
 
-export const BESTIARY_TOTAL_COUNT = 56;
+export const BESTIARY_TOTAL_COUNT = 58;
 
 export const CHRONOSTASIS_AND_DIFFICULTY_GUIDE: ChronostasisDifficultyGuide = {
   clockSummary:

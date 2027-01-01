@@ -1,6 +1,11 @@
 import { ChevronDown, ChevronUp, Search, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { BESTIARY_SCALING_NOTES, LR_BESTIARY } from '../../data/bestiary';
+import {
+  BESTIARY_SCALING_NOTES,
+  LR_BESTIARY,
+  SLAUGHTERHOUSE_ARENA_VARIANTS,
+  STORY_SCRIPTED_VARIANTS,
+} from '../../data/bestiary';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollElementIntoView } from '../../lib/spoiler';
 import type { LrAffinityElement, LrBestiaryCategory, LrRegion } from '../../types/guide';
@@ -52,12 +57,32 @@ const CATEGORY_COUNTS: Record<string, number> = (() => {
 
 const BESTIARY_INDEXED = LR_BESTIARY.map((enemy) => {
   const affText = ELEMENTS.map((el) => `${el} ${enemy.affinities[el]}`).join(' ');
-  const tail = `${enemy.category} ${enemy.region} ${affText} ${enemy.staggerCondition} ${enemy.normalDrops} ${enemy.hardDrops ?? ''} ${enemy.omegaDrop ?? ''}`;
+  const tail = `${enemy.category} ${enemy.region} ${affText} ${enemy.staggerCondition} ${enemy.normalDrops} ${enemy.hardDrops ?? ''} ${enemy.omegaDrop ?? ''} ${enemy.dayScalingNote ?? ''}`;
   const safeName = enemy.spoilerSafeName ?? cleanSpoilerText(enemy.name, true);
   return {
     entry: enemy,
     rawHaystack: `${enemy.name} ${tail}`.toLowerCase(),
     safeHaystack: `${safeName} ${cleanSpoilerText(tail, true)}`.toLowerCase(),
+  };
+});
+
+const ENEMY_CATEGORY_BY_ID = new Map(LR_BESTIARY.map((e) => [e.id, e.category]));
+
+const ARENA_INDEXED = SLAUGHTERHOUSE_ARENA_VARIANTS.map((v) => {
+  const raw = `${v.arenaName} ${v.scheduleLabel ?? ''} ${v.baseSpecies} ${v.scheduleAndQuests} ${v.reward} ${v.note ?? ''}`;
+  return {
+    entry: v,
+    rawHaystack: raw.toLowerCase(),
+    safeHaystack: cleanSpoilerText(raw, true).toLowerCase(),
+  };
+});
+
+const STORY_INDEXED = STORY_SCRIPTED_VARIANTS.map((v) => {
+  const raw = `${v.name} ${v.baseSpecies} ${v.encounter} ${v.differences}`;
+  return {
+    entry: v,
+    rawHaystack: raw.toLowerCase(),
+    safeHaystack: cleanSpoilerText(raw, true).toLowerCase(),
   };
 });
 
@@ -84,9 +109,11 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
   const [region, setRegion] = useState<'All' | LrRegion>('All');
   const [query, setQuery] = useState('');
   const [showScaling, setShowScaling] = useState(false);
+  const [showArenaVariants, setShowArenaVariants] = useState(false);
   const [expandedTelegraphId, setExpandedTelegraphId] = useState<string | null>(null);
 
   const handledNonceRef = useRef<number | null>(null);
+  const jumpRafRef = useRef<{ outer: number; inner: number }>({ outer: 0, inner: 0 });
   const searchId = useId();
   const regionId = useId();
   const spoilerSafe = state.preferences.spoilerSafe;
@@ -111,8 +138,9 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
     };
   }, [jumpRequest]);
 
+  const q = query.trim().toLowerCase();
+
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
     const out = [];
     for (const item of BESTIARY_INDEXED) {
       const enemy = item.entry;
@@ -125,7 +153,60 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
       out.push(enemy);
     }
     return out;
-  }, [category, region, query, spoilerSafe]);
+  }, [category, region, q, spoilerSafe]);
+
+  useEffect(() => {
+    const rafs = jumpRafRef.current;
+    return () => {
+      if (rafs.outer) window.cancelAnimationFrame(rafs.outer);
+      if (rafs.inner) window.cancelAnimationFrame(rafs.inner);
+    };
+  }, []);
+
+  const filteredArena = useMemo(() => {
+    if (region !== 'All' && region !== 'Yusnaan') return [];
+    return ARENA_INDEXED.filter((row) => {
+      if (category !== 'All' && ENEMY_CATEGORY_BY_ID.get(row.entry.baseEnemyId) !== category) {
+        return false;
+      }
+      if (!q) return true;
+      return (spoilerSafe ? row.safeHaystack : row.rawHaystack).includes(q);
+    }).map((row) => row.entry);
+  }, [category, region, q, spoilerSafe]);
+
+  const filteredStory = useMemo(() => {
+    return STORY_INDEXED.filter((row) => {
+      if (region !== 'All' && row.entry.region !== region) return false;
+      if (category !== 'All' && ENEMY_CATEGORY_BY_ID.get(row.entry.baseEnemyId) !== category) {
+        return false;
+      }
+      if (!q) return true;
+      return (spoilerSafe ? row.safeHaystack : row.rawHaystack).includes(q);
+    }).map((row) => row.entry);
+  }, [category, region, q, spoilerSafe]);
+
+  const variantMatchCount = filteredArena.length + filteredStory.length;
+  const variantSectionTitle =
+    filteredArena.length > 0 && filteredStory.length > 0
+      ? 'Slaughterhouse Arena & Story Encounter Variants'
+      : filteredArena.length > 0
+        ? 'Slaughterhouse Arena Variants'
+        : 'Story Encounter Variants';
+
+  const jumpToBaseSpecies = (baseEnemyId: string) => {
+    setCategory('All');
+    setRegion('All');
+    setQuery('');
+    if (jumpRafRef.current.outer) window.cancelAnimationFrame(jumpRafRef.current.outer);
+    if (jumpRafRef.current.inner) window.cancelAnimationFrame(jumpRafRef.current.inner);
+    jumpRafRef.current.outer = window.requestAnimationFrame(() => {
+      jumpRafRef.current.outer = 0;
+      jumpRafRef.current.inner = window.requestAnimationFrame(() => {
+        jumpRafRef.current.inner = 0;
+        scrollElementIntoView(document.getElementById(baseEnemyId));
+      });
+    });
+  };
 
   return (
     <div className="space-y-5">
@@ -212,7 +293,7 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
               </p>
               <ul className="list-disc pl-4 space-y-0.5 pt-1">
                 {BESTIARY_SCALING_NOTES.extinctionPoolNotes.map((note) => (
-                  <li key={note}>{note}</li>
+                  <li key={note}>{cleanSpoilerText(note, spoilerSafe)}</li>
                 ))}
               </ul>
             </div>
@@ -289,17 +370,19 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
           ))}
         </div>
 
-        <div className="text-xs font-clock text-[var(--text-muted)]">
-          Showing {filtered.length} of {LR_BESTIARY.length} Bestiary entries
-        </div>
+        <p role="status" className="text-xs font-clock text-[var(--text-muted)]">
+          {filtered.length === 0 && variantMatchCount > 0
+            ? `No main Bestiary rows match; showing ${variantMatchCount} Slaughterhouse or story ${variantMatchCount === 1 ? 'variant' : 'variants'} below`
+            : `Showing ${filtered.length} of ${LR_BESTIARY.length} Bestiary entries`}
+        </p>
       </section>
 
       {/* Open-by-Default Bestiary Plates */}
-      {filtered.length === 0 ? (
+      {filtered.length === 0 && variantMatchCount === 0 ? (
         <div className="lr-plate-inset p-6 text-center text-sm text-[var(--text-secondary)]">
           No Bestiary entries match your current filters.
         </div>
-      ) : (
+      ) : filtered.length > 0 ? (
         <ul className="space-y-3.5">
           {filtered.map((enemy) => {
             const safeName = enemy.spoilerSafeName ?? cleanSpoilerText(enemy.name, true);
@@ -443,6 +526,136 @@ export function BestiaryView({ jumpRequest }: BestiaryViewProps) {
             );
           })}
         </ul>
+      ) : null}
+
+      {/* Collapsible Slaughterhouse Arena & Story Scripted Variants */}
+      {variantMatchCount > 0 && (
+        <section aria-labelledby="arena-variants-heading" className="lr-plate p-4 sm:p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3
+                id="arena-variants-heading"
+                className="text-lg font-display font-bold text-[var(--text-primary)]"
+              >
+                {variantSectionTitle} ({variantMatchCount})
+              </h3>
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                Yusnaan Slaughterhouse bouts (19:00–03:00, 10 in-game minutes per match, 10 wins for Queen of
+                the Arena) drop no battle spoils and never reduce field extinction counts.
+              </p>
+            </div>
+            {!q && (
+              <button
+                type="button"
+                aria-expanded={showArenaVariants}
+                onClick={() => setShowArenaVariants((prev) => !prev)}
+                className="lr-touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-clock font-bold uppercase tracking-wider lr-btn-ghost"
+              >
+                <span>{showArenaVariants ? 'Hide Variants' : 'Show Arena & Story Variants'}</span>
+                {showArenaVariants ? (
+                  <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+              </button>
+            )}
+          </div>
+
+          {(Boolean(q) || showArenaVariants) && (
+            <div className="space-y-4 pt-2 border-t border-[var(--border-subtle)]">
+              {filteredArena.length > 0 && (
+                <div className="space-y-2">
+                  <h4 className="font-clock text-xs font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
+                    Yusnaan Slaughterhouse Arena Roster ({filteredArena.length})
+                  </h4>
+                  <ul className="grid md:grid-cols-2 gap-2.5">
+                    {filteredArena.map((arena) => (
+                      <li
+                        key={arena.id}
+                        id={arena.id}
+                        className="lr-anchor lr-plate-inset p-3 space-y-1.5 text-xs"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <span className="text-sm font-bold text-[var(--text-primary)]">
+                            {cleanSpoilerText(arena.arenaName, spoilerSafe)}
+                          </span>
+                          <div className="flex flex-wrap items-center gap-1">
+                            {arena.scheduleLabel && (
+                              <span className="lr-seal">Board: {arena.scheduleLabel}</span>
+                            )}
+                            <span className="lr-seal lr-seal-brass">Base: {arena.baseSpecies}</span>
+                          </div>
+                        </div>
+                        <p className="text-[var(--text-secondary)]">
+                          <strong>Schedule / Quests:</strong>{' '}
+                          {cleanSpoilerText(arena.scheduleAndQuests, spoilerSafe)}
+                        </p>
+                        <p className="text-[var(--text-primary)]">
+                          <strong>Prize:</strong> {cleanSpoilerText(arena.reward, spoilerSafe)}
+                        </p>
+                        {arena.note && (
+                          <p className="text-[var(--accent-brass-strong)] font-medium">
+                            {cleanSpoilerText(arena.note, spoilerSafe)}
+                          </p>
+                        )}
+                        <div className="pt-0.5">
+                          <button
+                            type="button"
+                            onClick={() => jumpToBaseSpecies(arena.baseEnemyId)}
+                            className="lr-touch-target inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-clock font-bold lr-btn-ghost"
+                          >
+                            <LibraEyeIcon className="w-3.5 h-3.5 text-[var(--accent-brass-strong)] shrink-0" />
+                            <span>View {arena.baseSpecies} Stats</span>
+                          </button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {filteredStory.length > 0 && (
+                <div className="space-y-2">
+                  <h4 className="font-clock text-xs font-bold uppercase tracking-wider text-[var(--accent-brass-strong)]">
+                    Story &amp; Scripted Variants ({filteredStory.length})
+                  </h4>
+                  <ul className="grid md:grid-cols-2 gap-2.5">
+                    {filteredStory.map((story) => (
+                      <li
+                        key={story.id}
+                        id={story.id}
+                        className="lr-anchor lr-plate-inset p-3 space-y-1.5 text-xs"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <span className="text-sm font-bold text-[var(--text-primary)]">
+                            {cleanSpoilerText(story.name, spoilerSafe)}
+                          </span>
+                          <span className="lr-seal">Base: {story.baseSpecies}</span>
+                        </div>
+                        <p className="text-[var(--text-secondary)]">
+                          <strong>Encounter:</strong> {cleanSpoilerText(story.encounter, spoilerSafe)}
+                        </p>
+                        <p className="text-[var(--text-primary)]">
+                          {cleanSpoilerText(story.differences, spoilerSafe)}
+                        </p>
+                        <div className="pt-0.5">
+                          <button
+                            type="button"
+                            onClick={() => jumpToBaseSpecies(story.baseEnemyId)}
+                            className="lr-touch-target inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-clock font-bold lr-btn-ghost"
+                          >
+                            <LibraEyeIcon className="w-3.5 h-3.5 text-[var(--accent-brass-strong)] shrink-0" />
+                            <span>View {story.baseSpecies} Stats</span>
+                          </button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
       )}
     </div>
   );

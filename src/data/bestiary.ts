@@ -1,4 +1,4 @@
-import type { LrBestiaryEntry } from '../types/guide';
+import type { LrBestiaryEntry, LrRegion } from '../types/guide';
 
 export interface BestiaryScalingNotes {
   dayMultipliers: {
@@ -77,15 +77,172 @@ export const BESTIARY_SCALING_NOTES: BestiaryScalingNotes = {
     'Meonekton has a technical extinction count of 65,535 — practically unreachable in the field; defeat Meonekton Ω on Ultimate Lair Floor 16 instead.',
     'Cyclops Ω follows 30 regular kills. Chimera Ω follows 15; before the Four Trials are clear, only the two scripted Chimeras appear. Arcangeli Ω and Sugriva Ω do not spawn with Fang in the party.',
     'Cactair is a one-off unique quest monster (required for Last One Standing), NOT Cactuar Ω.',
+    'Chocobo Eater stops spawning after 29 kills until you finish the Wildlands side quest To Live in Chaos — clearing it unlocks Chocobo Eater Ω.',
+    'Dryads summoned during battle count toward Dryad’s 100-kill extinction pool, whereas Yusnaan Slaughterhouse Arena matches never reduce field populations.',
   ],
 };
 
+export interface SlaughterhouseVariantEntry {
+  id: string;
+  arenaName: string;
+  scheduleLabel?: string;
+  baseEnemyId: string;
+  baseSpecies: string;
+  scheduleAndQuests: string;
+  reward: string;
+  note?: string;
+}
+
+export interface StoryEncounterVariantEntry {
+  id: string;
+  name: string;
+  region: LrRegion;
+  baseEnemyId: string;
+  baseSpecies: string;
+  encounter: string;
+  differences: string;
+}
+
+export const SLAUGHTERHOUSE_ARENA_VARIANTS: readonly SlaughterhouseVariantEntry[] = [
+  {
+    id: 'arena-ghost-gremlin',
+    arenaName: 'Ghost Gremlin',
+    baseEnemyId: 'enemy-gremlin',
+    baseSpecies: 'Gremlin',
+    scheduleAndQuests:
+      'Before Main Quest 2-3 (23:00–01:00, ×5, ★); Side Quest The Fighting Actress Match 1 (4× or 5× depending on guide).',
+    reward: 'Bronzed Medal ×1 (regular match)',
+  },
+  {
+    id: 'arena-niblet-nibbler',
+    arenaName: 'Niblet the Nibbler',
+    baseEnemyId: 'enemy-niblet',
+    baseSpecies: 'Niblet',
+    scheduleAndQuests: 'During Main Quest 2-2 The Legend of the Savior (23:00–01:00, ×5, ★).',
+    reward: 'Fireworks ×2',
+  },
+  {
+    id: 'arena-anubys-abyss',
+    arenaName: 'Anubys of the Abyss',
+    baseEnemyId: 'enemy-anubys',
+    baseSpecies: 'Anubys',
+    scheduleAndQuests:
+      'During Main Quest 2-2 (01:00–03:00, ★★); After Main Quest 2-3 Schedule B (23:00–01:00, ★★); The Fighting Actress Match 2.',
+    reward: 'Fireworks ×3 (Main Quest 2-2) / Silvered Medal ×1 (After Main Quest 2-3)',
+  },
+  {
+    id: 'arena-skatane-frenzied',
+    arenaName: "Skata'ne the Frenzied",
+    baseEnemyId: 'enemy-skatane',
+    baseSpecies: "Skata'ne",
+    scheduleAndQuests:
+      'Before Main Quest 2-3 (01:00–03:00, ★★); After Main Quest 2-3 Schedule A (23:00–01:00, ★★).',
+    reward: 'Silvered Medal ×1',
+  },
+  {
+    id: 'arena-iron-wall-gurangatch',
+    arenaName: 'Iron Wall Gurangatch',
+    baseEnemyId: 'enemy-gurangatch',
+    baseSpecies: 'Gurangatch',
+    scheduleAndQuests:
+      'Before Main Quest 2-3 (19:00–21:00, ★★★); During Main Quest 2-2 (21:00–23:00, ★★★); After Main Quest 2-3 Schedule A (19:00–21:00, ★★★).',
+    reward: 'Holy Water ×1 / Fireworks ×4 (Main Quest 2-2)',
+  },
+  {
+    id: 'arena-reaver-rampager',
+    arenaName: 'Reaver Rampager',
+    baseEnemyId: 'enemy-reaver',
+    baseSpecies: 'Reaver',
+    scheduleAndQuests:
+      'Before Main Quest 2-3 (21:00–23:00, ★★★); During Main Quest 2-2 (19:00–21:00, ★★★); After Main Quest 2-3 Schedule B (19:00–21:00, ★★★).',
+    reward: 'Haste Potion ×1 / Fireworks ×4 (Main Quest 2-2)',
+  },
+  {
+    id: 'arena-cyclops-rage',
+    arenaName: 'Cyclops the Rage',
+    baseEnemyId: 'enemy-cyclops',
+    baseSpecies: 'Cyclops',
+    scheduleAndQuests: 'After Main Quest 2-3 Schedule B (21:00–23:00, ★★★).',
+    reward: "Warrior's Potion ×1",
+  },
+  {
+    id: 'arena-zaltys-brimstone',
+    arenaName: 'Zaltys Brimstone',
+    baseEnemyId: 'enemy-zaltys',
+    baseSpecies: 'Zaltys',
+    scheduleAndQuests:
+      'After Main Quest 2-3 Schedule A (21:00–23:00, ★★★); The Fighting Actress Match 3; Main Quest 5-5 Battle’s Bounty.',
+    reward: 'Refresher ×1 (regular) / Fragment of Courage (Main Quest 5-5)',
+  },
+  {
+    id: 'arena-evil-guardsman',
+    arenaName: 'Evil Guardsman',
+    scheduleLabel: 'Royal Brigade',
+    baseEnemyId: 'enemy-personal-guard',
+    baseSpecies: 'Personal Guard',
+    scheduleAndQuests: 'After Main Quest 2-3 Schedule A (01:00–03:00, ★★).',
+    reward: 'Fireworks ×1',
+  },
+  {
+    id: 'arena-infernal-fanatic',
+    arenaName: 'Infernal Fanatic',
+    scheduleLabel: 'Martyr',
+    baseEnemyId: 'enemy-fanatic',
+    baseSpecies: 'Fanatic',
+    scheduleAndQuests: 'After Main Quest 2-3 Schedule B (01:00–03:00, ★★).',
+    reward: 'Fireworks ×1',
+    note: 'The ONLY way to fight a Fanatic after finishing Luxerion Main Quest 1-5!',
+  },
+  {
+    id: 'arena-desmond',
+    arenaName: 'Desmond',
+    baseEnemyId: 'enemy-desmond',
+    baseSpecies: 'Desmond',
+    scheduleAndQuests: 'One-off Side Quest match during Tanbam’s Taboo (19:00–03:00 after Main Quest 2-3).',
+    reward: '4,200 Gil, Nickel Gear & Crystal Medal',
+    note: 'Completely immune to status ailments; shares Desdemona’s stagger rule.',
+  },
+];
+
+export const STORY_SCRIPTED_VARIANTS: readonly StoryEncounterVariantEntry[] = [
+  {
+    id: 'story-zaltys-prologue',
+    name: 'Zaltys (Prologue / Ark Book of Conquests)',
+    region: 'Yusnaan',
+    baseEnemyId: 'enemy-zaltys',
+    baseSpecies: 'Zaltys',
+    encounter: 'Day 0 Main Quest 0-1 (Patron’s Palace Passageway) & replayable in The Ark’s Book of Conquests.',
+    differences:
+      'Separate tutorial-scaled fight (reported at 24,000 HP Normal / 19,200 HP Easy) that drops a Firewyrm Scale in Main Quest 0-1. Replaying it in The Ark refunds all EP and items used.',
+  },
+  {
+    id: 'story-chocobo-eater-mq31',
+    name: 'Chocobo Eater (Wildlands City of Ruins)',
+    region: 'Wildlands',
+    baseEnemyId: 'enemy-chocobo-eater',
+    baseSpecies: 'Chocobo Eater',
+    encounter: 'Main Quest 3-1 (The Angel of Valhalla) in Wildlands City of Ruins.',
+    differences:
+      'Starts at reduced HP for the white chocobo rescue. Remember that regular Chocobo Eaters stop spawning at 29 kills until you clear To Live in Chaos.',
+  },
+  {
+    id: 'story-gurangatch-mq42',
+    name: "Gurangatch (Adonis's Audition / God's Wrath)",
+    region: 'Dead Dunes',
+    baseEnemyId: 'enemy-gurangatch',
+    baseSpecies: 'Gurangatch',
+    encounter: 'Main Quest 4-2 / Adonis’s Audition at God’s Wrath in Dead Dunes.',
+    differences:
+      'Event battle to calm the sandstorm; uses standard Gurangatch resistances and debuff-accelerated stagger.',
+  },
+];
+
 /**
- * Complete verified Lightning Returns: Final Fantasy XIII Bestiary.
- * Cross-checked against Brakkis (GameFAQs), TrueAchievements, Final Fantasy Wiki,
- * and Prima Official Guide combat references.
- * All baseHp values reflect Normal difficulty baseline (Days 1–6 unless noted as
- * Final Day base or Fixed boss HP).
+ * Complete Lightning Returns: Final Fantasy XIII Bestiary (58 entries = all 56
+ * official in-game Datalog base/boss/unique species with nested 31 Ω Last Ones,
+ * plus 2 targetable Final Boss Monad summon entries).
+ * Cross-checked against Brakkis (#68909), Krystal109 (#68805), Split_Infinity (#68413),
+ * TrueAchievements, and Final Fantasy Wiki.
  */
 export const LR_BESTIARY: LrBestiaryEntry[] = [
   // =========================================================================
@@ -110,7 +267,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     normalDrops: 'Niblet Hairball, Light Slash, Bronze Malistone (Day 7+)',
     hardDrops: 'Mythril Malistone, Mighty Material',
     omegaDrop: 'Irondragon Scale (Head); Light Slash, Bronze Malistone (Hard: Mythril Malistone / Sword Polisher)',
-    dayScalingNote: 'Also spawns in Yusnaan and Wildlands (Grasslands, Aryas, Jagd). Farm 66 Niblet Hairballs before extinction for Canvas quests.',
+    dayScalingNote: 'Also spawns in Yusnaan and Wildlands (Grasslands, Aryas, Jagd). Niblet Ω changes Magic affinity from Weak to Normal. Farm 66 Niblet Hairballs before extinction for Canvas quests.',
   },
   {
     id: 'enemy-goblot',
@@ -150,7 +307,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     staggerCondition: 'Deal magic damage, land physical attacks while it is attacking, or Perfect Guard its sweeping strikes.',
     normalDrops: 'Poisonous Sting, Death Herald (rare weapon), Heavy Slash, Silver Malistone (Day 7+)',
     hardDrops: 'Shield Polisher',
-    dayScalingNote: 'Non-extinguishable (infinite spawns). Appears in all outdoor zones from 16:00–18:00 and inside Patron’s Palace.',
+    dayScalingNote: 'Non-extinguishable (infinite spawns). Appears in all outdoor zones and all three Major Route highways from 16:00–18:00, plus inside Patron’s Palace.',
   },
   {
     id: 'enemy-set',
@@ -170,7 +327,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     staggerCondition: 'Deal magic damage, land physical attacks while it is attacking, or Perfect Guard its sweeping strikes.',
     normalDrops: "Heavy Slash, Blitz, Executioner's Axe (rare weapon), Silver Malistone",
     hardDrops: 'Demonic Forgefire',
-    dayScalingNote: 'Non-extinguishable Final Day sanctuary counterpart to Anubys.',
+    dayScalingNote: 'Non-extinguishable Final Day sanctuary counterpart to Anubys. Guides list its Magic affinity as Halved (50%) or Resistant (30%).',
   },
   {
     id: 'enemy-meonekton',
@@ -191,7 +348,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     normalDrops: 'Liquid Glass, Ruin, Ruinga (Day 7+), Silver Malistone (Day 7+)',
     hardDrops: 'Adamant Malistone',
     omegaDrop: 'Lucky Dice (Arm); Ruin, Gold Malistone (Hard: Scarletite Malistone / Soul Smeltwater)',
-    dayScalingNote: 'Spawns outdoors 04:00–06:00 and inside Temple of the Goddess. Extinction pool is 65,535 — fight Meonekton Ω on Ultimate Lair Floor 16 (never skip!).',
+    dayScalingNote: 'Spawns outdoors and on all three Major Route highways from 04:00–06:00, plus inside Temple of the Goddess. Extinction pool is 65,535 — fight Meonekton Ω on Ultimate Lair Floor 16 (never skip!).',
   },
   {
     id: 'enemy-skeleton',
@@ -209,8 +366,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       Magic: 'Normal',
     },
     staggerCondition: 'Deal physical or magic damage (Wind is stronger); repeat attacks after the first stagger.',
-    normalDrops: "Dead Man's Teeth, Curse, Slow, Brittle Bone (very rare ~3% weapon), Bronze Malistone (Day 7+)",
-    hardDrops: 'Mythril Malistone',
+    normalDrops: "Dead Man's Teeth, Curse, Slow, Brittle Bone (Day 7+, very rare ~3% weapon), Bronze Malistone (Day 7+)",
     omegaDrop: 'Bonecracker (Weapon); Curse, Silver Malistone (Hard: Scarletite Malistone / Demonic Forgefire)',
     dayScalingNote: 'Spawns in Dead Dunes Temple Ruins and Shrines. Defeating Skeleton Ω clears Skeletons in the Closet (sq-66).',
   },
@@ -233,7 +389,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     normalDrops: 'Demon Spicule, Aerora, Deshell, Bronze Malistone (Day 7+)',
     hardDrops: 'Adamant Malistone',
     omegaDrop: 'Stormward Bangle (Arm); Deshell, Gold Malistone (Hard: Scarletite Malistone / Life Smeltwater)',
-    dayScalingNote: 'Spawns in Forsaken Graveyard and Dead Dunes Temple Ruins. Gaunt Ω has 120,000 base Normal HP before day scaling.',
+    dayScalingNote: 'Spawns in Forsaken Graveyard and Dead Dunes Temple Ruins. Gaunt Ω has 120,000 base Normal HP before day scaling and upgrades Magic from Halved to Resistant (10%).',
   },
   {
     id: 'enemy-dryad',
@@ -254,7 +410,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     normalDrops: 'Arboreal Spore, Galestrike, Aero, Aerora (Day 7+)',
     hardDrops: 'Mythril Malistone',
     omegaDrop: "Sniper's Gloves (Arm); Aerora, Silver Malistone (Hard: Adamant Malistone / Life Smeltwater)",
-    dayScalingNote: 'Found in Jagd Woods, Rocky Crag, and Temple of the Goddess.',
+    dayScalingNote: 'Found in Jagd Woods, Rocky Crag, and Temple of the Goddess. Extra Dryads summoned in battle count toward the 100-kill extinction pool.',
   },
   {
     id: 'enemy-arcangeli',
@@ -275,7 +431,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     normalDrops: 'Element, Elementa, Gold Malistone',
     hardDrops: 'Imperilga, Scarletite Malistone',
     omegaDrop: 'Forsaken Tie (Arm); Elementa, Gold Malistone (Hard: Scarletite Malistone / Soul Smeltwater)',
-    dayScalingNote: 'Normal HP on Day 13 Final Day (×3.0): 60,000 / Ω 135,000. Unscaled base (×1.0): 20,000 / Ω 45,000. Farm to Rare with Fang; hunt Arcangeli Ω in Judgment after she leaves and the trial is clear.',
+    dayScalingNote: 'Normal HP on Day 13 Final Day (×3.0): 60,000 / Ω 135,000. Unscaled base (×1.0): 20,000 / Ω 45,000. Arcangeli Ω upgrades Fire, Ice, Lightning, and Wind from Halved to Resistant (25%). Farm to Rare with Fang; hunt Arcangeli Ω in Judgment after she leaves and the trial is clear.',
   },
   {
     id: 'enemy-cyclops',
@@ -294,9 +450,8 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     },
     staggerCondition: 'Perfect Guard its club swing, land physical strikes immediately after its attack or while one-footed, then use physical attacks during stagger.',
     normalDrops: "Single Eye, Charged Strike, Magnet, Demon's Mace (rare weapon), Platinum Malistone (Day 10+)",
-    hardDrops: 'Orichalc Malistone, Holy Forgefire',
     omegaDrop: 'Destroyer (Weapon); Charged Strike, Platinum Malistone (Hard: Orichalc Malistone / Holy Forgefire)',
-    dayScalingNote: 'Found in Patron’s Palace and Palace Garden. During Rage, all affinities temporarily shift to Weak. Extinction count is 30 (31st encounter is Ω).',
+    dayScalingNote: 'Found in Patron’s Palace, Palace Garden, and the Yusnaan–Dead Dunes highway. During Rage, all affinities temporarily shift to Weak. Extinction count is 30 (31st encounter is Ω).',
   },
   {
     id: 'enemy-chimera',
@@ -340,9 +495,8 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     },
     staggerCondition: 'Deal physical or magic damage; effectiveness increases while it is casting.',
     normalDrops: 'Tattered Leather, Fire, Blizzard, Thunder, Aero',
-    hardDrops: 'Mythril Malistone, Shield Polisher',
     omegaDrop: 'Devil Crest (Head); Element, Bronze Malistone (Hard: Mythril Malistone / Shield Polisher)',
-    dayScalingNote: 'Spawns across all four continents. Collect 88 Tattered Leather before extinction for Gift of Gratitude and Trapped.',
+    dayScalingNote: 'Spawns across all four continents. Gremlin Ω shifts Fire, Ice, Lightning, and Wind to Halved, Physical to Normal, and Magic to Resistant. Collect 88 Tattered Leather before extinction for Gift of Gratitude and Trapped.',
   },
   {
     id: 'enemy-miniflan',
@@ -493,7 +647,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     name: 'Cactair',
     category: 'Wild Monster',
     region: 'Dead Dunes',
-    baseHp: '200 (1 dmg/hit)',
+    baseHp: '200 Normal (1 dmg/hit; Easy: 160; Hard: 700)',
     extinctionCount: null,
     affinities: {
       Fire: 'Resistant',
@@ -505,6 +659,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     },
     staggerCondition: 'Deal physical or magic damage (Fire is stronger); repeat during the first stagger. Takes 1 damage per hit until broken/multi-hit.',
     normalDrops: 'Fragment of Kindness (Main Quest 5-6), Cactuar Doll, ATB Charge, Counterspell',
+    hardDrops: 'Scarletite Malistone, Soul Smeltwater',
     dayScalingNote: 'One-off unique monster inside the Oasis Lighthouse sandstorm (dispel with Pilgrim’s Crux). NOT Cactuar Ω, but strictly REQUIRED for Last One Standing!',
     isBoss: true,
   },
@@ -547,7 +702,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     staggerCondition: 'Attack while it is attacking.',
     normalDrops: 'Shattered Bone, Punt, Evade, Bronze Malistone (Day 7+)',
     hardDrops: 'Sword Polisher',
-    omegaDrop: "Enlister's Gloves (Arm); Punt, Silver/Adamant Malistone (Hard: Demonic Forgefire)",
+    omegaDrop: "Enlister's Gloves (Arm); Punt, Silver Malistone (Hard: Adamant Malistone / Demonic Forgefire)",
     dayScalingNote: 'Found in Yusnaan Lower City and Patron’s Palace.',
   },
   {
@@ -567,7 +722,6 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     },
     staggerCondition: 'Deal magic damage.',
     normalDrops: 'Pot Shard, Icespark, Firestorm, Icesparka / Firestorma (Day 7+)',
-    hardDrops: 'Adamant Malistone',
     omegaDrop: "Mage Hunter's Mask (Head); Thundaga, Silver Malistone (Hard: Adamant Malistone / Soul Smeltwater)",
     dayScalingNote: 'Found in Yusnaan Warehouse District / Patron’s Palace and Dead Dunes Temple Ruins.',
   },
@@ -588,7 +742,6 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     },
     staggerCondition: 'Deal Wind damage or Perfect Guard Rush.',
     normalDrops: 'Dried Scale, Deprotect, Dispel, Imperil, Debrave (Day 7+)',
-    hardDrops: 'Adamant Malistone',
     omegaDrop: 'Bandit Scarf (Head); Imperil, Silver Malistone (Hard: Adamant Malistone / Holy Forgefire)',
   },
   {
@@ -608,7 +761,6 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     },
     staggerCondition: 'Deal Ice damage.',
     normalDrops: 'Wonder Gel, Fire, Fira / Firestorm / Bronze Malistone (Day 7+)',
-    hardDrops: 'Adamant Malistone',
     omegaDrop: 'Tenacious Ring (Arm); Fira, Silver Malistone (Hard: Adamant Malistone / Life Smeltwater)',
     dayScalingNote: 'Found in Eremite Plains and Temple of the Goddess.',
   },
@@ -697,7 +849,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     normalDrops: 'Firewyrm Scale, Flamestrike, Fira, Firaga (Day 7+)',
     hardDrops: 'Holy Forgefire',
     omegaDrop: 'Fireseal Jewel (Head); Firaga, Platinum Malistone (Hard: Orichalc Malistone / Holy Forgefire)',
-    dayScalingNote: 'The Prologue fight is separate from the field enemy: 24,000 HP on Normal and 19,200 HP on Easy (reported; the two values match the usual ×0.8 Easy HP scaling). Regular spawns appear in Patron’s Palace. Farm 6 Firewyrm Scales before extinction.',
+    dayScalingNote: 'The Prologue fight is separate from the field enemy: 24,000 HP on Normal and 19,200 HP on Easy (reported; matches the usual ×0.8 Easy HP scaling). Regular spawns appear in Patron’s Palace and on the Yusnaan–Dead Dunes highway. Farm 6 Firewyrm Scales before extinction.',
   },
   {
     id: 'enemy-zomok',
@@ -716,9 +868,8 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     },
     staggerCondition: 'Deal magic damage while it is attacking, or land physical head strikes.',
     normalDrops: 'Stormdragon Down, Aerora, Aero Blitz, Aeroga (Day 7+), Platinum Malistone (Day 10+)',
-    hardDrops: 'Orichalc Malistone, Life Smeltwater',
     omegaDrop: 'Stormseal Jewel (Head); Aeroga, Platinum Malistone (Hard: Orichalc Malistone / Life Smeltwater)',
-    dayScalingNote: 'Spawns in Forsaken Graveyard (and Major Routes). Zomok Ω upgrades Wind affinity from Resistant to Absorbs. Excellent Large-enemy EP battery for Chronostasis.',
+    dayScalingNote: 'Spawns in Forsaken Graveyard and the Luxerion–Wildlands highway. Some guides list Zomok Ω’s Wind affinity as Absorbs rather than Resistant. Excellent Large-enemy EP battery for Chronostasis.',
   },
   {
     id: 'enemy-reaver',
@@ -737,9 +888,8 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     },
     staggerCondition: 'Deal physical, Ice, or Lightning damage immediately after its attack; Perfect Guarding its bipedal swing then staggering improves Shard Blade drop odds.',
     normalDrops: 'Sinister Fang, Shard Blade (rare weapon), Blitz, Steelguard, Gold Malistone (Day 7+)',
-    hardDrops: 'Orichalc Malistone, Holy Forgefire',
     omegaDrop: 'Flesh Render (Weapon); Blitz, Platinum Malistone (Hard: Orichalc Malistone / Holy Forgefire)',
-    dayScalingNote: 'Spawns in Wildlands (Grasslands, Aryas) and Yusnaan.',
+    dayScalingNote: 'Spawns in Wildlands (Grasslands, Aryas), Yusnaan, and all three Major Route highways. Reaver Ω changes Physical and Magic from Halved to Normal.',
   },
   {
     id: 'enemy-gurangatch',
@@ -758,9 +908,8 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     },
     staggerCondition: 'Deal physical or magic damage; effectiveness increases markedly while it suffers a status debuff (all affinities become Weak once staggered).',
     normalDrops: 'Organic Carapace, Mediguard, Poisonga, Heavy Guard (Day 7+), Gold Malistone (Day 7+)',
-    hardDrops: 'Orichalc Malistone, Life Smeltwater',
     omegaDrop: 'Toasty Shawl (Head); Heavy Guard, Platinum Malistone (Hard: Orichalc Malistone / Life Smeltwater)',
-    dayScalingNote: 'Spawns in Yusnaan, Dead Dunes (including Adonis’s Audition / Main Quest 4-2 near God’s Wrath), and highways.',
+    dayScalingNote: 'Spawns in Yusnaan, Dead Dunes (including Adonis’s Audition / Main Quest 4-2 near God’s Wrath), and the Yusnaan–Dead Dunes & Wildlands–Dead Dunes highways.',
   },
   {
     id: 'enemy-chocobo-eater',
@@ -779,9 +928,8 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     },
     staggerCondition: 'Deal physical or magic damage immediately after its bite; repeat during the first stagger or while it attempts to swallow.',
     normalDrops: 'Green Monster Moss, Magnet, Blizzara, Blizzaga (Day 7+), Platinum Malistone (Day 10+)',
-    hardDrops: 'Orichalc Malistone, Soul Smeltwater',
     omegaDrop: 'Crippling Hood (Head); Magnet, Platinum Malistone (Hard: Orichalc Malistone / Soul Smeltwater)',
-    dayScalingNote: 'Spawns in Eremite Plains and highways; also encountered at half HP during Wildlands Main Quest 3-1 (City of Ruins).',
+    dayScalingNote: 'Spawns in Eremite Plains and the Luxerion–Wildlands & Wildlands–Dead Dunes highways (also fought at reduced HP during Wildlands Main Quest 3-1). Chocobo Eater Ω will NOT spawn until you clear To Live in Chaos — regular spawns stop at 29 kills until then.',
   },
   {
     id: 'enemy-earth-eater',
@@ -799,10 +947,9 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       Magic: 'Resistant',
     },
     staggerCondition: 'Deal physical or magic damage (stronger with Wind or right after its bite); repeat after the first stagger, then target its torso during swallow for a third stagger.',
-    normalDrops: 'Desert Rose, Debravega, Defaithga, Ruinga, Platinum Malistone (Day 7+)',
-    hardDrops: 'Orichalc Malistone, Holy Forgefire',
+    normalDrops: 'Desert Rose, Debravega, Defaithga, Ruinga, Platinum Malistone (Day 7+; some guides list Day 10+)',
     omegaDrop: 'Sapping Hood (Head); Debravega, Platinum Malistone (Hard: Orichalc Malistone / Holy Forgefire)',
-    dayScalingNote: 'Spawns across Dead Dunes and highway routes. High EP recovery (2.0 EP Normal / 4.0 EP Easy).',
+    dayScalingNote: 'Spawns across Dead Dunes and the Yusnaan–Dead Dunes & Wildlands–Dead Dunes highways. High EP recovery (2.0 EP Normal / 4.0 EP Easy).',
   },
 
   // =========================================================================
@@ -877,17 +1024,17 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     baseHp: '25,000',
     extinctionCount: null,
     affinities: {
-      Fire: 'Halved',
-      Ice: 'Weak',
-      Lightning: 'Halved',
-      Wind: 'Weak',
+      Fire: 'Weak',
+      Ice: 'Halved',
+      Lightning: 'Weak',
+      Wind: 'Halved',
       Physical: 'Normal',
       Magic: 'Normal',
     },
     staggerCondition: 'Deal physical or Lightning damage immediately after its attack.',
     normalDrops: 'Ether Coil, Fatal Sweep, Beat Down',
-    hardDrops: 'Dispelga, Sword Polisher',
-    dayScalingNote: 'Non-extinguishable (infinite spawns in Yusnaan Lower City & Industrial Area).',
+    hardDrops: 'Dispelga, Sword Polisher (some guides list Shield Polisher)',
+    dayScalingNote: 'Non-extinguishable (infinite spawns in Yusnaan Lower City & Industrial Area). Weak to Fire and Lightning (matching the Lightning stagger rule), though some wikis swap those with Ice and Wind.',
   },
   {
     id: 'enemy-desmond',
@@ -897,10 +1044,10 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     baseHp: '100,000',
     extinctionCount: null,
     affinities: {
-      Fire: 'Halved',
-      Ice: 'Weak',
-      Lightning: 'Halved',
-      Wind: 'Weak',
+      Fire: 'Weak',
+      Ice: 'Halved',
+      Lightning: 'Weak',
+      Wind: 'Halved',
       Physical: 'Normal',
       Magic: 'Normal',
     },
@@ -908,9 +1055,9 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     normalDrops: 'None (quest victory awards 4,200 Gil, Nickel Gear, and Crystal Medal)',
     bossTelegraphs: [
       'One-off Slaughterhouse Arena quest boss during Tanbam’s Taboo (19:00–03:00 after Main Quest 2-3).',
-      'Immune to all debuffs — rely on Ice/Wind magic weakness, Perfect Guards, and rapid Overclock bursts.',
+      'Immune to all debuffs — rely on Fire/Lightning magic weakness, Perfect Guards, and rapid Overclock bursts.',
     ],
-    dayScalingNote: 'Unique one-off Arena encounter; no Ω form.',
+    dayScalingNote: 'Unique one-off Arena encounter; no Ω form. Shares Desdemona’s Fire and Lightning weaknesses (some wikis swap these with Ice and Wind).',
     isBoss: true,
   },
   {
@@ -930,9 +1077,8 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     },
     staggerCondition: 'Deal Ice damage; effectiveness increases during Wrecking Ball.',
     normalDrops: 'Quality Machine Oil, Flamestrike, Heat Blitz, Firaga (Day 7+), Gold Malistone (Day 7+)',
-    hardDrops: 'Orichalc Malistone, Soul Smeltwater',
     omegaDrop: 'Flameward Bangle (Arm); Heat Blitz, Platinum Malistone (Hard: Orichalc Malistone / Soul Smeltwater)',
-    dayScalingNote: 'Spawns in Luxerion’s Forsaken Graveyard.',
+    dayScalingNote: 'Spawns in Luxerion’s Forsaken Graveyard and the Luxerion–Wildlands highway.',
   },
   {
     id: 'enemy-aster-protoflorian',
@@ -951,9 +1097,8 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     },
     staggerCondition: 'Land physical attacks while it attacks, cast magic matching its current Exoproofing weakness, and use physical attacks while staggered.',
     normalDrops: 'AMP Chip, Flamespark, Icestorm, Flamesparka / Icestorma (Day 7+)',
-    hardDrops: 'Orichalc Malistone, Soul Smeltwater',
     omegaDrop: 'Sparkward Bangle (Arm); Flamesparka, Platinum Malistone (Hard: Orichalc Malistone / Soul Smeltwater)',
-    dayScalingNote: 'Spawns at Rocky Crag. Exoproofing dynamically makes its active element Immune and its opposing element Weak (Fire↔Ice, Lightning↔Wind).',
+    dayScalingNote: 'Spawns at Rocky Crag and the Luxerion–Wildlands & Wildlands–Dead Dunes highways. Exoproofing dynamically makes its active element Immune and its opposing element Weak (Fire↔Ice, Lightning↔Wind).',
   },
   {
     id: 'enemy-cathedral-sentry',
@@ -1013,7 +1158,7 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
     staggerCondition: 'Deal physical/magic damage or Guard its strikes, then attack during the first stagger.',
     normalDrops: 'Bronzed Medal, Deprotect, Deshell, Sickle of the Faithful (rare weapon)',
     hardDrops: 'Shield Polisher',
-    dayScalingNote: 'Human cultist unit in Luxerion prior to completing Main Quest 1-5. Non-extinguishable.',
+    dayScalingNote: 'Human cultist unit in Luxerion before Main Quest 1-5 (non-extinguishable). Still fightable afterward in Yusnaan’s Slaughterhouse (After Main Quest 2-3 Schedule B, 01:00–03:00, as Infernal Fanatic / Martyr).',
   },
 
   // =========================================================================
@@ -1282,11 +1427,11 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       Magic: 'Resistant',
     },
     staggerCondition: 'Break two starting barriers across 3 Staggers (Walled Heart + Spirit Barrier → Stagger 1 Foggy → Stagger 2 Unshelled → Stagger 3 Unprotected/barrierless); attacks gain boosted stagger power while it attacks (especially during Grand Impulse).',
-    normalDrops: 'Ultimatus garb, Diamond Matinee Necklace (1st kill; 2nd: Orichalc; 3rd: Crystal), Max ATB +10',
+    normalDrops: 'Diamond Matinee Necklace (1st kill; 2nd: Orichalc; 3rd: Crystal — red-sparkle pickup); Floor 33 victory also rewards Ultimatus garb and Max ATB +10',
     hardDrops: 'Heroic Guard, Crystal Malistone, Life Smeltwater, Soul Smeltwater',
     bossTelegraphs: [
       'Sneak behind Ereshkigal on Floor 33 to open with a GREAT! back-attack (-25% HP right at battle start!).',
-      'Escalating status resistances across phases: Poison resistance climbs 80% → 90% → 95% (other debuffs 60% → 70% → 80%; Dispel immune) — pair Carmen’s Dance (+100% ailment dmg / +25% duration) or rapid multi-casts to stick Poison cleanly on Stagger 3.',
+      'Status resistances drop as you stagger it: Poison falls from 95% (Normal) → 90% (Stagger 2) → 80% (Stagger 3), and other debuffs fall 80% → 70% → 60% (Dispel immune) — pair Carmen’s Dance (+100% ailment dmg / +25% duration) or rapid multi-casts to stick Poison cleanly on Stagger 3.',
       'Meteor countdown: "Meteor unleashed" → "Words of power intoned..." → "Gathering energy..." → "Invoking Meteor..." → "Meteor." Escalates Meteor → Mega → Giga → Tera → Exa Meteor (3,000 × 1/2/4/8/16 hits) and ignores normal resistances — ALWAYS keep Defaith applied!',
       'During Stagger 1 (Foggy), Ereshkigal loses spells and loops floor-wide Grand Impulse — stay airborne with spells or Light Slash to dodge completely while spiking Stagger. Stagger 2 removes Fog (Unshelled); Stagger 3 (Unprotected, 60s) breaks all barriers so Poison (~0.5% max HP/sec), Deprotect, and Imperil melt it in Overclock.',
       'Below 50% HP, Awakening permanently stops barrier deployment, doubles Strength and Magic, speeds up actions, upgrades Judgment to Final Judgment (3-hit) and Trine to Hexine (6 orbs), and unlocks Super Nova (ignores ordinary resistance; reduce its damage with Defaith).',
@@ -1349,7 +1494,52 @@ export const LR_BESTIARY: LrBestiaryEntry[] = [
       'Phase 1 (Form: Blade): Holy Blade progressively adds permanent Vigilance → Faith → Bravery; chains scythe strings, Divine Punishment, Almagest/Ultima, and Hypernova (>16,000 damage).',
       'Phase 2 (Final Form, 5M Normal / 17.5M Hard): Replaces Disaster with Flare/Chill/Surge/Tornado and applies Doom (300s initial, then 150s recasts — staggering at 2,000 SP clears Doom and grants 124.5s Unprotected + Unshelled + Infected!). Keep stagger alive with Attack/Ruin, spam -ra spells, and exploit Heartless Angel’s 15s cast with Overclock (guard on camera zoom).',
     ],
-    dayScalingNote: 'On Clear-Save NG+ (any difficulty — Easy, Normal, or Hard), unlocking the Extra Day so the Final Day occurs on Day 14 automatically upgrades the Final Boss to 2-phase Bhunivelze+ regardless of whether you enter the Ultimate Lair; reaching the Final Day on Day 13 keeps standard 4-form Bhunivelze (Hard scales to 14M + 17.5M HP).',
+    dayScalingNote: 'On Clear-Save NG+ (any difficulty — Easy, Normal, or Hard), unlocking the Extra Day so the Final Day occurs on Day 14 automatically upgrades the Final Boss to 2-phase Bhunivelze+ regardless of whether you enter the Ultimate Lair; reaching the Final Day on Day 13 keeps standard 4-form Bhunivelze (Hard scales to 14M + 17.5M HP). Physical & Magic Resistant applies to Phase 2 (Final Form); Phase 1 takes Normal physical and magic damage while rotating Spirit elements.',
+    isBoss: true,
+    isSuperboss: true,
+    isNgPlusHard: true,
+  },
+  {
+    id: 'enemy-monad',
+    name: 'Monad',
+    spoilerSafeName: 'Final Boss Summon Mine',
+    category: 'Superboss',
+    region: 'Final Day',
+    baseHp: '27,000 Normal (Easy: 21,600; Hard: 94,500)',
+    extinctionCount: null,
+    affinities: {
+      Fire: 'Normal',
+      Ice: 'Normal',
+      Lightning: 'Normal',
+      Wind: 'Normal',
+      Physical: 'Normal',
+      Magic: 'Normal',
+    },
+    staggerCondition: 'Deal physical and magic damage to destroy them quickly—no stagger needed. Clear all three before Wings of Destruction detonates them.',
+    normalDrops: 'None (0 Gil, 0 EP)',
+    dayScalingNote: 'Targetable mines summoned in sets of three via Monad Beget during Bhunivelze Form 2. Immune to all 10 status ailments and re-summoned infinitely if the phase continues.',
+    isBoss: true,
+    isSuperboss: true,
+  },
+  {
+    id: 'enemy-monad-plus',
+    name: 'Monad (Bhunivelze+)',
+    spoilerSafeName: 'NG+ Final Superboss Summon Mine',
+    category: 'Superboss',
+    region: 'Final Day',
+    baseHp: '45,000 Normal (Easy: 36,000; Hard: 157,500)',
+    extinctionCount: null,
+    affinities: {
+      Fire: 'Normal',
+      Ice: 'Normal',
+      Lightning: 'Normal',
+      Wind: 'Normal',
+      Physical: 'Normal',
+      Magic: 'Normal',
+    },
+    staggerCondition: 'Deal physical and magic damage to clear them before Wings of Destruction detonates them—no stagger needed.',
+    normalDrops: 'None (0 Gil, 0 EP)',
+    dayScalingNote: 'Upgraded mines summoned in sets of three via Monad Beget during Bhunivelze+ Phase 1 (Form: Hymn) on NG+ Day 14. Immune to all 10 status ailments.',
     isBoss: true,
     isSuperboss: true,
     isNgPlusHard: true,

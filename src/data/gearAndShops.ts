@@ -4446,7 +4446,7 @@ export const LR_ITEMS: LrItemEntry[] = [
     effect: 'High-rank Hard Mode ability synthesis & top-tier Forge catalysts.',
     source: 'Hard Mode drops across regular monsters, Last Ones, and bosses (Crystal Malistone from Main Bosses & Superbosses on Hard).',
     droppedBy: [
-      { enemyId: 'enemy-gremlin', enemyName: 'Gremlin', condition: 'Mythril (Hard)' },
+      { enemyId: 'enemy-gremlin', enemyName: 'Gremlin', condition: 'Mythril (Hard Ω)' },
       { enemyId: 'enemy-hanuman', enemyName: 'Hanuman', condition: 'Adamant (Hard)' },
       { enemyId: 'enemy-cactuar', enemyName: 'Cactuar', condition: 'Scarletite (Hard)' },
       { enemyId: 'enemy-cyclops', enemyName: 'Cyclops', condition: 'Orichalc (Hard Ω)' },

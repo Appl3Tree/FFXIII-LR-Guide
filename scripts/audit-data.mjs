@@ -35,6 +35,7 @@ const [
   lastOnes,
   bestiary,
   gear,
+  spheres,
   achievements,
   progress,
   companionProgress,
@@ -50,6 +51,7 @@ const [
   loadModule('data/lastOnesAndLair'),
   loadModule('data/bestiary'),
   loadModule('data/gearAndShops'),
+  loadModule('data/treasureSpheres'),
   loadModule('data/achievements'),
   loadModule('data/progressIds'),
   loadModule('data/companionProgress'),
@@ -270,6 +272,8 @@ const requiredEnemyIds = [
   'enemy-ereshkigal',
   'enemy-bhunivelze',
   'enemy-bhunivelze-plus',
+  'enemy-monad',
+  'enemy-monad-plus',
 ];
 for (const reqId of requiredEnemyIds) {
   check(enemyIds.has(reqId), `Bestiary missing required enemy ID ${reqId}`);
@@ -294,9 +298,52 @@ check(
   `BESTIARY_TOTAL_COUNT (${dayMeta.BESTIARY_TOTAL_COUNT}) must equal LR_BESTIARY.length (${enemies.length})`,
 );
 check(
-  !/\bverified\b/i.test(JSON.stringify([bestiary.BESTIARY_SCALING_NOTES, enemies])),
-  'Bestiary runtime data must contain ZERO internal "Verified" jargon',
+  !/\bverified\b/i.test(
+    JSON.stringify([
+      bestiary.BESTIARY_SCALING_NOTES,
+      enemies,
+      bestiary.SLAUGHTERHOUSE_ARENA_VARIANTS,
+      bestiary.STORY_SCRIPTED_VARIANTS,
+      spheres.TREASURE_SPHERES,
+      spheres.TREASURE_SPHERE_NG_PLUS_RULES,
+      spheres.TREASURE_SPHERE_REGION_META,
+    ]),
+  ),
+  'Bestiary and Treasure Sphere runtime data must contain ZERO internal "Verified" jargon',
 );
+for (const v of bestiary.SLAUGHTERHOUSE_ARENA_VARIANTS ?? []) {
+  check(enemyIds.has(v.baseEnemyId), `Slaughterhouse variant ${v.id}: broken baseEnemyId "${v.baseEnemyId}"`);
+}
+for (const v of bestiary.STORY_SCRIPTED_VARIANTS ?? []) {
+  check(enemyIds.has(v.baseEnemyId), `Story variant ${v.id}: broken baseEnemyId "${v.baseEnemyId}"`);
+}
+const sphereList = spheres.TREASURE_SPHERES ?? [];
+const sphereIds = checkUniqueIds('Treasure Spheres', sphereList);
+check(sphereList.length === 123, `Expected 123 Treasure Spheres, got ${sphereList.length}`);
+const expectedSphereRegions = {
+  Luxerion: 16,
+  Yusnaan: 27,
+  Wildlands: 31,
+  'Dead Dunes': 38,
+  'Ultimate Lair': 4,
+  'Final Day': 7,
+};
+for (const [region, expected] of Object.entries(expectedSphereRegions)) {
+  const actual = sphereList.filter((s) => s.region === region).length;
+  check(actual === expected, `Treasure Spheres (${region}): expected ${expected}, got ${actual}`);
+}
+const normalizeAccName = (name) => String(name).replace(/[’‘]/g, "'").toLowerCase();
+const accByName = new Map(gear.LR_ACCESSORIES.map((a) => [normalizeAccName(a.name), a]));
+for (const s of sphereList) {
+  if (s.kind === 'head-accessory' || s.kind === 'arm-accessory') {
+    const match = accByName.get(normalizeAccName(s.itemName));
+    const expectedSlot = s.kind === 'head-accessory' ? 'Head' : 'Arm';
+    check(
+      Boolean(match && match.slot === expectedSlot),
+      `Treasure Sphere ${s.id} (${s.itemName}): expected ${expectedSlot} accessory in LR_ACCESSORIES`,
+    );
+  }
+}
 
 // 8b. Every LastOneEntry.bestiaryId and LR_ABILITIES_GUIDE.linkedBestiaryIds must resolve in LR_BESTIARY
 for (const lo of loList) {
@@ -378,6 +425,7 @@ for (const [label, ids] of [
   ['Items', [...itemIds]],
   ['Shops', [...shopIds]],
   ['Abilities', [...abilityIds]],
+  ['Treasure Spheres', [...sphereIds]],
 ]) {
   for (const id of ids) {
     check(!globalIds.has(id), `Cross-dataset ID collision on "${id}" (${label})`);
@@ -450,6 +498,9 @@ const serialized = JSON.stringify([
   gear.LR_ACCESSORIES,
   gear.LR_ITEMS,
   abilities,
+  sphereList,
+  spheres.TREASURE_SPHERE_NG_PLUS_RULES,
+  spheres.TREASURE_SPHERE_REGION_META,
   achList,
 ]);
 check(!/\b(?:TODO|TBD|FIXME|PLACEHOLDER)\b/.test(serialized), 'Forbidden placeholder text found in data');

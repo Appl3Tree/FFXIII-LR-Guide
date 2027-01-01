@@ -55,3 +55,20 @@ Tested against production `vite preview` (`http://127.0.0.1:4178/FFXIII-LR-Guide
 - `DayHorizonBanner`: Verified gothic Nova Chrysalia horizon skyline silhouettes clipped cleanly across `1440px`, `768px`, and `390px` in Dark & Light.
 - `ScheduleMatrixSvg`: Visually inspected expanded Day 0–14 regional grid in Desktop Dark, Desktop Light, and Mobile `390px` — zero text overlap, crisp crimson cutoff annotations, keyboard-focusable horizontal scroll region on mobile.
 - `UltimateLairSvg`: Visually inspected expanded Floor 1–33 4-tier descent schematic (`F1–14`, `F15–28` with `DO NOT SKIP F16 Meonekton Ω`, `F29–32` spheres, `F33 Superboss`) — zero overlap or clipping, spoiler-safe labels.
+
+---
+
+## 3. T2-04 Follow-Up Verification (Complete Bestiary Variants & 123-Sphere Regional Treasure Atlas)
+
+- **Automated Checks (Post-Final-Edit, Exit Code 0):**
+  - `npm run typecheck`: **0 errors**
+  - `npm run lint`: **0 errors, 0 warnings**
+  - `npm test`: **3 files, 28/28 passed**
+  - `npm run audit:data`: **PASSED** (`58` Bestiary entries, `11` Slaughterhouse Arena & `3` Story variants resolved, `123` Treasure Spheres [`16`/`27`/`31`/`38`/`4`/`7`] with 100% Head/Arm `LR_ACCESSORIES` parity, zero `"Verified"` jargon)
+  - `npm run audit:missables`: **PASSED**
+  - `npm run audit:search`: **PASSED** (`939` indexed entries, `38` top-5 relevance queries, **0 spoiler leaks**)
+  - `node ff-guides-orchestration/scripts/audit-player-voice.mjs --check FFXIII-LR-Guide`: **PASSED (0 copy candidates)**
+  - `npm run build`: **PASSED** (`dist/assets/treasureSpheres-*.js` cleanly lazy-loaded at `53.99 kB` / `11.58 kB` gzip; `dist/assets/bestiary-*.js` `56.95 kB` / `14.78 kB` gzip; `dist/404.html` copied)
+- **4-Viewport Headless Chromium QA (`1440×900`, `1024×768`, `768×1024`, `390×844`):**
+  - **0 horizontal overflow** (`scrollWidth === innerWidth`), `h1Count === 1`, **0 console errors**, **0 page errors**, **0 failed network requests** across Bestiary & Garbs/Gear → Treasure Spheres (Dark & Light themes visually verified via screenshots).
+  - Live checks confirmed: right dock & Bestiary heading synced at `58`; expanding Day/Difficulty Scaling in Spoiler-Safe mode redacted `"Fang"` → `"Desert Bandit Leader"` (zero leak); `Desmond` showed `Fire Weak`, `Lightning Weak`, `Ice Halved`; `"Infernal Fanatic"` & `"Final Boss Summon Mine"` matched cleanly with zero `"Bhunivelze"` leak; `Treasure Spheres` (`123`) accordions toggled cleanly both unfiltered and filtered (`luxOpenWhileFiltered: true → false`), `Gold Dust` showed `4,800 Gil`, Command Palette `"White Strap Treasure Sphere"` focused `#sph-ddn-25` (`Resist Fog +100%`), and switching tabs cleared `pendingSphereFocus` cleanly (`afterManualReturnActiveId: null`).

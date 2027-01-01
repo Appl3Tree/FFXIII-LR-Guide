@@ -1242,7 +1242,7 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         details:
           'Make Midnight Mauve your default setup and meet Lennet at Banquet of the Lord between 19:00 and 23:00 tonight. Show Candice all 50 adornments, then bring Tomesso the Gift Glasses. At the Slaughterhouse (19:00–03:00), fight Zaltys Brimstone for Fragment of Courage, fight Desmond for Tanbam’s Taboo, and finish Velno’s final test. Ten arena wins earn Queen of the Arena. Look for Lapis Lazuli before 04:00.',
         tactics: [
-          'Use Ice against Zaltys Brimstone. Against Desmond, use Ice or Wind for damage, and strike with Lightning or physical attacks right after it attacks to stagger it. Status effects don’t work on Desmond.',
+          'Use Ice against Zaltys Brimstone. Against Desmond, use Fire or Lightning for damage (some wikis swap its weaknesses with Ice and Wind), and strike with Lightning or physical attacks right after it attacks to stagger it. Status effects don’t work on Desmond.',
           'Death Game opens after Death Safari. Wait until Day 10 if you want Lv.3 Heavy Slash drops from the fights.',
         ],
         checkIds: ['sq-27', 'sq-33', 'sq-34', 'sq-31', 'sq-26', 'cop-74', 'ach-lr-15', 'uq-desmond'],
@@ -1557,14 +1557,14 @@ export const DAYS_WALKTHROUGH: DayScheduleEntry[] = [
         details:
           'On Floor 33, circle the wall and strike Ereshkigal from behind. A GREAT! start cuts its HP by 25%. It has 6,000,000 HP on Easy or 7,500,000 on Normal before that cut. Winning gives you Ultimatus, the Diamond Matinee Necklace (+10,000 HP), +10 Max ATB, and the Monster Bane and Holy Garb of Destruction achievements.',
         tactics: [
-          'Walled Heart and Spirit Barrier protect it at the start. Dispel doesn’t work. Its resistance to Poison rises from 80% to 90%, then 95%; resistance to other harmful effects rises from 60% to 70%, then 80%.',
+          'Walled Heart and Spirit Barrier protect it at the start. Dispel doesn’t work. Its status resistance drops as you stagger it: Poison falls from 95% to 90%, then 80% on the third stagger; other harmful effects fall from 80% to 70%, then 60%.',
           'The first stagger shuts off its spells, so expect repeated Grand Impulse attacks. Stay off the floor with Thundara, Aerora, and Light Slash. The second stagger lets it cast again but weakens its magic defense. The third breaks both barriers for 60 seconds. Apply Poison (about 0.5% max HP per second), Deprotect, and Imperil, then use Overclock. Carmen’s Dance doubles Poison damage and adds 25% to its duration.',
           'Below 50% HP, Awakening stops the barriers, doubles its Strength and Magic, and gives it three-hit Final Judgment, six-orb Hexine, and Super Nova.',
           'When you see “Meteor unleashed,” refresh Defaith. Meteor, Mega Meteor, Giga Meteor, Tera Meteor, and Exa Meteor hit 1, 2, 4, 8, and 16 times, respectively, for 3,000 damage per hit before reductions. Meteor and Super Nova ignore ordinary damage resistance.',
         ],
         bossQuickCard: {
           weakness: 'Start from behind to cut 25% HP. Use Poison, Deprotect, and Imperil after the third stagger.',
-          resistances: 'Two barriers until the third stagger. Immune to Dispel; increasingly resists harmful effects.',
+          resistances: 'Two barriers until the third stagger. Immune to Dispel; status resistance drops as you stagger it.',
           reward: 'Ultimatus, Diamond Matinee Necklace (+10,000 HP), and +10 Max ATB.',
           stagger: 'Stay airborne after the first stagger. The third stagger breaks both barriers for 60 seconds.',
           warning: 'Watch for Awakening below 50% HP. Keep Defaith on for Meteor and Super Nova.',

@@ -61,7 +61,7 @@ export const LAST_ONES: LastOneEntry[] = [
     normalHp: '9,600',
     omegaHp: '38,400',
     omegaDrop: 'Irondragon Scale (Head); Light Slash, Bronze Malistone (Hard: Mythril / Sword Polisher)',
-    notes: 'Found in Luxerion, Yusnaan, and Wildlands. Weak to Fire and Magic; stagger rises sharply during Glutton. Required for Free Will — finish Trapped (60 Hairballs) first!',
+    notes: 'Found in Luxerion, Yusnaan, and Wildlands. Weak to Fire (Niblet Ω shifts Magic from Weak to Normal); stagger rises sharply during Glutton. Required for Free Will — finish Trapped (60 Hairballs) first!',
   },
   {
     id: 'lo-03',
@@ -100,7 +100,7 @@ export const LAST_ONES: LastOneEntry[] = [
     normalHp: '5,600',
     omegaHp: '22,400',
     omegaDrop: 'Devil Crest (Head); Element, Bronze Malistone (Hard: Mythril / Shield Polisher)',
-    notes: 'Spawns across all 4 regions. Weak to Physical; resists Magic. Farm 88 Tattered Leather (Gift of Gratitude + Trapped) before killing Gremlin Ω.',
+    notes: 'Spawns across all 4 regions. Regular Gremlins are weak to Physical; Gremlin Ω shifts Physical to Normal, halves all four elements, and strongly resists Magic. Farm 88 Tattered Leather (Gift of Gratitude + Trapped) before killing Gremlin Ω.',
   },
   {
     id: 'lo-06',
@@ -333,7 +333,7 @@ export const LAST_ONES: LastOneEntry[] = [
     lairFloor: 23,
     normalHp: '30,000',
     omegaHp: '200,000',
-    omegaDrop: "Enlister's Gloves (Arm); Punt, Silver/Adamant Malistone (Hard: Demonic Forgefire)",
+    omegaDrop: "Enlister's Gloves (Arm); Punt, Silver Malistone (Hard: Adamant Malistone / Demonic Forgefire)",
     notes: 'Found in Yusnaan Lower City and Patron’s Palace. Weak to Fire; attack while it is attacking to spike stagger. Farm 8 Shattered Bones before extinction.',
   },
   {
@@ -561,7 +561,7 @@ export const NON_EXTINGUISHABLE_SPECIES: NonExtinguishableSpeciesEntry[] = [
     id: 'ne-slaughterhouse',
     species: 'Slaughterhouse Arena Variants',
     region: 'Yusnaan',
-    notes: 'Arena matches never reduce field populations and never spawn Last Ones.',
+    notes: 'All 10 renamed Arena foes (Ghost Gremlin, Niblet the Nibbler, Anubys of the Abyss, Skata’ne the Frenzied, Iron Wall Gurangatch, Reaver Rampager, Cyclops the Rage, Zaltys Brimstone, Evil Guardsman, Infernal Fanatic) drop no spoils, never reduce field populations, and never spawn Last Ones. See Bestiary for the full match schedule.',
   },
 ];
 

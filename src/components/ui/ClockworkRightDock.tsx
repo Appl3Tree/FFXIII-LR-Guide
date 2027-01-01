@@ -1,6 +1,7 @@
 import { Eye, EyeOff, X } from 'lucide-react';
 import { type ComponentType, useId, useMemo } from 'react';
 import { getPlaystyleSummary } from '../../data/companionProgress';
+import { BESTIARY_TOTAL_COUNT } from '../../data/dayMeta';
 import { usePlaystyle } from '../../hooks/useCompanion';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { getDayRoman, SECTION_ROMAN_NUMERALS } from '../../lib/clockwork';
@@ -54,7 +55,12 @@ const NAV_ITEMS: readonly NavEntry[] = [
     sublabel: '31 Last Ones · 33 Floors',
     icon: LastOneSkullCrystalIcon,
   },
-  { id: 'bestiary', label: 'Bestiary', sublabel: '56 Enemies', icon: LibraEyeIcon },
+  {
+    id: 'bestiary',
+    label: 'Bestiary',
+    sublabel: `${BESTIARY_TOTAL_COUNT} Enemies`,
+    icon: LibraEyeIcon,
+  },
   {
     id: 'gear',
     label: 'Garbs, Gear & Shops',

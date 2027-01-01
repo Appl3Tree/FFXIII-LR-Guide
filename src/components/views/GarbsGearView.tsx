@@ -1,5 +1,9 @@
 import { Search, X } from 'lucide-react';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react';
+
+const TreasureSpheresPanel = lazy(() =>
+  import('./TreasureSpheresPanel').then((m) => ({ default: m.TreasureSpheresPanel })),
+);
 import { LR_FORGE_UPGRADE_RULES } from '../../data/forgeRules';
 import {
   LR_ABILITIES_GUIDE,
@@ -47,9 +51,12 @@ type GearTab =
   | 'accessories'
   | 'items'
   | 'shops'
-  | 'abilities';
+  | 'abilities'
+  | 'spheres';
 type PcFilter = 'all' | 'pc' | 'omitted';
 type AccSlotFilter = 'All' | 'Head' | 'Arm';
+
+const TREASURE_SPHERES_COUNT = 123;
 
 type ActiveCatalogResult =
   | { tab: 'garbs'; items: LrGarbEntry[] }
@@ -58,7 +65,8 @@ type ActiveCatalogResult =
   | { tab: 'accessories'; items: LrAccessoryEntry[] }
   | { tab: 'items'; items: LrItemEntry[] }
   | { tab: 'shops'; items: LrShopEntry[] }
-  | { tab: 'abilities'; items: LrAbilityGuideEntry[] };
+  | { tab: 'abilities'; items: LrAbilityGuideEntry[] }
+  | { tab: 'spheres'; items: [] };
 
 const PAGE_SIZE = 60;
 
@@ -79,6 +87,7 @@ const GEAR_TABS: readonly { id: GearTab; label: string; count: number }[] = [
   { id: 'items', label: 'Items & Materials', count: LR_ITEMS.length },
   { id: 'shops', label: 'Shops & NG+ Forge', count: LR_SHOPS.length },
   { id: 'abilities', label: 'Abilities & Synthesis', count: LR_ABILITIES_GUIDE.length },
+  { id: 'spheres', label: 'Treasure Spheres', count: TREASURE_SPHERES_COUNT },
 ];
 
 const BESTIARY_LABEL_OVERRIDES: Record<string, string> = {
@@ -179,6 +188,7 @@ function tabForAnchorId(anchorId: string): GearTab {
   if (anchorId.startsWith('item-')) return 'items';
   if (anchorId.startsWith('shop-')) return 'shops';
   if (anchorId.startsWith('abl-')) return 'abilities';
+  if (anchorId.startsWith('sph-')) return 'spheres';
   return 'garbs';
 }
 
@@ -198,6 +208,8 @@ function indexInTab(tab: GearTab, anchorId: string): number {
       return LR_SHOPS.findIndex((x) => x.id === anchorId);
     case 'abilities':
       return LR_ABILITIES_GUIDE.findIndex((x) => x.id === anchorId);
+    case 'spheres':
+      return 0;
   }
 }
 
@@ -208,6 +220,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
   const [pcFilter, setPcFilter] = useState<PcFilter>('all');
   const [accSlot, setAccSlot] = useState<AccSlotFilter>('All');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [pendingSphereFocus, setPendingSphereFocus] = useState<SimpleJumpRequest | null>(null);
 
   const handledNonceRef = useRef<number | null>(null);
   const gearTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -226,6 +239,11 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
     setQuery('');
     setPcFilter('all');
     setAccSlot('All');
+    if (targetTab === 'spheres') {
+      setPendingSphereFocus({ anchorId: id, nonce: jumpRequest.nonce });
+      return;
+    }
+    setPendingSphereFocus(null);
     setVisibleCount(
       idx >= PAGE_SIZE ? Math.ceil((idx + 1) / PAGE_SIZE) * PAGE_SIZE : PAGE_SIZE,
     );
@@ -245,6 +263,7 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
   const switchTab = (next: GearTab) => {
     setActiveTab(next);
     setVisibleCount(PAGE_SIZE);
+    setPendingSphereFocus(null);
   };
 
   const q = query.trim().toLowerCase();
@@ -291,6 +310,11 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
         return {
           tab: 'abilities',
           items: filterIndexed(ABILITIES_INDEXED, q, spoilerSafe),
+        };
+      case 'spheres':
+        return {
+          tab: 'spheres',
+          items: [],
         };
     }
   }, [activeTab, q, pcFilter, accSlot, spoilerSafe]);
@@ -484,13 +508,29 @@ export function GarbsGearView({ jumpRequest, onJumpToBestiary }: GarbsGearViewPr
           </div>
         )}
 
-        <div className="text-xs font-clock text-[var(--text-muted)]">
-          Showing {Math.min(visibleCount, activeTotal)} of {activeTotal} matching entries
-        </div>
+        {activeTab !== 'spheres' && (
+          <div className="text-xs font-clock text-[var(--text-muted)]">
+            Showing {Math.min(visibleCount, activeTotal)} of {activeTotal} matching entries
+          </div>
+        )}
       </section>
 
       {/* Active Tab Content */}
-      {activeTotal === 0 ? (
+      {activeTab === 'spheres' ? (
+        <Suspense
+          fallback={
+            <div className="lr-plate-inset p-6 text-center text-sm text-[var(--text-secondary)]">
+              Loading Regional Treasure Sphere Atlas…
+            </div>
+          }
+        >
+          <TreasureSpheresPanel
+            query={query}
+            spoilerSafe={spoilerSafe}
+            focusRequest={pendingSphereFocus}
+          />
+        </Suspense>
+      ) : activeTotal === 0 ? (
         <div className="lr-plate-inset p-6 text-center text-sm text-[var(--text-secondary)]">
           No entries match <strong className="text-[var(--text-primary)]">{query}</strong> in this
           tab. Try switching tabs or clearing your filter.

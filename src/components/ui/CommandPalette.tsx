@@ -22,6 +22,7 @@ const KIND_LABELS: Record<SearchResultKind, string> = {
   accessory: 'Accessory',
   item: 'Item',
   shop: 'Shop',
+  sphere: 'Treasure Sphere',
   achievement: 'Achievement',
 };
 

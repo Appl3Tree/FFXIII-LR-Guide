@@ -34,6 +34,7 @@ const [
   lastOnes,
   bestiary,
   gear,
+  spheres,
   achievements,
 ] = await Promise.all([
   loadModule('lib/search'),
@@ -43,6 +44,7 @@ const [
   loadModule('data/lastOnesAndLair'),
   loadModule('data/bestiary'),
   loadModule('data/gearAndShops'),
+  loadModule('data/treasureSpheres'),
   loadModule('data/achievements'),
 ]);
 
@@ -162,6 +164,7 @@ const validAnchorsByView = {
     ...gear.LR_ITEMS.map((i) => i.id),
     ...gear.LR_SHOPS.map((sh) => sh.id),
     ...(gear.LR_ABILITIES_GUIDE ?? []).map((ab) => ab.id),
+    ...(spheres.TREASURE_SPHERES ?? []).map((sp) => sp.id),
   ]),
   trophies: new Set(achievements.LR_ACHIEVEMENTS.map((a) => a.id)),
 };
@@ -219,6 +222,16 @@ const relevanceCases = [
   ['Ereshkigal', 'bst-enemy-ereshkigal', { targetView: 'bestiary', targetAnchorId: 'enemy-ereshkigal' }, full],
   ['Bhunivelze+', 'bst-enemy-bhunivelze-plus', { targetView: 'bestiary', targetAnchorId: 'enemy-bhunivelze-plus' }, full],
   ['Parandus', 'bst-enemy-parandus', { targetView: 'bestiary', targetAnchorId: 'enemy-parandus' }, full],
+  // Bestiary Arena/Story aliases & Monad summons
+  ['Zaltys Brimstone', 'bst-enemy-zaltys', { targetView: 'bestiary', targetAnchorId: 'enemy-zaltys' }, safe],
+  ['Infernal Fanatic', 'bst-enemy-fanatic', { targetView: 'bestiary', targetAnchorId: 'enemy-fanatic' }, safe],
+  ['Final Boss Summon Mine', 'bst-enemy-monad', { targetView: 'bestiary', targetAnchorId: 'enemy-monad' }, safe],
+  ['Monad', 'bst-enemy-monad', { targetView: 'bestiary', targetAnchorId: 'enemy-monad' }, full],
+  // Regional Treasure Spheres (Luxerion, Yusnaan, Wildlands, Dead Dunes)
+  ['Fighter\'s Emblem Treasure Sphere', 'sph-sph-lux-01', { targetView: 'gear', targetAnchorId: 'sph-lux-01' }, safe],
+  ['Locket Pendant Treasure Sphere', 'sph-sph-yus-04', { targetView: 'gear', targetAnchorId: 'sph-yus-04' }, safe],
+  ['Beggar\'s Beads Treasure Sphere', 'sph-sph-wld-16', { targetView: 'gear', targetAnchorId: 'sph-wld-16' }, safe],
+  ['White Strap Treasure Sphere', 'sph-sph-ddn-25', { targetView: 'gear', targetAnchorId: 'sph-ddn-25' }, safe],
   // Achievements
   ['Beyond Thirteen', 'ach-ach-lr-08', { targetView: 'trophies', targetAnchorId: 'ach-lr-08' }, safe],
   ['Expert Swordsmith', 'ach-ach-lr-26', { targetView: 'trophies', targetAnchorId: 'ach-lr-26' }, safe],

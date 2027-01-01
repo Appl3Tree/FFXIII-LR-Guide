@@ -515,7 +515,7 @@ export const SIDE_QUESTS: SideQuestEntry[] = [
     statReward: 'HP +140, STR +12, MAG +8',
     gilReward: '4,200 Gil',
     summary:
-      'Enter the Slaughterhouse between 19:00 and 03:00 and defeat the rogue machine Desmond (100,000 HP; weak to Ice and Wind, immune to ailments; stagger with physical or Lightning right after it attacks). Rewards Nickel Gear and Crystal Medal.',
+      'Enter the Slaughterhouse between 19:00 and 03:00 and defeat the rogue machine Desmond (100,000 HP; weak to Fire and Lightning — some wikis swap these with Ice and Wind — immune to ailments; stagger with physical or Lightning right after it attacks). Rewards Nickel Gear and Crystal Medal.',
     tags: ['base'],
   },
   {
